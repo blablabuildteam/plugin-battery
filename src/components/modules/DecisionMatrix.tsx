@@ -29,46 +29,49 @@ export function DecisionMatrix({
     {
       title: "Beste overall",
       who: "Voor 8 van de 10 huishoudens",
-      modelSlug: "anker-solix-solarbank-2-e1600",
-      reason:
-        "Plug-and-play, 10 jaar garantie, stil genoeg voor de woonkamer.",
+      modelSlug: "solarbank-2-e1600-pro",
+      reason: "Plug-and-play, 10 jaar garantie, IP65 outdoor-ready.",
     },
     {
       title: "Beste voor balkon",
       who: "Appartement, 2-4 panelen",
-      modelSlug: "zendure-solarflow-hyper-2000",
-      reason: "Lokale API, compact, directe Home Assistant-koppeling.",
+      modelSlug: "solarflow-800-pro",
+      reason: "Open API, compact, directe Home Assistant-koppeling.",
     },
     {
       title: "Beste uitbreidbaar",
       who: "Als je wil groeien naar 20+ kWh",
-      modelSlug: "ecoflow-delta-pro-3",
-      reason: "Enige plug-in die serieus schaalt en echte UPS biedt.",
+      modelSlug: "stream-ultra-x",
+      reason: "23 kWh maximaal met 4 MPPT-ingangen en dynamische tarieven.",
     },
     {
-      title: "Beste prijs-kwaliteit",
-      who: "Maximale kWh voor minimale euro's",
-      modelSlug: "bluetti-ac500-b300s",
-      reason: "Laagste prijs per kWh in deze test, LiFePO4 cellen.",
+      title: "Beste voor veiligheid",
+      who: "Brandblusser en extra IP-rating",
+      modelSlug: "as-bbl-08",
+      reason: "IP66 en ingebouwde brandblusser. 15 jaar garantie.",
     },
     {
-      title: "Beste design",
-      who: "Batterij staat zichtbaar in je huis",
-      modelSlug: "jackery-home-plus-2000",
-      reason: "Aluminium unibody, 18 dB onder belasting.",
+      title: "Beste voor dynamische tarieven",
+      who: "Tibber, Frank of ANWB-gebruikers",
+      modelSlug: "solarbank-3-e2700-pro",
+      reason: "Automatisch laden bij laagste stroomprijs. 16 kWh max.",
     },
     {
       title: "Beste voor huurders",
       who: "Geen ingreep in meterkast toegestaan",
-      modelSlug: "anker-solix-solarbank-2-e1600",
+      modelSlug: "solarbank-2-e1600-pro",
       reason: "Echt plug-in, verhuisbaar in 20 minuten.",
     },
   ];
-  const final = (slots ?? defaults).map((s, i) => ({
-    ...s,
-    model: MODELS.find((m) => m.slug === s.modelSlug)!,
-    index: i + 1,
-  }));
+  const final = (slots ?? defaults)
+    .map((s, i) => ({
+      ...s,
+      model: MODELS.find((m) => m.slug === s.modelSlug),
+      index: i + 1,
+    }))
+    .filter((s) => s.model !== undefined) as Array<
+    DecisionSlot & { model: NonNullable<(typeof MODELS)[number]>; index: number }
+  >;
 
   return (
     <section className="section">
@@ -100,7 +103,7 @@ export function DecisionMatrix({
                   </div>
                 </div>
                 <Link
-                  href={urls.product(s.model.slug)}
+                  href={urls.product(s.model.brandSlug, s.model.slug)}
                   className="shrink-0 inline-flex items-center gap-2 rounded-full bg-ink text-paper px-3 md:px-4 py-2 text-sm opacity-80 group-hover:opacity-100"
                 >
                   Bekijk →

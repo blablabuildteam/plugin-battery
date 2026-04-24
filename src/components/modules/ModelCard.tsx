@@ -23,7 +23,7 @@ export function ModelCard({
     <article className="group relative rounded-[var(--radius-lg)] border border-[color:var(--line-strong)] bg-paper overflow-hidden flex flex-col transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)]">
       {showImage && (
         <Link
-          href={urls.product(model.slug)}
+          href={urls.product(model.brandSlug, model.slug)}
           className="block relative"
           aria-label={`Bekijk ${model.fullName}`}
         >
@@ -77,8 +77,8 @@ export function ModelCard({
           <Fact
             label="Uitbreiding"
             value={
-              model.specs.expandable
-                ? `${model.specs.maxExpansionKwh} kWh`
+              model.specs.maxCapacityKwh
+                ? `${model.specs.maxCapacityKwh} kWh`
                 : "nee"
             }
           />
@@ -87,15 +87,21 @@ export function ModelCard({
 
         <footer className="flex items-center justify-between gap-3 pt-4 border-t border-[color:var(--line)] mt-auto">
           <div className="min-w-0">
-            <div className="num text-xl sm:text-2xl">
-              {formatEur(model.priceEur)}
-            </div>
-            <div className="text-[11px] text-ink-3">
-              €{pricePerKwh(model.priceEur, model.specs.capacityKwh)} / kWh
-            </div>
+            {model.priceEur > 0 ? (
+              <>
+                <div className="num text-xl sm:text-2xl">
+                  {formatEur(model.priceEur)}
+                </div>
+                <div className="text-[11px] text-ink-3">
+                  €{pricePerKwh(model.priceEur, model.specs.capacityKwh)} / kWh
+                </div>
+              </>
+            ) : (
+              <div className="text-sm text-ink-3">Prijs volgt</div>
+            )}
           </div>
           <Link
-            href={urls.product(model.slug)}
+            href={urls.product(model.brandSlug, model.slug)}
             className="inline-flex items-center gap-2 rounded-full border border-[color:var(--line-strong)] px-3 sm:px-4 py-2 text-sm shrink-0 hover:bg-ink hover:text-paper hover:border-ink transition-colors"
           >
             Bekijken <span aria-hidden>→</span>

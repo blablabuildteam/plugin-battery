@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function BestRentersPage() {
-  const top = MODELS.filter((m) => m.verdict.bestFor.some((x) => /huurder/i.test(x)));
+  const top = MODELS.filter((m) => m.status !== "coming-soon" &&  m.verdict.bestFor.some((x) => /huurder/i.test(x)));
   const winner = top[0] ?? MODELS[0];
 
   return (
@@ -24,7 +24,7 @@ export default function BestRentersPage() {
           <strong>{winner.name}</strong>.
         </p>
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
-          <CTAButton href={urls.product(winner.slug)} variant="primary">
+          <CTAButton href={urls.product(winner.brandSlug, winner.slug)} variant="primary">
             Bekijk {winner.name} →
           </CTAButton>
           <CTAButton href={urls.bestList()} variant="secondary">

@@ -38,7 +38,7 @@ export const COMPARE_ROWS: Row[] = [
   },
   {
     label: "Max uitbreiding",
-    get: (m) => m.specs.maxExpansionKwh ?? 0,
+    get: (m) => m.specs.maxCapacityKwh ?? 0,
     format: (v) => (v ? `${v} kWh` : "—"),
     highlightHigh: true,
     mono: true,
@@ -52,24 +52,16 @@ export const COMPARE_ROWS: Row[] = [
   },
   {
     label: "Cycli",
-    get: (m) => m.specs.cycleLife,
-    format: (v) => `${Number(v).toLocaleString("nl-NL")}×`,
+    get: (m) => m.specs.warrantyCycles ?? m.specs.cycleLife ?? 0,
+    format: (v) => (v ? `${Number(v).toLocaleString("nl-NL")}×` : "—"),
     highlightHigh: true,
     mono: true,
   },
   {
-    label: "Efficiëntie",
-    get: (m) => m.specs.efficiencyPct,
-    format: (v) => `${v}%`,
+    label: "Dynamische tarieven",
+    get: (m) => (m.specs.dynamicTariffs ? 1 : 0),
+    format: (v) => (v ? "Ja" : "Nee"),
     highlightHigh: true,
-    mono: true,
-  },
-  {
-    label: "Geluid",
-    get: (m) => m.specs.noiseDb,
-    format: (v) => `${v} dB`,
-    highlightLow: true,
-    mono: true,
   },
   {
     label: "IP-rating",
@@ -84,11 +76,11 @@ export const COMPARE_ROWS: Row[] = [
   },
   {
     label: "Chemie",
-    get: (m) => m.specs.chemistry,
+    get: (m) => m.specs.chemistry ?? "LiFePO4",
   },
   {
-    label: "Plaatsing",
-    get: (m) => m.specs.indoorOutdoor,
+    label: "Buiten plaatsbaar",
+    get: (m) => (m.specs.outdoorRated ? "Ja" : "Nee"),
   },
 ];
 
@@ -129,7 +121,7 @@ export function ComparisonTable({
                     {winnerFor === m.slug && <Pill tone="accent">Onze keuze</Pill>}
                   </div>
                   <Link
-                    href={urls.product(m.slug)}
+                    href={urls.product(m.brandSlug, m.slug)}
                     className="display-tight text-2xl mt-1 block leading-tight hover:underline underline-offset-4 decoration-accent decoration-2"
                   >
                     {m.name}

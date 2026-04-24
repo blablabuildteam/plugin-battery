@@ -29,7 +29,9 @@ export const metadata: Metadata = {
 };
 
 export default function BestListPage() {
-  const ranked = [...MODELS].sort((a, b) => b.verdict.score - a.verdict.score);
+  const ranked = [...MODELS]
+    .filter((m) => m.status !== "coming-soon" && m.verdict.score > 0)
+    .sort((a, b) => b.verdict.score - a.verdict.score);
   const winner = ranked[0];
 
   const itemListLd = {
@@ -38,7 +40,7 @@ export default function BestListPage() {
     itemListElement: ranked.map((m, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `https://voltwise.nl${urls.product(m.slug)}`,
+      url: `https://voltwise.nl${urls.product(m.brandSlug, m.slug)}`,
       name: m.fullName,
     })),
   };
@@ -79,7 +81,7 @@ export default function BestListPage() {
                 {winner.verdict.oneLiner}
               </p>
             </div>
-            <CTAButton href={urls.product(winner.slug)} variant="primary" size="lg">
+            <CTAButton href={urls.product(winner.brandSlug, winner.slug)} variant="primary" size="lg">
               Bekijk nr. 1 →
             </CTAButton>
           </div>
@@ -113,7 +115,7 @@ export default function BestListPage() {
                   <div>
                     <div className="eyebrow">{brand?.name}</div>
                     <Link
-                      href={urls.product(m.slug)}
+                      href={urls.product(m.brandSlug, m.slug)}
                       className="display-tight text-2xl md:text-4xl leading-tight hover:underline underline-offset-4 decoration-accent decoration-2 block mt-1 text-balance"
                     >
                       {m.name}
@@ -138,11 +140,11 @@ export default function BestListPage() {
                     <CTAButton href={m.affiliateUrl} variant="accent">
                       Prijs bij {brand?.name}
                     </CTAButton>
-                    <CTAButton href={urls.review(m.slug)} variant="secondary">
+                    <CTAButton href={urls.review(m.brandSlug, m.slug)} variant="secondary">
                       Lees review
                     </CTAButton>
                     <Link
-                      href={urls.product(m.slug)}
+                      href={urls.product(m.brandSlug, m.slug)}
                       className="text-center text-sm text-ink-3 lnk"
                     >
                       Alle specs →

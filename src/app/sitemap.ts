@@ -16,8 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/beste-plug-in-batterij-huurders",
     "/beste-plug-in-batterij-dynamische-tarieven",
     urls.compareHub(),
-    "/merken",
-    "/gids",
+    urls.merken(),
+    urls.guide(),
+    urls.blog(),
     "/nieuwsbrief",
     "/over",
     "/redactiecode",
@@ -34,10 +35,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   for (const m of MODELS) {
     entries.push(
-      { url: `${base}${urls.product(m.slug)}`, lastModified: now, priority: 0.9, changeFrequency: "weekly" },
-      { url: `${base}${urls.review(m.slug)}`, lastModified: now, priority: 0.85, changeFrequency: "monthly" },
-      { url: `${base}${urls.modelDiscount(m.slug)}`, lastModified: now, priority: 0.7, changeFrequency: "daily" },
+      {
+        url: `${base}${urls.product(m.brandSlug, m.slug)}`,
+        lastModified: now,
+        priority: m.status === "coming-soon" ? 0.6 : 0.9,
+        changeFrequency: "weekly",
+      },
     );
+    if (m.status !== "coming-soon") {
+      entries.push(
+        { url: `${base}${urls.review(m.brandSlug, m.slug)}`, lastModified: now, priority: 0.85, changeFrequency: "monthly" },
+        { url: `${base}${urls.modelDiscount(m.brandSlug, m.slug)}`, lastModified: now, priority: 0.7, changeFrequency: "daily" },
+      );
+    }
   }
 
   for (const b of BRANDS) {
@@ -49,12 +59,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     );
   }
 
-  // Comparison URLs (both directions so that inbound links either way are crawlable)
-  for (let i = 0; i < MODELS.length; i++) {
-    for (let j = 0; j < MODELS.length; j++) {
-      if (i === j) continue;
+  // Brand-vs-Brand comparison pages
+  for (let i = 0; i < BRANDS.length; i++) {
+    for (let j = i + 1; j < BRANDS.length; j++) {
       entries.push({
-        url: `${base}${urls.vs(MODELS[i].slug, MODELS[j].slug)}`,
+        url: `${base}${urls.vs(BRANDS[i].slug, BRANDS[j].slug)}`,
         lastModified: now,
         priority: 0.7,
         changeFrequency: "monthly",

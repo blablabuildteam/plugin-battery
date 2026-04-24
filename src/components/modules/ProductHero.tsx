@@ -66,13 +66,13 @@ export function ProductHero({ model }: { model: BatteryModel }) {
                 label="Uitbreiding"
                 value={
                   model.specs.expandable
-                    ? `${model.specs.maxExpansionKwh} kWh`
+                    ? `${model.specs.maxCapacityKwh} kWh`
                     : "—"
                 }
               />
               <HeroStat
                 label="Cycli"
-                value={`${(model.specs.cycleLife / 1000).toFixed(1)}k`}
+                value={`${((model.specs.warrantyCycles ?? model.specs.cycleLife ?? 0) / 1000).toFixed(1)}k`}
               />
               <HeroStat
                 label="Garantie"
@@ -135,7 +135,7 @@ export function ProductHero({ model }: { model: BatteryModel }) {
                     Bekijk bij {brand.name} →
                   </CTAButton>
                   <CTAButton
-                    href={urls.review(model.slug)}
+                    href={urls.review(model.brandSlug, model.slug)}
                     variant="secondary"
                   >
                     Lees onze test

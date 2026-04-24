@@ -54,7 +54,7 @@ export function SiteFooter() {
 
         <FooterCol title="Modellen">
           {MODELS.slice(0, 6).map((m) => (
-            <FooterLink key={m.slug} href={urls.product(m.slug)}>
+            <FooterLink key={m.slug} href={urls.product(m.brandSlug, m.slug)}>
               {m.name}
             </FooterLink>
           ))}

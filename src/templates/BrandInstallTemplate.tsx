@@ -191,11 +191,11 @@ export function BrandInstallTemplate({ brandSlug }: { brandSlug: string }) {
                 <div className="display-tight text-2xl mt-1">{m.name}</div>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Pill>{m.specs.capacityKwh} kWh</Pill>
-                  <Pill>{m.specs.indoorOutdoor}</Pill>
-                  <Pill>{m.specs.weightKg} kg</Pill>
+                  <Pill>{m.specs.outdoorRated ? "buiten" : "binnen"}</Pill>
+                  <Pill>{m.specs.ipRating}</Pill>
                 </div>
                 <div className="mt-5">
-                  <CTAButton href={urls.product(m.slug)} variant="secondary">
+                  <CTAButton href={urls.product(m.brandSlug, m.slug)} variant="secondary">
                     Naar productpagina →
                   </CTAButton>
                 </div>

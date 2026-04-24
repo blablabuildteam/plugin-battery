@@ -30,14 +30,14 @@ export default function NotFound() {
           <Eyebrow>Populair nu</Eyebrow>
           <ul className="mt-4 space-y-3 text-ink-2">
             <li>
-              <Link href={urls.product("anker-solix-solarbank-2-e1600")} className="lnk text-ink">
-                Anker Solix Solarbank 2 E1600
+              <Link href={urls.product("anker-solix", "solarbank-2-e1600-pro")} className="lnk text-ink">
+                Anker SOLIX Solarbank 2 E1600 Pro
               </Link>{" "}
               — onze #1 van 2026
             </li>
             <li>
-              <Link href="/anker-solix-solarbank-2-e1600-vs-ecoflow-delta-pro-3" className="lnk text-ink">
-                Solarbank 2 vs DELTA Pro 3
+              <Link href={urls.vs("anker-solix", "zendure")} className="lnk text-ink">
+                Anker SOLIX vs Zendure
               </Link>
             </li>
             <li>

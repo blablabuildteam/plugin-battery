@@ -17,11 +17,17 @@ import {
 } from "@/components/modules/RelatedLinks";
 import { StickyCTA } from "@/components/modules/StickyCTA";
 
-export function ModelDiscountTemplate({ modelSlug }: { modelSlug: string }) {
-  const m = getModel(modelSlug);
+export function ModelDiscountTemplate({
+  brandSlug,
+  modelSlug,
+}: {
+  brandSlug: string;
+  modelSlug: string;
+}) {
+  const m = getModel(brandSlug, modelSlug);
   if (!m) notFound();
   const brand = getBrand(m.brandSlug)!;
-  const related = relatedForProduct(m.slug);
+  const related = relatedForProduct(m.brandSlug, m.slug);
 
   // Synthetic 90-day price history
   const history = generatePriceHistory(m.priceEur, m.msrpEur ?? m.priceEur);

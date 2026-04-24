@@ -133,10 +133,10 @@ export function BrandDiscountTemplate({ brandSlug }: { brandSlug: string }) {
                   Actuele prijs: {formatEur(m.priceEur)}
                 </div>
                 <div className="mt-4 flex gap-3">
-                  <CTAButton href={urls.product(m.slug)} variant="secondary">
+                  <CTAButton href={urls.product(m.brandSlug, m.slug)} variant="secondary">
                     Bekijk model
                   </CTAButton>
-                  <CTAButton href={urls.modelDiscount(m.slug)} variant="ghost">
+                  <CTAButton href={urls.modelDiscount(m.brandSlug, m.slug)} variant="ghost">
                     Model-specifieke korting →
                   </CTAButton>
                 </div>

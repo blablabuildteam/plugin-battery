@@ -1,114 +1,127 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getModel } from "@/lib/data/models";
+import { getModelsByBrand } from "@/lib/data/models";
 import { getBrand } from "@/lib/data/brands";
 import { GLOBAL_FAQS } from "@/lib/data/faqs";
 import { relatedForComparison, urls } from "@/lib/links";
-import { formatEur, pricePerKwh } from "@/lib/slug";
+import { formatEur } from "@/lib/slug";
 import {
   CTAButton,
   Eyebrow,
   Pill,
-  ScoreRing,
   SectionHeader,
 } from "@/components/ui/primitives";
-import {
-  ComparisonTable,
-  COMPARE_ROWS,
-} from "@/components/modules/ComparisonTable";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+import { ModelCard } from "@/components/modules/ModelCard";
 import { FAQBlock } from "@/components/modules/FAQBlock";
-import {
-  RelatedLinks,
-  type RelatedGroup,
-} from "@/components/modules/RelatedLinks";
+import { RelatedLinks, type RelatedGroup } from "@/components/modules/RelatedLinks";
 
 export function VsTemplate({
-  aSlug,
-  bSlug,
+  brandSlugA,
+  brandSlugB,
 }: {
-  aSlug: string;
-  bSlug: string;
+  brandSlugA: string;
+  brandSlugB: string;
 }) {
-  const a = getModel(aSlug);
-  const b = getModel(bSlug);
-  if (!a || !b) notFound();
-  const brandA = getBrand(a.brandSlug)!;
-  const brandB = getBrand(b.brandSlug)!;
-  const related = relatedForComparison(aSlug, bSlug);
-  const winner = a.verdict.score >= b.verdict.score ? a : b;
-  const loser = winner.slug === a.slug ? b : a;
+  const brandA = getBrand(brandSlugA);
+  const brandB = getBrand(brandSlugB);
+  if (!brandA || !brandB) notFound();
 
-  // Dimension-level winners
-  const dimensions = [
-    { key: "performance", label: "Prestaties" },
-    { key: "installation", label: "Installatie" },
-    { key: "app", label: "App & software" },
-    { key: "value", label: "Prijs-kwaliteit" },
-    { key: "support", label: "Support" },
-    { key: "durability", label: "Duurzaamheid" },
-  ] as const;
+  const related = relatedForComparison(brandSlugA, brandSlugB);
+  const modelsA = getModelsByBrand(brandSlugA).filter((m) => m.status !== "coming-soon");
+  const modelsB = getModelsByBrand(brandSlugB).filter((m) => m.status !== "coming-soon");
+
+  // Pick top models (best score)
+  const topA = modelsA.sort((a, b) => b.verdict.score - a.verdict.score)[0];
+  const topB = modelsB.sort((a, b) => b.verdict.score - a.verdict.score)[0];
+
+  const winnerBrand =
+    (brandA.supportRating + brandA.appRating) >= (brandB.supportRating + brandB.appRating)
+      ? brandA
+      : brandB;
+  const loserBrand = winnerBrand.slug === brandA.slug ? brandB : brandA;
+
+  const dimensions: { key: keyof typeof brandA; label: string }[] = [
+    { key: "supportRating", label: "Support" },
+    { key: "appRating", label: "App & software" },
+    { key: "warrantyYears", label: "Garantie (jaar)" },
+  ];
 
   const groups: RelatedGroup[] = [
-    { title: "Productpagina's", eyebrow: "Specs", items: related.products },
-    { title: "Volledige reviews", eyebrow: "Tests", items: related.reviews },
-    { title: "Ranglijsten & hub", eyebrow: "Meer vergelijken", items: related.lists },
+    {
+      title: `${brandA.name} — alle modellen`,
+      eyebrow: brandA.name,
+      items: related.brands.filter((x) => x.href.includes(brandA.slug)),
+    },
+    {
+      title: `${brandB.name} — alle modellen`,
+      eyebrow: brandB.name,
+      items: related.brands.filter((x) => x.href.includes(brandB.slug)),
+    },
+    { title: "Vergelijkbare zoektermen", eyebrow: "Meer vergelijken", items: related.lists },
   ];
 
   return (
     <>
-      {/* Dramatic dual hero */}
+      {/* Hero */}
       <section className="relative grain border-b border-[color:var(--line-strong)] overflow-hidden">
         <div className="shell pt-20 pb-24">
           <div className="flex items-center gap-3 mb-6">
             <Pill>Head-to-head</Pill>
             <Pill tone="trust">Editie 14 · 2026</Pill>
           </div>
+          <div className="flex items-center gap-4 mb-6">
+            <BrandLogo brand={brandA} size="xl" />
+            <span className="display-tight text-4xl text-ink-3">vs</span>
+            <BrandLogo brand={brandB} size="xl" />
+          </div>
           <h1 className="hero-h1 max-w-5xl">
-            {a.name} <span className="display-italic">versus</span> {b.name}.
+            {brandA.name} <span className="display-italic">versus</span> {brandB.name}.
           </h1>
           <p className="mt-6 max-w-2xl text-lg md:text-xl text-ink-2 leading-relaxed">
-            Specs naast elkaar. Score-per-dimensie. Één duidelijke winnaar — of
-            een eerlijke "het hangt ervan af" met onderbouwing.
+            Merkvergelijking: support, app, garantie en modellenaanbod naast elkaar. Één duidelijke
+            winnaar — of een eerlijke "het hangt ervan af".
           </p>
         </div>
       </section>
 
-      {/* Two-column hero stats */}
+      {/* Two-column brand stats */}
       <section className="py-12 md:py-16">
         <div className="shell grid md:grid-cols-2 gap-0 border-t border-l border-[color:var(--line-strong)]">
-          {[a, b].map((m, i) => {
-            const brand = i === 0 ? brandA : brandB;
+          {[brandA, brandB].map((brand) => {
+            const isWinner = brand.slug === winnerBrand.slug;
             return (
               <div
-                key={m.slug}
-                className={`p-8 border-b border-r border-[color:var(--line-strong)] ${winner.slug === m.slug ? "bg-accent text-accent-ink" : "bg-paper"}`}
+                key={brand.slug}
+                className={`p-8 border-b border-r border-[color:var(--line-strong)] ${isWinner ? "bg-accent text-accent-ink" : "bg-paper"}`}
               >
-                <div className="flex items-center gap-2 mb-3">
-                  <Pill tone={winner.slug === m.slug ? "neutral" : "neutral"}>
-                    {brand.name}
-                  </Pill>
-                  {winner.slug === m.slug && <Pill>Onze winnaar</Pill>}
-                </div>
-                <h2 className="display text-5xl md:text-6xl leading-[0.95] tracking-tight">
-                  {m.name}
-                </h2>
-                <p className="mt-4 max-w-md">{m.verdict.oneLiner}</p>
-                <div className="mt-8 flex items-center gap-6">
-                  <ScoreRing score={m.verdict.score} />
-                  <div>
-                    <div className="num display-tight text-3xl">
-                      {formatEur(m.priceEur)}
-                    </div>
-                    <div className="text-xs opacity-70 num">
-                      €{pricePerKwh(m.priceEur, m.specs.capacityKwh)} / kWh
-                    </div>
+                <div className="flex items-center gap-3 mb-4">
+                  <BrandLogo brand={brand} size="lg" />
+                  <div className="flex flex-wrap gap-2">
+                    <Pill tone="neutral">{brand.country}</Pill>
+                    {isWinner && <Pill>Onze keus</Pill>}
                   </div>
+                </div>
+                <h2 className="display-tight text-4xl md:text-5xl leading-tight">{brand.name}</h2>
+                <p className="mt-3 text-sm leading-relaxed opacity-90 max-w-md">{brand.tagline}</p>
+                <dl className="mt-6 grid grid-cols-3 gap-4">
+                  <BrandStat label="Support" value={brand.supportRating.toFixed(1)} suffix="/10" />
+                  <BrandStat label="App" value={brand.appRating.toFixed(1)} suffix="/10" />
+                  <BrandStat label="Garantie" value={`${brand.warrantyYears}`} suffix="jr" />
+                </dl>
+                {brand.discountCode && (
+                  <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-paper/20 border border-paper/30 px-4 py-2 text-sm">
+                    Code: <strong>{brand.discountCode.code}</strong>
+                    <span className="text-xs opacity-70">· {brand.discountCode.value}</span>
+                  </div>
+                )}
+                <div className="mt-6">
                   <CTAButton
-                    href={m.affiliateUrl}
-                    variant={winner.slug === m.slug ? "primary" : "secondary"}
+                    href={urls.brand(brand.slug)}
+                    variant={isWinner ? "primary" : "secondary"}
                     size="lg"
                   >
-                    Bekijk prijs →
+                    Bekijk {brand.name} modellen →
                   </CTAButton>
                 </div>
               </div>
@@ -117,43 +130,32 @@ export function VsTemplate({
         </div>
       </section>
 
-      {/* Dimension-by-dimension */}
+      {/* Dimension comparison */}
       <section className="py-14 md:py-20 bg-paper-2/60 border-y border-[color:var(--line)]">
         <div className="shell">
           <SectionHeader
-            eyebrow="Winner per dimensie"
-            title={<>Waar wint elk?</>}
-            intro="Een eerlijke breakdown per redactionele dimensie. De overall winnaar is niet altijd winnaar op elke as."
+            eyebrow="Dimensie-analyse"
+            title={<>Waar wint elk merk?</>}
+            intro="Objectieve vergelijking op de meest impactvolle aspecten voor de koper."
           />
-          <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-[color:var(--line-strong)]">
+          <div className="mt-10 grid md:grid-cols-3 gap-0 border-t border-l border-[color:var(--line-strong)]">
             {dimensions.map((d) => {
-              const va = a.ratings[d.key as keyof typeof a.ratings];
-              const vb = b.ratings[d.key as keyof typeof b.ratings];
-              const winnerModel = va >= vb ? a : b;
-              const delta = Math.abs(va - vb);
+              const va = Number(brandA[d.key as keyof typeof brandA] ?? 0);
+              const vb = Number(brandB[d.key as keyof typeof brandB] ?? 0);
+              const winner = va >= vb ? brandA : brandB;
               return (
                 <div
-                  key={d.key}
+                  key={String(d.key)}
                   className="border-b border-r border-[color:var(--line-strong)] p-6 bg-paper"
                 >
                   <Eyebrow>{d.label}</Eyebrow>
-                  <div className="display-tight text-2xl mt-1">
-                    {winnerModel.name} wint
-                  </div>
+                  <div className="display-tight text-xl mt-1">{winner.name} wint</div>
                   <div className="mt-4 space-y-3">
-                    <Bar
-                      label={a.name}
-                      value={va}
-                      highlighted={winnerModel.slug === a.slug}
-                    />
-                    <Bar
-                      label={b.name}
-                      value={vb}
-                      highlighted={winnerModel.slug === b.slug}
-                    />
+                    <DimBar label={brandA.name} value={va} max={d.key === "warrantyYears" ? 15 : 10} highlighted={brandA.slug === winner.slug} />
+                    <DimBar label={brandB.name} value={vb} max={d.key === "warrantyYears" ? 15 : 10} highlighted={brandB.slug === winner.slug} />
                   </div>
-                  <div className="mt-4 text-xs text-ink-3">
-                    Verschil: {delta.toFixed(1)} punt
+                  <div className="mt-3 text-xs text-ink-3">
+                    {brandA.name}: {va} · {brandB.name}: {vb}
                   </div>
                 </div>
               );
@@ -162,22 +164,22 @@ export function VsTemplate({
         </div>
       </section>
 
-      {/* Full comparison table */}
-      <section className="py-14 md:py-20">
-        <div className="shell">
-          <SectionHeader
-            eyebrow="Alle specs"
-            title={<>De cijfers op tafel.</>}
-          />
-          <div className="mt-10">
-            <ComparisonTable
-              models={[a, b]}
-              rows={COMPARE_ROWS}
-              winnerFor={winner.slug}
+      {/* Top model picks */}
+      {(topA || topB) && (
+        <section className="py-14 md:py-20">
+          <div className="shell">
+            <SectionHeader
+              eyebrow="Beste model per merk"
+              title={<>Concrete keuze per merk.</>}
+              intro="Ons best beoordeelde model van elk merk op basis van onze redactie-testen."
             />
+            <div className="mt-10 grid md:grid-cols-2 gap-6">
+              {topA && <ModelCard model={topA} showImage emphasis="Beste van merknaam" />}
+              {topB && <ModelCard model={topB} showImage emphasis="Beste van merknaam" />}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Verdict */}
       <section className="py-14 md:py-20 bg-ink text-paper grain">
@@ -189,40 +191,38 @@ export function VsTemplate({
             <h2 className="display text-[clamp(40px,6vw,84px)] leading-[0.96] mt-3">
               Wij kiezen
               <br />
-              <span className="text-accent">{winner.name}.</span>
+              <span className="text-accent">{winnerBrand.name}.</span>
             </h2>
           </div>
           <div>
             <p className="text-lg text-paper/85 leading-relaxed max-w-xl">
-              De {winner.name} scoort een {winner.verdict.score.toFixed(1)}{" "}
-              tegenover {loser.verdict.score.toFixed(1)} voor de {loser.name}.{" "}
-              {winner.verdict.oneLiner} Voor de situaties waar de{" "}
-              {loser.name} toch wint — zie de dimensies hierboven.
+              {winnerBrand.tagline}. Voor de situaties waar {loserBrand.name} toch beter past
+              — zie de dimensies hierboven.
             </p>
             <div className="mt-8 grid sm:grid-cols-2 gap-6">
               <div className="rounded-[var(--radius-lg)] border border-paper/20 p-6">
-                <Eyebrow><span className="text-paper/60">Wel {winner.name}</span></Eyebrow>
+                <Eyebrow><span className="text-paper/60">Kies {winnerBrand.name}</span></Eyebrow>
                 <ul className="mt-3 space-y-2 text-paper/85">
-                  {winner.verdict.bestFor.slice(0, 3).map((x) => (
+                  {winnerBrand.strengths.slice(0, 3).map((x) => (
                     <li key={x}>· {x}</li>
                   ))}
                 </ul>
               </div>
               <div className="rounded-[var(--radius-lg)] border border-paper/20 p-6">
-                <Eyebrow><span className="text-paper/60">Kies {loser.name} als</span></Eyebrow>
+                <Eyebrow><span className="text-paper/60">Kies {loserBrand.name}</span></Eyebrow>
                 <ul className="mt-3 space-y-2 text-paper/85">
-                  {loser.verdict.bestFor.slice(0, 3).map((x) => (
+                  {loserBrand.strengths.slice(0, 3).map((x) => (
                     <li key={x}>· {x}</li>
                   ))}
                 </ul>
               </div>
             </div>
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <CTAButton href={winner.affiliateUrl} variant="accent" size="lg">
-                Bekijk de winnaar →
+              <CTAButton href={urls.brand(winnerBrand.slug)} variant="accent" size="lg">
+                Bekijk {winnerBrand.name} modellen →
               </CTAButton>
               <Link
-                href={urls.vs(loser.slug, winner.slug)}
+                href={urls.vs(brandSlugB, brandSlugA)}
                 className="inline-flex items-center justify-center rounded-full border border-paper/30 px-6 h-14 text-paper hover:bg-paper/10"
               >
                 Bekijk in omgekeerde volgorde
@@ -234,42 +234,64 @@ export function VsTemplate({
 
       <RelatedLinks
         heading="Verder kijken"
-        intro="We hebben je in gedachten. Deze paden helpen je verder te beslissen."
-        groups={groups}
+        intro="We hebben je in gedachten. Volgende stappen."
+        groups={groups.filter((g) => g.items.length > 0)}
       />
 
       <FAQBlock
         faqs={[
           {
-            q: `${a.name} of ${b.name} voor dynamische tarieven?`,
-            a: `Beide ondersteunen dynamische tarieven, maar de ${a.specs.efficiencyPct >= b.specs.efficiencyPct ? a.name : b.name} is met ${Math.max(a.specs.efficiencyPct, b.specs.efficiencyPct)}% efficiënter per cyclus — dat scheelt over 10 jaar gemiddeld €${Math.abs(a.specs.efficiencyPct - b.specs.efficiencyPct) * 40} extra opbrengst.`,
+            q: `${brandA.name} of ${brandB.name} voor dynamische tarieven?`,
+            a: `Bekijk het overzicht van ${brandA.name} en ${brandB.name} voor de meest recente informatie over P1-compatibiliteit en dynamische tarieven.`,
           },
           {
-            q: `Welke heeft de betere app?`,
-            a: `Gebaseerd op onze tests: ${a.ratings.app >= b.ratings.app ? a.name : b.name} scoort ${Math.max(a.ratings.app, b.ratings.app).toFixed(1)}/10 vs ${Math.min(a.ratings.app, b.ratings.app).toFixed(1)}/10. In de praktijk merk je dit vooral bij firmware-updates en statistieken.`,
+            q: `Welk merk biedt de beste garantie?`,
+            a: `${winnerBrand.warrantyYears >= loserBrand.warrantyYears ? winnerBrand.name : loserBrand.name} biedt ${Math.max(winnerBrand.warrantyYears, loserBrand.warrantyYears)} jaar garantie. Dit is een van de langste op de markt.`,
           },
-          ...GLOBAL_FAQS.slice(0, 3),
+          ...GLOBAL_FAQS.slice(0, 2),
         ]}
       />
     </>
   );
 }
 
-function Bar({
+function BrandStat({
   label,
   value,
+  suffix,
+}: {
+  label: string;
+  value: string;
+  suffix?: string;
+}) {
+  return (
+    <div>
+      <div className="eyebrow text-[10px] opacity-70">{label}</div>
+      <div className="flex items-baseline gap-1 mt-1">
+        <span className="num display-tight text-2xl">{value}</span>
+        {suffix && <span className="text-xs opacity-60">{suffix}</span>}
+      </div>
+    </div>
+  );
+}
+
+function DimBar({
+  label,
+  value,
+  max = 10,
   highlighted,
 }: {
   label: string;
   value: number;
+  max?: number;
   highlighted: boolean;
 }) {
-  const pct = (value / 10) * 100;
+  const pct = (value / max) * 100;
   return (
     <div>
       <div className="flex items-baseline justify-between text-xs mb-1">
         <span className="text-ink-2 truncate">{label}</span>
-        <span className="num text-ink">{value.toFixed(1)}</span>
+        <span className="num text-ink">{value}</span>
       </div>
       <div className="h-1.5 rounded-full bg-paper-2 overflow-hidden">
         <div

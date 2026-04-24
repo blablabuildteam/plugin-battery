@@ -20,13 +20,23 @@ import { RelatedLinks, type RelatedGroup } from "@/components/modules/RelatedLin
 import { StickyCTA } from "@/components/modules/StickyCTA";
 import { LeadForm } from "@/components/modules/LeadForm";
 
-export function ReviewTemplate({ modelSlug }: { modelSlug: string }) {
-  const m = getModel(modelSlug);
+export function ReviewTemplate({
+  brandSlug,
+  modelSlug,
+}: {
+  brandSlug: string;
+  modelSlug: string;
+}) {
+  const m = getModel(brandSlug, modelSlug);
   if (!m) notFound();
   const brand = getBrand(m.brandSlug)!;
   const review = getReview(modelSlug);
-  const related = relatedForReview(modelSlug);
-  const faqs = [...(MODEL_FAQS[modelSlug] ?? []), ...GLOBAL_FAQS.slice(0, 3)];
+  const related = relatedForReview(brandSlug, modelSlug);
+  const faqKey = `${brandSlug}/${modelSlug}`;
+  const faqs = [
+    ...(MODEL_FAQS[faqKey] ?? MODEL_FAQS[modelSlug] ?? []),
+    ...GLOBAL_FAQS.slice(0, 3),
+  ];
 
   const groups: RelatedGroup[] = [
     {
@@ -230,7 +240,7 @@ export function ReviewTemplate({ modelSlug }: { modelSlug: string }) {
               <CTAButton href={m.affiliateUrl} variant="primary" size="lg">
                 Bekijk prijs →
               </CTAButton>
-              <CTAButton href={urls.modelDiscount(m.slug)} variant="secondary" size="lg">
+              <CTAButton href={urls.modelDiscount(m.brandSlug, m.slug)} variant="secondary" size="lg">
                 Zie kortingen
               </CTAButton>
             </div>
