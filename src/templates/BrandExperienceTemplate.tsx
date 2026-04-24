@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/primitives";
 import { ModelCard } from "@/components/modules/ModelCard";
 import { FAQBlock } from "@/components/modules/FAQBlock";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {
   RelatedLinks,
   type RelatedGroup,
@@ -76,10 +77,13 @@ export function BrandExperienceTemplate({ brandSlug }: { brandSlug: string }) {
           className="pointer-events-none absolute -top-32 -right-20 w-[520px] h-[520px] rounded-full bg-trust/50 blur-3xl"
         />
         <div className="shell pt-20 pb-16">
-          <div className="flex items-center gap-3 mb-6 rise rise-1">
-            <Pill tone="trust">Merkervaringen</Pill>
-            <Pill>{brand.country}</Pill>
-            <Pill>Sinds {brand.foundedYear}</Pill>
+          <div className="flex flex-wrap items-center gap-4 mb-8 rise rise-1">
+            <BrandLogo brand={brand} size="xl" />
+            <div className="flex flex-wrap items-center gap-2">
+              <Pill tone="trust">Merkervaringen</Pill>
+              <Pill>{brand.country}</Pill>
+              <Pill>Sinds {brand.foundedYear}</Pill>
+            </div>
           </div>
           <h1 className="hero-h1 max-w-4xl rise rise-2">
             {brand.name} <span className="display-italic">ervaringen</span>.
@@ -162,22 +166,41 @@ export function BrandExperienceTemplate({ brandSlug }: { brandSlug: string }) {
         </div>
       </section>
 
-      <section className="py-14 md:py-20">
+      <section id="modellen" className="py-14 md:py-20">
         <div className="shell">
           <div className="flex items-end justify-between flex-wrap gap-6 mb-10">
             <SectionHeader
               eyebrow={`Alle ${brand.name} modellen`}
-              title={<>Wat je kunt kopen bij dit merk.</>}
+              title={
+                <>
+                  De volledige {brand.name}{" "}
+                  <span className="display-italic">catalogus</span>.
+                </>
+              }
+              intro={`We hebben ${models.length} ${brand.name}-model${models.length === 1 ? "" : "len"} zelf in huis gehad. Klik door voor onze volledige test, specs en de actuele prijs.`}
             />
             <Link href={urls.brandInstall(brand.slug)} className="lnk text-lg">
               Installatiegids voor {brand.name} →
             </Link>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {models.map((m, i) => (
-              <ModelCard key={m.slug} model={m} rank={i + 1} />
-            ))}
-          </div>
+          {models.length === 0 ? (
+            <div className="rounded-[var(--radius-lg)] border border-dashed border-[color:var(--line-strong)] p-10 text-center text-ink-3">
+              We hebben nog geen {brand.name}-modellen in deze databank.
+              Binnenkort.
+            </div>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {models.map((m, i) => (
+                <ModelCard
+                  key={m.slug}
+                  model={m}
+                  rank={i + 1}
+                  showImage
+                  emphasis={m.hero.eyebrow}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

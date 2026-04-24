@@ -24,6 +24,10 @@ export const BRANDS: Brand[] = [
       value: "€50 korting bij Anker Solix",
       expires: "2026-12-31",
     },
+    accentColor: "#00B7B7",
+    homepageUrl: "https://www.anker.com/eu-en/solix",
+    // Drop a file at /public/img/brands/anker-solix.svg to auto-activate
+    logo: "/img/brands/anker-solix.svg",
   },
   {
     slug: "ecoflow",
@@ -51,6 +55,9 @@ export const BRANDS: Brand[] = [
       value: "€75 korting op Delta-serie",
       expires: "2026-09-30",
     },
+    accentColor: "#1E6FE5",
+    homepageUrl: "https://eu.ecoflow.com",
+    logo: "/img/brands/ecoflow.svg",
   },
   {
     slug: "zendure",
@@ -70,6 +77,9 @@ export const BRANDS: Brand[] = [
       code: "VOLTWISE-ZEN",
       value: "6% korting op SolarFlow-sets",
     },
+    accentColor: "#F66E1C",
+    homepageUrl: "https://www.zendure.com",
+    logo: "/img/brands/zendure.svg",
   },
   {
     slug: "jackery",
@@ -92,6 +102,9 @@ export const BRANDS: Brand[] = [
     appRating: 7.5,
     warrantyYears: 5,
     affiliateUrl: "https://affiliate.example/jackery?ref=voltwise",
+    accentColor: "#111827",
+    homepageUrl: "https://www.jackery.com",
+    logo: "/img/brands/jackery.svg",
   },
   {
     slug: "bluetti",
@@ -115,6 +128,9 @@ export const BRANDS: Brand[] = [
       code: "VOLTWISE-BLU",
       value: "€120 korting bij aankoop >€1500",
     },
+    accentColor: "#2D6A4F",
+    homepageUrl: "https://www.bluettipower.eu",
+    logo: "/img/brands/bluetti.svg",
   },
 ];
 

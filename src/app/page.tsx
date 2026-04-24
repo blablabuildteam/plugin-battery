@@ -10,6 +10,7 @@ import { ModelCard } from "@/components/modules/ModelCard";
 import { DecisionMatrix } from "@/components/modules/DecisionMatrix";
 import { FAQBlock } from "@/components/modules/FAQBlock";
 import { LeadForm } from "@/components/modules/LeadForm";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export const metadata = {
   title: "De eerlijke keuzegids voor plug-in thuisbatterijen",
@@ -151,6 +152,7 @@ function TopPicks({ models }: { models: typeof MODELS }) {
               key={m.slug}
               model={m}
               rank={i + 1}
+              showImage
               emphasis={i === 0 ? "Editor's Pick" : undefined}
             />
           ))}
@@ -233,9 +235,14 @@ function BrandGrid() {
               className="group p-6 sm:p-7 md:p-8 border-b border-r border-[color:var(--line-strong)] hover:bg-paper-2 transition-colors"
             >
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="eyebrow">{b.country}</div>
-                  <h3 className="display-tight text-2xl md:text-3xl mt-1">{b.name}</h3>
+                <div className="flex items-center gap-4">
+                  <BrandLogo brand={b} size="lg" />
+                  <div>
+                    <div className="eyebrow">{b.country}</div>
+                    <h3 className="display-tight text-2xl md:text-3xl mt-1">
+                      {b.name}
+                    </h3>
+                  </div>
                 </div>
                 <span
                   aria-hidden
@@ -252,6 +259,21 @@ function BrandGrid() {
                 <Pill>App {b.appRating.toFixed(1)}</Pill>
                 <Pill>{b.warrantyYears} jr garantie</Pill>
               </div>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-10 md:mt-12 flex flex-wrap items-center justify-center gap-x-10 md:gap-x-14 gap-y-6 py-6 md:py-8 border-t border-[color:var(--line)] opacity-80">
+          {BRANDS.map((b) => (
+            <Link
+              key={b.slug}
+              href={urls.brand(b.slug)}
+              className="flex items-center gap-3 group"
+              aria-label={`Bekijk ${b.name}`}
+            >
+              <BrandLogo brand={b} size="md" />
+              <span className="text-sm tracking-[0.14em] uppercase text-ink-3 group-hover:text-ink transition-colors">
+                {b.name}
+              </span>
             </Link>
           ))}
         </div>

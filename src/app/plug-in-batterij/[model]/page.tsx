@@ -13,6 +13,7 @@ import { StickyCTA } from "@/components/modules/StickyCTA";
 import { RelatedLinks, type RelatedGroup } from "@/components/modules/RelatedLinks";
 import { SectionHeader, CTAButton } from "@/components/ui/primitives";
 import { LeadForm } from "@/components/modules/LeadForm";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { formatEur } from "@/lib/slug";
 
 export function generateStaticParams() {
@@ -154,22 +155,31 @@ export default async function ProductPage({
           <div className="rounded-[var(--radius-lg)] border border-[color:var(--line-strong)] bg-paper p-6">
             <div className="eyebrow mb-3">Alternatieven op één lijn</div>
             <ul className="divide-y divide-[color:var(--line)]">
-              {MODELS.filter((x) => x.slug !== m.slug).slice(0, 3).map((alt) => (
-                <li key={alt.slug} className="py-3 flex items-center justify-between">
-                  <div>
-                    <div className="font-medium">{alt.name}</div>
-                    <div className="text-xs text-ink-3">
-                      {alt.verdict.oneLiner}
-                    </div>
-                  </div>
-                  <Link
-                    href={urls.vs(m.slug, alt.slug)}
-                    className="lnk shrink-0 text-sm"
-                  >
-                    vs →
-                  </Link>
-                </li>
-              ))}
+              {MODELS.filter((x) => x.slug !== m.slug)
+                .slice(0, 3)
+                .map((alt) => {
+                  const altBrand = getBrand(alt.brandSlug);
+                  return (
+                    <li
+                      key={alt.slug}
+                      className="py-3 flex items-center gap-3"
+                    >
+                      {altBrand && <BrandLogo brand={altBrand} size="sm" />}
+                      <div className="min-w-0 flex-1">
+                        <div className="font-medium truncate">{alt.name}</div>
+                        <div className="text-xs text-ink-3 line-clamp-1">
+                          {alt.verdict.oneLiner}
+                        </div>
+                      </div>
+                      <Link
+                        href={urls.vs(m.slug, alt.slug)}
+                        className="lnk shrink-0 text-sm"
+                      >
+                        vs →
+                      </Link>
+                    </li>
+                  );
+                })}
             </ul>
           </div>
         </div>

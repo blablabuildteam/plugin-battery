@@ -12,6 +12,10 @@ export type Brand = {
   warrantyYears: number;
   affiliateUrl: string;
   discountCode?: { code: string; value: string; expires?: string };
+  // Visual identity — pick up real assets when you drop them in /public/img/brands/
+  logo?: string; // e.g. "/img/brands/anker-solix.svg"
+  accentColor?: string; // hex, used for branded placeholders
+  homepageUrl?: string; // official manufacturer site
 };
 
 export type BatteryModel = {
@@ -66,6 +70,10 @@ export type BatteryModel = {
     durability: number;
   };
   images: { src: string; alt: string }[];
+  // Optional external documents — when undefined, UI falls back to brand-level links
+  datasheetUrl?: string;
+  manualUrl?: string;
+  productPageUrl?: string;
 };
 
 export type Review = {

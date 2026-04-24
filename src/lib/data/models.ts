@@ -81,8 +81,13 @@ export const MODELS: BatteryModel[] = [
       durability: 9.4,
     },
     images: [
-      { src: "/img/solarbank-2-front.jpg", alt: "Solarbank 2 vooraanzicht" },
+      {
+        src: "/img/models/anker-solix-solarbank-2-e1600.jpg",
+        alt: "Anker Solix Solarbank 2 E1600 vooraanzicht",
+      },
     ],
+    datasheetUrl: "/docs/anker-solix-solarbank-2-e1600-datasheet.pdf",
+    productPageUrl: "https://www.anker.com/eu-en/products/a17c1",
   },
   {
     slug: "ecoflow-delta-pro-3",
@@ -168,7 +173,14 @@ export const MODELS: BatteryModel[] = [
       support: 7.8,
       durability: 8.9,
     },
-    images: [{ src: "/img/delta-pro-3.jpg", alt: "EcoFlow DELTA Pro 3" }],
+    images: [
+      {
+        src: "/img/models/ecoflow-delta-pro-3.jpg",
+        alt: "EcoFlow DELTA Pro 3",
+      },
+    ],
+    datasheetUrl: "/docs/ecoflow-delta-pro-3-datasheet.pdf",
+    productPageUrl: "https://eu.ecoflow.com/products/delta-pro-3",
   },
   {
     slug: "zendure-solarflow-hyper-2000",
@@ -252,7 +264,14 @@ export const MODELS: BatteryModel[] = [
       support: 7.2,
       durability: 8.7,
     },
-    images: [{ src: "/img/zendure-hyper.jpg", alt: "Zendure SolarFlow Hyper" }],
+    images: [
+      {
+        src: "/img/models/zendure-solarflow-hyper-2000.jpg",
+        alt: "Zendure SolarFlow Hyper 2000",
+      },
+    ],
+    datasheetUrl: "/docs/zendure-solarflow-hyper-2000-datasheet.pdf",
+    productPageUrl: "https://www.zendure.com/products/solarflow-hyper-2000",
   },
   {
     slug: "bluetti-ac500-b300s",
@@ -332,7 +351,14 @@ export const MODELS: BatteryModel[] = [
       support: 7.6,
       durability: 8.7,
     },
-    images: [{ src: "/img/bluetti-ac500.jpg", alt: "Bluetti AC500" }],
+    images: [
+      {
+        src: "/img/models/bluetti-ac500-b300s.jpg",
+        alt: "Bluetti AC500 met B300S",
+      },
+    ],
+    datasheetUrl: "/docs/bluetti-ac500-b300s-datasheet.pdf",
+    productPageUrl: "https://www.bluettipower.eu/products/bluetti-ac500-b300s",
   },
   {
     slug: "jackery-home-plus-2000",
@@ -410,7 +436,14 @@ export const MODELS: BatteryModel[] = [
       support: 8.6,
       durability: 8.5,
     },
-    images: [{ src: "/img/jackery-home.jpg", alt: "Jackery Home Plus 2000" }],
+    images: [
+      {
+        src: "/img/models/jackery-home-plus-2000.jpg",
+        alt: "Jackery Home Plus 2000",
+      },
+    ],
+    datasheetUrl: "/docs/jackery-home-plus-2000-datasheet.pdf",
+    productPageUrl: "https://www.jackery.com/products/home-plus-2000",
   },
 ];
 
