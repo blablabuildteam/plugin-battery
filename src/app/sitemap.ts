@@ -12,9 +12,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     urls.allProducts(),
     urls.bestList(),
+    "/beste-plug-in-batterij-balkon",
+    "/beste-plug-in-batterij-huurders",
+    "/beste-plug-in-batterij-dynamische-tarieven",
     urls.compareHub(),
     "/merken",
     "/gids",
+    "/nieuwsbrief",
+    "/over",
+    "/redactiecode",
+    "/affiliate-beleid",
+    "/privacy",
   ];
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map((r) => ({

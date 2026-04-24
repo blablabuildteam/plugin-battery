@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { StaticInfoPage } from "@/components/modules/StaticInfoPage";
+
+export const metadata: Metadata = {
+  title: "Affiliate-beleid | Voltwise",
+  description:
+    "Uitleg over hoe affiliate-links bij Voltwise werken en hoe we onafhankelijk blijven.",
+};
+
+export default function AffiliatePolicyPage() {
+  return (
+    <StaticInfoPage
+      eyebrow="Affiliate-beleid"
+      title="Hoe wij geld verdienen"
+      intro="Sommige links op Voltwise zijn affiliate-links. Als jij koopt via zo'n link, ontvangen we soms een commissie."
+    >
+      <p>
+        Die commissie verandert jouw prijs niet. Wij laten dit expliciet zien op
+        pagina&apos;s waar affiliate-links staan.
+      </p>
+      <p>
+        Onze reviews en ranglijsten worden niet verkocht. Een merk kan dus geen
+        positie kopen in onze vergelijkingen.
+      </p>
+    </StaticInfoPage>
+  );
+}
