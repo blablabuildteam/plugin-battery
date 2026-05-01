@@ -105,7 +105,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor grote capaciteit", description: "Groeit mee tot 46 kWh voor meerdaagse opslag." },
     ],
     ratings: { performance: 8.5, installation: 7.8, app: 7.6, value: 8.0, support: 7.8, durability: 8.5 },
-    images: [{ src: "/img/models/venus-e-3-0.jpg", alt: "Marstek Venus E 3.0" }],
+    images: [{ src: "/img/models/venus-e-3-0.png", alt: "Marstek Venus E 3.0" }],
   },
   {
     slug: "venus-d",
@@ -152,7 +152,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor buitenplaatsing", description: "IP65 — ook in de schuur of buitenberging." },
     ],
     ratings: { performance: 8.2, installation: 8.0, app: 7.6, value: 8.3, support: 7.8, durability: 8.4 },
-    images: [{ src: "/img/models/venus-d.jpg", alt: "Marstek Venus D" }],
+    images: [{ src: "/img/models/venus-d.webp", alt: "Marstek Venus D" }],
   },
 
   // ─────────────────────────────────────────────
@@ -201,7 +201,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor grote huishoudens", description: "Tot 43 kWh — meerdaagse autonomie voor grote gezinnen." },
     ],
     ratings: { performance: 8.6, installation: 7.8, app: 7.5, value: 7.9, support: 8.0, durability: 9.0 },
-    images: [{ src: "/img/models/solarcube.jpg", alt: "AEG Solarcube" }],
+    images: [{ src: "/img/models/solarcube.png", alt: "AEG Solarcube" }],
   },
   {
     slug: "as-bbl-08",
@@ -296,7 +296,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor balkons", description: "Compact en IP65 — past op elke Amsterdamse balkon." },
     ],
     ratings: { performance: 8.6, installation: 8.9, app: 8.2, value: 9.1, support: 7.2, durability: 8.7 },
-    images: [{ src: "/img/models/solarflow-800-pro.jpg", alt: "Zendure SolarFlow 800 Pro" }],
+    images: [{ src: "/img/models/solarflow-800-pro.png", alt: "Zendure SolarFlow 800 Pro" }],
   },
   {
     slug: "solarflow-2400-ac",
@@ -340,7 +340,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor opschaling", description: "Groeit van 2,88 kWh naar 17 kWh met extra batterijmodules." },
     ],
     ratings: { performance: 8.5, installation: 8.5, app: 8.0, value: 8.4, support: 7.2, durability: 8.6 },
-    images: [{ src: "/img/models/solarflow-2400-ac.jpg", alt: "Zendure SolarFlow 2400 AC" }],
+    images: [{ src: "/img/models/solarflow-2400-ac.png", alt: "Zendure SolarFlow 2400 AC" }],
   },
   {
     slug: "solarflow-2400-ac-plus",
@@ -383,7 +383,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor efficiënte modules", description: "2,4 kWh per module voor minder stapelwerk." },
     ],
     ratings: { performance: 8.3, installation: 8.5, app: 8.0, value: 8.2, support: 7.2, durability: 8.6 },
-    images: [{ src: "/img/models/solarflow-2400-ac-plus.jpg", alt: "Zendure SolarFlow 2400 AC Plus" }],
+    images: [{ src: "/img/models/solarflow-2400-ac-plus.png", alt: "Zendure SolarFlow 2400 AC Plus" }],
   },
   {
     slug: "solarflow-2400-pro",
@@ -428,7 +428,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste all-in-one Zendure", description: "Zonnepanelen én dynamische tarieven in één doos." },
     ],
     ratings: { performance: 8.8, installation: 8.4, app: 8.2, value: 8.0, support: 7.2, durability: 8.7 },
-    images: [{ src: "/img/models/solarflow-2400-pro.jpg", alt: "Zendure SolarFlow 2400 Pro" }],
+    images: [{ src: "/img/models/solarflow-2400-pro.png", alt: "Zendure SolarFlow 2400 Pro" }],
   },
   comingSoon("zendure", "solarflow-1600-ac-plus", "SolarFlow 1600 AC Plus",
     "Compactere 1600 W AC-variant met brandblusser. Specs binnenkort beschikbaar.", 1.6, 9.6, "IP65",
@@ -487,7 +487,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor zonnepanelen", description: "4 MPPT-ingangen voor directe koppeling aan 2400 Wp." },
     ],
     ratings: { performance: 9.0, installation: 9.6, app: 9.2, value: 8.4, support: 8.8, durability: 9.4 },
-    images: [{ src: "/img/models/solarbank-2-e1600-pro.jpg", alt: "Anker SOLIX Solarbank 2 E1600 Pro" }],
+    images: [{ src: "/img/models/solarbank-2-e1600-pro.png", alt: "Anker SOLIX Solarbank 2 E1600 Pro" }],
     datasheetUrl: "/docs/anker-solix-solarbank-2-e1600-pro-datasheet.pdf",
   },
   {
@@ -532,7 +532,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor bestaande installaties", description: "Koppel aan je huidige omvormer zonder extra hardware." },
     ],
     ratings: { performance: 8.7, installation: 9.4, app: 9.0, value: 8.5, support: 8.8, durability: 9.2 },
-    images: [{ src: "/img/models/solarbank-2-e1600-ac.jpg", alt: "Anker SOLIX Solarbank 2 E1600 AC" }],
+    images: [{ src: "/img/models/solarbank-2-e1600-ac.png", alt: "Anker SOLIX Solarbank 2 E1600 AC" }],
   },
   {
     slug: "solarbank-3-e2700-pro",
@@ -579,7 +579,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor groei", description: "Start klein en schaal op naar 16 kWh." },
     ],
     ratings: { performance: 9.0, installation: 9.2, app: 9.1, value: 8.3, support: 8.8, durability: 9.3 },
-    images: [{ src: "/img/models/solarbank-3-e2700-pro.jpg", alt: "Anker SOLIX Solarbank 3 E2700 Pro" }],
+    images: [{ src: "/img/models/solarbank-3-e2700-pro.png", alt: "Anker SOLIX Solarbank 3 E2700 Pro" }],
     datasheetUrl: "/docs/anker-solix-solarbank-3-e2700-pro-datasheet.pdf",
   },
   {
@@ -624,7 +624,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor grote woningen", description: "42 kWh — meerdaagse noodstroom voor het gezin." },
     ],
     ratings: { performance: 9.2, installation: 7.5, app: 9.1, value: 7.8, support: 8.8, durability: 9.6 },
-    images: [{ src: "/img/models/solarbank-max-ac.jpg", alt: "Anker SOLIX Solarbank Max AC" }],
+    images: [{ src: "/img/models/solarbank-max-ac.png", alt: "Anker SOLIX Solarbank Max AC" }],
   },
 
   // ─────────────────────────────────────────────
@@ -673,7 +673,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor off-grid", description: "Off-grid poort voor noodstroom bij stroomuitval." },
     ],
     ratings: { performance: 8.5, installation: 8.8, app: 8.6, value: 8.2, support: 7.8, durability: 8.7 },
-    images: [{ src: "/img/models/stream-ultra.jpg", alt: "EcoFlow STREAM Ultra" }],
+    images: [{ src: "/img/models/stream-ultra.png", alt: "EcoFlow STREAM Ultra" }],
   },
   {
     slug: "stream-ultra-x",
@@ -718,7 +718,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste capaciteit bij EcoFlow", description: "Tot 23 kWh voor huishoudens met hoog verbruik." },
     ],
     ratings: { performance: 8.7, installation: 8.5, app: 8.6, value: 8.0, support: 7.8, durability: 8.8 },
-    images: [{ src: "/img/models/stream-ultra-x.jpg", alt: "EcoFlow STREAM Ultra X" }],
+    images: [{ src: "/img/models/stream-ultra-x.png", alt: "EcoFlow STREAM Ultra X" }],
   },
   {
     slug: "stream-ac",
@@ -761,7 +761,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste instapmodel EcoFlow", description: "AC-koppeling aan je bestaande omvormer." },
     ],
     ratings: { performance: 8.0, installation: 9.0, app: 8.5, value: 8.6, support: 7.8, durability: 8.5 },
-    images: [{ src: "/img/models/stream-ac.jpg", alt: "EcoFlow STREAM AC" }],
+    images: [{ src: "/img/models/stream-ac.png", alt: "EcoFlow STREAM AC" }],
   },
   {
     slug: "stream-pro",
@@ -806,7 +806,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Snelste ontladen bij EcoFlow compact", description: "1200 W ontlaad — 50% meer dan STREAM AC." },
     ],
     ratings: { performance: 8.4, installation: 8.8, app: 8.5, value: 8.4, support: 7.8, durability: 8.6 },
-    images: [{ src: "/img/models/stream-pro.jpg", alt: "EcoFlow STREAM Pro" }],
+    images: [{ src: "/img/models/stream-pro.png", alt: "EcoFlow STREAM Pro" }],
   },
   {
     slug: "stream-ac-pro",
@@ -849,7 +849,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Best voor krachtige AC-koppeling", description: "1200 W via AC — voor wie meer vermogen nodig heeft." },
     ],
     ratings: { performance: 8.2, installation: 9.0, app: 8.5, value: 8.5, support: 7.8, durability: 8.5 },
-    images: [{ src: "/img/models/stream-ac-pro.jpg", alt: "EcoFlow STREAM AC Pro" }],
+    images: [{ src: "/img/models/stream-ac-pro.png", alt: "EcoFlow STREAM AC Pro" }],
   },
   {
     slug: "stream-max",
@@ -894,7 +894,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste instap EcoFlow STREAM", description: "Laagste prijs in de lijn, met 1 MPPT." },
     ],
     ratings: { performance: 8.0, installation: 9.2, app: 8.5, value: 9.0, support: 7.8, durability: 8.4 },
-    images: [{ src: "/img/models/stream-max.jpg", alt: "EcoFlow STREAM Max" }],
+    images: [{ src: "/img/models/stream-max.png", alt: "EcoFlow STREAM Max" }],
   },
 
   // ─────────────────────────────────────────────
@@ -942,7 +942,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor dynamische tarieven NL", description: "P1-dongle ready voor Tibber, ANWB en Frank." },
     ],
     ratings: { performance: 8.2, installation: 8.5, app: 7.8, value: 8.0, support: 8.2, durability: 8.5 },
-    images: [{ src: "/img/models/base.jpg", alt: "Zinvolt Base" }],
+    images: [{ src: "/img/models/base.png", alt: "Zinvolt Base" }],
   },
 
   // ─────────────────────────────────────────────
@@ -990,7 +990,7 @@ export const MODELS: BatteryModel[] = [
       { label: "Beste voor Tibber-gebruikers", description: "Directe koppeling met Tibber P1-dongle." },
     ],
     ratings: { performance: 8.1, installation: 8.3, app: 7.3, value: 8.3, support: 7.4, durability: 8.3 },
-    images: [{ src: "/img/models/x2400-ac.jpg", alt: "Lunergy X2400 AC" }],
+    images: [{ src: "/img/models/x2400-ac.png", alt: "Lunergy X2400 AC" }],
   },
 
   // ─────────────────────────────────────────────
