@@ -4,16 +4,20 @@ import { BRANDS, getBrand } from "./data/brands";
 /**
  * URL builders — single source of truth for every page template.
  *
- * New structure (from sheet):
+ * Structure:
  *   /[brand]                    → brand hub
  *   /[brand]/ervaringen         → brand experience
- *   /[brand]/[model]            → product page
- *   /[brand]/[model]/review     → product review
+ *   /[brand]/[model]            → unified product + review page
+ *   /[brand]/[model]/kortingscode → product discount page
  *   /[brand-a]-vs-[brand-b]     → brand comparison (root level, detected in [brand] route)
  *   /merken                     → brands overview
  *   /beste-plug-in-batterij     → ranking page
  *   /plug-in-batterij-vergelijken → comparison hub
  *   /blog / /blog/[slug]        → editorial content
+ *
+ * NOTE: `review()` is kept as an alias for `product()` so old internal links keep
+ * working. The `/review` URL itself is permanently redirected (308) in
+ * `next.config.ts` to the canonical product URL.
  */
 export const urls = {
   home: () => "/",
@@ -30,11 +34,15 @@ export const urls = {
   brandInstall: (brandSlug: string) => `/${brandSlug}/installeren`,
   brandDiscount: (brandSlug: string) => `/${brandSlug}/kortingscode`,
 
-  // Product pages — nested under brand
+  // Product pages — nested under brand (review is unified into product page)
   product: (brandSlug: string, modelSlug: string) => `/${brandSlug}/${modelSlug}`,
-  review: (brandSlug: string, modelSlug: string) => `/${brandSlug}/${modelSlug}/review`,
+  review: (brandSlug: string, modelSlug: string) => `/${brandSlug}/${modelSlug}`,
   modelDiscount: (brandSlug: string, modelSlug: string) =>
     `/${brandSlug}/${modelSlug}/kortingscode`,
+
+  // In-page anchor on the unified product page that scrolls to long-form test
+  reviewSection: (brandSlug: string, modelSlug: string) =>
+    `/${brandSlug}/${modelSlug}#test`,
 
   // Brand-vs-Brand comparison (root level slug)
   vs: (brandSlugA: string, brandSlugB: string) => `/${brandSlugA}-vs-${brandSlugB}`,
@@ -105,51 +113,14 @@ export function relatedForProduct(brandSlug: string, modelSlug: string): {
   };
 }
 
-/** Related links for a Review page. */
-export function relatedForReview(brandSlug: string, modelSlug: string): {
-  alternatives: LinkItem[];
-  comparisons: LinkItem[];
-  lists: LinkItem[];
-} {
-  const m = MODELS.find((x) => x.brandSlug === brandSlug && x.slug === modelSlug);
-  if (!m) return { alternatives: [], comparisons: [], lists: [] };
-  const alternatives = MODELS.filter(
-    (x) => x.slug !== m.slug && x.status !== "coming-soon",
-  ).slice(0, 3);
-
-  return {
-    alternatives: alternatives.map((a) => ({
-      href: urls.product(a.brandSlug, a.slug),
-      label: a.name,
-      kicker: "Alternatief",
-      intent: a.verdict.oneLiner,
-    })),
-    comparisons: alternatives.map((a) => ({
-      href: urls.vs(m.brandSlug, a.brandSlug),
-      label: `${getBrand(m.brandSlug)?.name} vs ${getBrand(a.brandSlug)?.name}`,
-      kicker: "Vergelijk direct",
-      intent: "Specs, prijs en verdict naast elkaar.",
-    })),
-    lists: [
-      {
-        href: urls.bestList(),
-        label: "Beste plug-in batterij 2026",
-        kicker: "Ranglijst",
-        intent: "Waar staat dit model op onze officiële ranglijst?",
-      },
-    ],
-  };
-}
-
 /** Related links for a Brand page. */
 export function relatedForBrand(brandSlug: string): {
   models: LinkItem[];
   install: LinkItem[];
   discount: LinkItem[];
-  reviews: LinkItem[];
 } {
   const b = getBrand(brandSlug);
-  if (!b) return { models: [], install: [], discount: [], reviews: [] };
+  if (!b) return { models: [], install: [], discount: [] };
   const models = getModelsByBrand(brandSlug).filter(
     (m) => m.status !== "coming-soon",
   );
@@ -176,11 +147,6 @@ export function relatedForBrand(brandSlug: string): {
         intent: "Werkende kortingscodes en acties.",
       },
     ],
-    reviews: models.map((m) => ({
-      href: urls.review(b.slug, m.slug),
-      label: `${m.name} review`,
-      intent: "Onze redactietest van dit model.",
-    })),
   };
 }
 

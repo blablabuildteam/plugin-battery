@@ -50,6 +50,7 @@ export function BrandExperienceTemplate({ brandSlug }: { brandSlug: string }) {
     {
       title: `Modellen van ${brand.name}`,
       eyebrow: "Catalogus",
+      intro: "Specs, prijs en redactie-test per model.",
       items: related.models,
     },
     {
@@ -61,11 +62,6 @@ export function BrandExperienceTemplate({ brandSlug }: { brandSlug: string }) {
       title: `Kortingscodes`,
       eyebrow: "Actueel",
       items: related.discount,
-    },
-    {
-      title: `Individuele reviews`,
-      eyebrow: "Per model",
-      items: related.reviews,
     },
   ];
 

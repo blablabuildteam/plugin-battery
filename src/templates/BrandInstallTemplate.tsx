@@ -58,6 +58,7 @@ export function BrandInstallTemplate({ brandSlug }: { brandSlug: string }) {
     {
       title: `Alle ${brand.name} modellen`,
       eyebrow: "Catalogus",
+      intro: "Specs, prijs en redactie-test per model.",
       items: related.models,
     },
     {
@@ -75,11 +76,6 @@ export function BrandInstallTemplate({ brandSlug }: { brandSlug: string }) {
           intent: "Wat 312 lezers vinden van dit merk.",
         },
       ],
-    },
-    {
-      title: "Individuele reviews",
-      eyebrow: "Tests",
-      items: related.reviews,
     },
   ];
 

@@ -135,10 +135,10 @@ export function ProductHero({ model }: { model: BatteryModel }) {
                     Bekijk bij {brand.name} →
                   </CTAButton>
                   <CTAButton
-                    href={urls.review(model.brandSlug, model.slug)}
+                    href={urls.reviewSection(model.brandSlug, model.slug)}
                     variant="secondary"
                   >
-                    Lees onze test
+                    Spring naar test ↓
                   </CTAButton>
                 </div>
                 <div className="mt-4 text-[11px] text-ink-3 leading-relaxed">

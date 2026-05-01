@@ -50,7 +50,6 @@ export function BrandDiscountTemplate({ brandSlug }: { brandSlug: string }) {
         intent: "Wat onze lezers vinden van dit merk.",
       },
     ] },
-    { title: "Reviews per model", eyebrow: "Tests", items: related.reviews },
   ];
 
   return (

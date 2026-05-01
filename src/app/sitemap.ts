@@ -34,19 +34,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   for (const m of MODELS) {
-    entries.push(
-      {
-        url: `${base}${urls.product(m.brandSlug, m.slug)}`,
-        lastModified: now,
-        priority: m.status === "coming-soon" ? 0.6 : 0.9,
-        changeFrequency: "weekly",
-      },
-    );
+    entries.push({
+      url: `${base}${urls.product(m.brandSlug, m.slug)}`,
+      lastModified: now,
+      priority: m.status === "coming-soon" ? 0.6 : 0.9,
+      changeFrequency: "weekly",
+    });
     if (m.status !== "coming-soon") {
-      entries.push(
-        { url: `${base}${urls.review(m.brandSlug, m.slug)}`, lastModified: now, priority: 0.85, changeFrequency: "monthly" },
-        { url: `${base}${urls.modelDiscount(m.brandSlug, m.slug)}`, lastModified: now, priority: 0.7, changeFrequency: "daily" },
-      );
+      entries.push({
+        url: `${base}${urls.modelDiscount(m.brandSlug, m.slug)}`,
+        lastModified: now,
+        priority: 0.7,
+        changeFrequency: "daily",
+      });
     }
   }
 

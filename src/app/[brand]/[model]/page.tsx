@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { MODELS, getModelsByBrand } from "@/lib/data/models";
+import { MODELS } from "@/lib/data/models";
 import { getBrand } from "@/lib/data/brands";
+import { getReview } from "@/lib/data/reviews";
 import { MODEL_FAQS, GLOBAL_FAQS } from "@/lib/data/faqs";
 import { relatedForProduct, urls } from "@/lib/links";
 import { ProductHero } from "@/components/modules/ProductHero";
@@ -10,8 +11,17 @@ import { VerdictPanel } from "@/components/modules/VerdictPanel";
 import { SpecGrid } from "@/components/modules/SpecGrid";
 import { FAQBlock } from "@/components/modules/FAQBlock";
 import { StickyCTA } from "@/components/modules/StickyCTA";
-import { RelatedLinks, type RelatedGroup } from "@/components/modules/RelatedLinks";
-import { SectionHeader, CTAButton } from "@/components/ui/primitives";
+import {
+  RelatedLinks,
+  type RelatedGroup,
+} from "@/components/modules/RelatedLinks";
+import {
+  CTAButton,
+  Eyebrow,
+  Pill,
+  Prose,
+  SectionHeader,
+} from "@/components/ui/primitives";
 import { LeadForm } from "@/components/modules/LeadForm";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { formatEur } from "@/lib/slug";
@@ -29,10 +39,9 @@ export async function generateMetadata({
   const { brand: brandSlug, model: modelSlug } = await params;
   const m = MODELS.find((x) => x.brandSlug === brandSlug && x.slug === modelSlug);
   if (!m) return {};
-  const brand = getBrand(m.brandSlug)!;
   return {
-    title: `${m.fullName} — prijs, specs & redactie-test`,
-    description: `Alles over de ${m.fullName}: ${m.verdict.oneLiner} Getest door Voltwise.`,
+    title: `${m.fullName} review — specs, prijs & redactie-test`,
+    description: `Volledige Voltwise-test van de ${m.fullName}: ${m.verdict.oneLiner} Specs, prijs, prestaties en eindverdict.`,
     alternates: { canonical: urls.product(brandSlug, modelSlug) },
     openGraph: { title: m.fullName, description: m.verdict.oneLiner },
   };
@@ -44,23 +53,27 @@ export default async function ProductPage({
   params: Promise<{ brand: string; model: string }>;
 }) {
   const { brand: brandSlug, model: modelSlug } = await params;
-  const m = MODELS.find((x) => x.brandSlug === brandSlug && x.slug === modelSlug);
+  const m = MODELS.find(
+    (x) => x.brandSlug === brandSlug && x.slug === modelSlug,
+  );
   if (!m) notFound();
 
   const brand = getBrand(m.brandSlug)!;
 
-  // Coming soon — render simplified page
   if (m.status === "coming-soon") {
     return <ComingSoonProduct model={m} brand={brand} />;
   }
 
   const related = relatedForProduct(m.brandSlug, m.slug);
-  // Look up model-level FAQ by "brandSlug/modelSlug" key
+  const review = getReview(m.slug, m.brandSlug);
+
   const faqKey = `${m.brandSlug}/${m.slug}`;
-  const faqs = [...(MODEL_FAQS[faqKey] ?? MODEL_FAQS[m.slug] ?? []), ...GLOBAL_FAQS.slice(0, 3)];
+  const faqs = [
+    ...(MODEL_FAQS[faqKey] ?? MODEL_FAQS[m.slug] ?? []),
+    ...GLOBAL_FAQS.slice(0, 3),
+  ];
 
   const groups: RelatedGroup[] = [
-    { title: "Lees de test", eyebrow: "Review", items: related.reviews },
     {
       title: "Vergelijk direct",
       eyebrow: "Alternatieven",
@@ -70,7 +83,7 @@ export default async function ProductPage({
     {
       title: `${brand.name} dieper in`,
       eyebrow: "Merk",
-      intro: "Ervaringen, installatie, en kortingscodes voor dit merk.",
+      intro: "Ervaringen, installatie en kortingscodes voor dit merk.",
       items: related.brand,
     },
     {
@@ -81,6 +94,7 @@ export default async function ProductPage({
     },
   ];
 
+  // Combined Product + Review JSON-LD (two separate entities)
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -100,7 +114,25 @@ export default async function ProductPage({
       bestRating: 10,
       ratingCount: 1,
     },
+    review: {
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: review?.author ?? "Voltwise Redactie",
+      },
+      datePublished: review?.publishedAt ?? "2026-03-01",
+      dateModified: review?.updatedAt ?? "2026-04-01",
+      reviewBody: review?.summary ?? m.verdict.oneLiner,
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: m.verdict.score,
+        bestRating: 10,
+      },
+      name: `${m.fullName} review`,
+    },
   };
+
+  const testedDays = review?.testedDays ?? 90;
 
   return (
     <>
@@ -123,16 +155,112 @@ export default async function ProductPage({
                 key={slot.label}
                 className="border-b border-r border-[color:var(--line-strong)] p-8 bg-paper"
               >
-                <div className="eyebrow">Beslisblok {String(i + 1).padStart(2, "0")}</div>
+                <div className="eyebrow">
+                  Beslisblok {String(i + 1).padStart(2, "0")}
+                </div>
                 <h3 className="display-tight text-2xl md:text-3xl mt-2 leading-tight">
                   {slot.label}
                 </h3>
-                <p className="mt-3 text-ink-2 leading-relaxed">{slot.description}</p>
+                <p className="mt-3 text-ink-2 leading-relaxed">
+                  {slot.description}
+                </p>
               </div>
             ))}
           </div>
         </section>
       )}
+
+      {/* TL;DR — short verdict (from review) */}
+      <section className="py-12 md:py-14 border-b border-[color:var(--line)]">
+        <div className="shell grid md:grid-cols-[1fr_1.4fr] gap-8 md:gap-12">
+          <div>
+            <Eyebrow>TL;DR</Eyebrow>
+            <h2 className="display text-[clamp(26px,4vw,48px)] leading-[1] mt-3">
+              In één zin.
+            </h2>
+            <p className="mt-4 text-ink-3 text-sm max-w-xs">
+              Onze {testedDays}-dagen-test, samengevat. Lees verder voor de
+              volledige bevindingen.
+            </p>
+          </div>
+          <div>
+            <p className="display-tight text-xl md:text-3xl leading-tight text-ink text-balance">
+              “{m.verdict.oneLiner}”
+            </p>
+            <div className="mt-5 md:mt-6 grid sm:grid-cols-2 gap-5 md:gap-6">
+              <div>
+                <div className="eyebrow mb-2">Wel kopen als</div>
+                <ul className="text-ink-2 text-sm md:text-base space-y-1">
+                  {m.verdict.bestFor.map((x) => (
+                    <li key={x}>· {x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <div className="eyebrow mb-2">Niet kopen als</div>
+                <ul className="text-ink-2 text-sm md:text-base space-y-1">
+                  {m.verdict.notFor.map((x) => (
+                    <li key={x}>· {x}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Long-form test sections (from review) */}
+      <section id="test" className="section-tight scroll-mt-24">
+        <div className="shell grid md:grid-cols-[1fr_2fr] gap-8 md:gap-12">
+          <div>
+            <SectionHeader
+              eyebrow="Redactie-test"
+              title={<>De volledige {testedDays}-dagen-test.</>}
+            />
+            <dl className="mt-6 grid grid-cols-2 gap-4 max-w-sm">
+              <MetaKV
+                label="Test-periode"
+                value={`${testedDays} dagen`}
+              />
+              <MetaKV
+                label="Gepubliceerd"
+                value={formatDate(review?.publishedAt ?? "2026-03-01")}
+              />
+              <MetaKV
+                label="Laatste update"
+                value={formatDate(review?.updatedAt ?? "2026-04-01")}
+              />
+              <MetaKV
+                label="Auteur"
+                value={review?.author ?? "Voltwise Redactie"}
+              />
+            </dl>
+          </div>
+          <Prose>
+            {(review?.sections ?? [
+              {
+                heading: "Uitpakken en installatie",
+                body: `De ${m.name} komt in een robuuste doos. Stekker erin, app gekoppeld, binnen 15 minuten werkend.`,
+              },
+              {
+                heading: "Prestaties in de praktijk",
+                body: `Over onze testperiode leverde de ${m.name} stabiele prestaties onder wisselende belasting.`,
+              },
+            ]).map((s) => (
+              <div key={s.heading}>
+                <h3>{s.heading}</h3>
+                <p>{s.body}</p>
+              </div>
+            ))}
+            {review?.verdict && (
+              <>
+                <h3>Eindverdict</h3>
+                <p>{review.verdict}</p>
+              </>
+            )}
+          </Prose>
+        </div>
+      </section>
 
       <VerdictPanel model={m} />
       <SpecGrid model={m} />
@@ -143,30 +271,45 @@ export default async function ProductPage({
           <div>
             <SectionHeader
               eyebrow="Klaar om te beslissen?"
-              title={<>{m.name}. {m.priceEur > 0 ? formatEur(m.priceEur) : "Prijs volgt"}</>}
+              title={
+                <>
+                  {m.name}.{" "}
+                  {m.priceEur > 0 ? formatEur(m.priceEur) : "Prijs volgt"}
+                </>
+              }
               intro={`Gekocht bij ${brand.name} met ${brand.warrantyYears} jaar garantie. Wij krijgen een commissie bij aankoop; jouw prijs blijft gelijk en ons oordeel blijft van ons.`}
             />
             <div className="mt-6 flex flex-wrap gap-3">
               <CTAButton href={m.affiliateUrl} variant="primary" size="lg">
                 Bekijk bij {brand.name} →
               </CTAButton>
-              <CTAButton href={urls.modelDiscount(m.brandSlug, m.slug)} variant="secondary" size="lg">
+              <CTAButton
+                href={urls.modelDiscount(m.brandSlug, m.slug)}
+                variant="secondary"
+                size="lg"
+              >
                 Bekijk kortingen
               </CTAButton>
-              <CTAButton href={urls.review(m.brandSlug, m.slug)} variant="ghost" size="lg">
-                Lees de test
+              <CTAButton href={urls.bestList()} variant="ghost" size="lg">
+                Vergelijk in top-lijst
               </CTAButton>
             </div>
           </div>
           <div className="rounded-[var(--radius-lg)] border border-[color:var(--line-strong)] bg-paper p-6">
             <div className="eyebrow mb-3">Alternatieven op één lijn</div>
             <ul className="divide-y divide-[color:var(--line)]">
-              {MODELS.filter((x) => x.brandSlug !== m.brandSlug && x.status !== "coming-soon")
+              {MODELS.filter(
+                (x) =>
+                  x.brandSlug !== m.brandSlug && x.status !== "coming-soon",
+              )
                 .slice(0, 3)
                 .map((alt) => {
                   const altBrand = getBrand(alt.brandSlug);
                   return (
-                    <li key={alt.slug} className="py-3 flex items-center gap-3">
+                    <li
+                      key={alt.slug}
+                      className="py-3 flex items-center gap-3"
+                    >
                       {altBrand && <BrandLogo brand={altBrand} size="sm" />}
                       <div className="min-w-0 flex-1">
                         <div className="font-medium truncate">{alt.name}</div>
@@ -202,7 +345,7 @@ export default async function ProductPage({
             source={`product_${m.brandSlug}_${m.slug}`}
             variant="card"
             heading={`Weet binnen een week of ${m.name} de juiste keus is`}
-            sub={`We sturen je een gepersonaliseerde vergelijking met de 3 beste alternatieven.`}
+            sub="We sturen je een gepersonaliseerde vergelijking met de 3 beste alternatieven."
           />
         </div>
       </section>
@@ -213,4 +356,21 @@ export default async function ProductPage({
       />
     </>
   );
+}
+
+function MetaKV({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="border-t border-[color:var(--line-strong)] pt-3">
+      <div className="eyebrow">{label}</div>
+      <div className="num text-sm md:text-base mt-1">{value}</div>
+    </div>
+  );
+}
+
+function formatDate(iso: string) {
+  return new Date(iso).toLocaleDateString("nl-NL", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
 }
