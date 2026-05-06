@@ -20,11 +20,11 @@ import { ComparisonTable } from "@/components/modules/ComparisonTable";
 export const metadata: Metadata = {
   title: "Beste plug-in batterij 2026 — getest & gerangschikt",
   description:
-    "De officiële Voltwise ranglijst: beste plug-in thuisbatterij van 2026. Getest over 90+ dagen per model. 6 redactie-dimensies. Update: april 2026.",
+    "De officiële Voltguide ranglijst: beste plug-in thuisbatterij van 2026. Getest over 90+ dagen per model. 6 redactie-dimensies. Update: april 2026.",
   alternates: { canonical: urls.bestList() },
   openGraph: {
     title: "Beste plug-in batterij 2026",
-    description: "De officiële Voltwise ranglijst van 2026.",
+    description: "De officiële Voltguide ranglijst van 2026.",
   },
 };
 
@@ -40,7 +40,7 @@ export default function BestListPage() {
     itemListElement: ranked.map((m, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `https://voltwise.nl${urls.product(m.brandSlug, m.slug)}`,
+      url: `https://project-whqwu.vercel.app${urls.product(m.brandSlug, m.slug)}`,
       name: m.fullName,
     })),
   };

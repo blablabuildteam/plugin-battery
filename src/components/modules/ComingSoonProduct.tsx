@@ -46,7 +46,7 @@ export function ComingSoonProduct({
         <div className="rounded-[var(--radius-lg)] border border-[color:var(--line-strong)] bg-paper-2/60 p-6 mb-8 text-left">
           <p className="text-sm text-ink-2">
             We zijn bezig met het verzamelen van specificaties, reviews en testdata voor dit model.
-            Ontvang een bericht zodra de volledige pagina live is — schrijf je in voor de wekelijkse Voltwise-gids.
+            Ontvang een bericht zodra de volledige pagina live is — schrijf je in voor de wekelijkse Voltguide-gids.
           </p>
         </div>
 

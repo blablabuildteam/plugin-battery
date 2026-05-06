@@ -15,7 +15,7 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 export const metadata = {
   title: "De eerlijke keuzegids voor plug-in thuisbatterijen",
   description:
-    "Voltwise test, vergelijkt en rangschikt plug-in thuisbatterijen. Vind binnen 2 minuten het model dat bij jou past — zonder webshop-ruis.",
+    "Voltguide test, vergelijkt en rangschikt plug-in thuisbatterijen. Vind binnen 2 minuten het model dat bij jou past — zonder webshop-ruis.",
 };
 
 export default function HomePage() {
@@ -197,7 +197,7 @@ function HowWeTest() {
           </div>
           <p className="text-paper/70 text-base md:text-lg max-w-md">
             Geen fabrikanten die ons sturen welk model we testen. Geen
-            redactionele inzage vooraf. Geen betaalde "aanbevelingen". Voltwise
+            redactionele inzage vooraf. Geen betaalde "aanbevelingen". Voltguide
             draait op affiliate-commissies en lezers die doorklikken na een
             verdict dat ze vertrouwen.
           </p>

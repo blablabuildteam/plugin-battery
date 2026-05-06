@@ -22,7 +22,7 @@ export function ProductHero({ model }: { model: BatteryModel }) {
           className="text-xs text-ink-3 mb-8 md:mb-10 rise rise-1 overflow-x-auto whitespace-nowrap"
         >
           <Link href="/" className="hover:text-ink">
-            Voltwise
+            Voltguide
           </Link>
           <span className="mx-2">/</span>
           <Link href={urls.allProducts()} className="hover:text-ink">

@@ -1,14 +1,14 @@
 export const SITE = {
-  name: "Voltwise",
+  name: "Voltguide",
   tagline: "De eerlijke keuzegids voor plug-in thuisbatterijen",
-  url: "https://voltwise.nl",
+  url: "https://project-whqwu.vercel.app",
   locale: "nl_NL",
   currency: "EUR",
-  author: "Voltwise Redactie",
-  email: "redactie@voltwise.nl",
+  author: "Voltguide Redactie",
+  email: "redactie@voltguide.nl",
   social: {
-    x: "https://x.com/voltwise",
-    youtube: "https://youtube.com/@voltwise",
+    x: "https://x.com/voltguide",
+    youtube: "https://youtube.com/@voltguide",
   },
 };
 

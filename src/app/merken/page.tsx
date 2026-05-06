@@ -7,7 +7,7 @@ import { SectionHeader, Pill } from "@/components/ui/primitives";
 export const metadata = {
   title: "Alle merken plug-in batterijen",
   description:
-    "Overzicht van alle merken plug-in thuisbatterijen die Voltwise test: Anker Solix, EcoFlow, Zendure, Jackery, Bluetti en meer.",
+    "Overzicht van alle merken plug-in thuisbatterijen die Voltguide test: Anker Solix, EcoFlow, Zendure, Jackery, Bluetti en meer.",
   alternates: { canonical: "/merken" },
 };
 

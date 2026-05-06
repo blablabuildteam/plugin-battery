@@ -7,7 +7,7 @@ import { urls } from "@/lib/links";
 export const metadata = {
   title: "Plug-in batterij kopen — de complete gids",
   description:
-    "De Voltwise gids voor plug-in thuisbatterijen: hoe kies je, hoe bereken je de juiste capaciteit, en welke valkuilen moet je vermijden.",
+    "De Voltguide gids voor plug-in thuisbatterijen: hoe kies je, hoe bereken je de juiste capaciteit, en welke valkuilen moet je vermijden.",
   alternates: { canonical: urls.guide() },
 };
 

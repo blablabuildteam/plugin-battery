@@ -6,7 +6,7 @@ import { track } from "@/lib/tracking";
 
 /**
  * Leadgen: "Wekelijkse gids" — captures email + optional profile data
- * for segmented nurture. Tracking hooks wired to window.voltwise.track.
+ * for segmented nurture. Tracking hooks wired to window.voltguide.track.
  */
 export function LeadForm({
   variant = "inline",
@@ -62,10 +62,10 @@ export function LeadForm({
         <Pill tone="accent">Bevestigd</Pill>
         <h3 className="display-tight text-2xl mt-3">Check je inbox.</h3>
         <p className="mt-2 text-trust-ink/80 text-sm max-w-md">
-          We sturen je de eerstvolgende vrijdag de Voltwise gids. Wil je eerder
+          We sturen je de eerstvolgende vrijdag de Voltguide gids. Wil je eerder
           advies? Stuur een e-mail naar{" "}
-          <a href="mailto:redactie@voltwise.nl" className="lnk">
-            redactie@voltwise.nl
+          <a href="mailto:redactie@voltguide.nl" className="lnk">
+            redactie@voltguide.nl
           </a>
           .
         </p>

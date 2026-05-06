@@ -64,7 +64,7 @@ export const BRANDS: Brand[] = [
     warrantyYears: 10,
     affiliateUrl: "https://affiliate.example/zendure?ref=voltwise",
     discountCode: {
-      code: "VOLTWISE-ZEN",
+      code: "VOLTGUIDE-ZEN",
       value: "6% korting op SolarFlow-sets",
     },
     accentColor: "#F66E1C",
@@ -93,7 +93,7 @@ export const BRANDS: Brand[] = [
     warrantyYears: 10,
     affiliateUrl: "https://affiliate.example/anker-solix?ref=voltwise",
     discountCode: {
-      code: "VOLTWISE50",
+      code: "VOLTGUIDE50",
       value: "€50 korting bij Anker SOLIX",
       expires: "2026-12-31",
     },
@@ -123,7 +123,7 @@ export const BRANDS: Brand[] = [
     warrantyYears: 10,
     affiliateUrl: "https://affiliate.example/ecoflow?ref=voltwise",
     discountCode: {
-      code: "VOLTWISE-ECO",
+      code: "VOLTGUIDE-ECO",
       value: "€75 korting op STREAM-serie",
       expires: "2026-09-30",
     },

@@ -8,7 +8,7 @@ import { urls } from "@/lib/links";
 export const metadata = {
   title: "Alle plug-in thuisbatterijen — complete database 2026",
   description:
-    "Bekijk alle plug-in thuisbatterijen die Voltwise test. Filter op prijs, capaciteit, merk en geschiktheid. Bijgewerkt per 14 dagen.",
+    "Bekijk alle plug-in thuisbatterijen die Voltguide test. Filter op prijs, capaciteit, merk en geschiktheid. Bijgewerkt per 14 dagen.",
   alternates: { canonical: urls.allProducts() },
 };
 

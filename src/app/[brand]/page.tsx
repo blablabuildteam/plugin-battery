@@ -35,7 +35,7 @@ export async function generateMetadata({
     if (!a || !b) return {};
     return {
       title: `${a.name} vs ${b.name} — welke is beter in 2026?`,
-      description: `Directe vergelijking van ${a.name} en ${b.name}: modellen, specs, prijs en ons eindverdict. Onafhankelijk samengesteld door Voltwise.`,
+      description: `Directe vergelijking van ${a.name} en ${b.name}: modellen, specs, prijs en ons eindverdict. Onafhankelijk samengesteld door Voltguide.`,
       alternates: { canonical: urls.vs(a.slug, b.slug) },
     };
   }
@@ -45,7 +45,7 @@ export async function generateMetadata({
   if (!b) return {};
   return {
     title: `${b.name} — overzicht van alle modellen en ervaringen`,
-    description: `${b.name} uitgelicht: modellen, tests, ervaringen en kortingscodes. Onafhankelijk samengesteld door Voltwise.`,
+    description: `${b.name} uitgelicht: modellen, tests, ervaringen en kortingscodes. Onafhankelijk samengesteld door Voltguide.`,
     alternates: { canonical: urls.brand(b.slug) },
   };
 }

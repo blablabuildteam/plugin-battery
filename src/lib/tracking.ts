@@ -7,7 +7,7 @@
  */
 declare global {
   interface Window {
-    voltwise?: {
+    voltguide?: {
       track: (event: string, props?: Record<string, unknown>) => void;
     };
     dataLayer?: Array<Record<string, unknown>>;
@@ -44,7 +44,7 @@ export function track(event: TrackableEvent, props: Record<string, unknown> = {}
   }
   // Project-native bus
   try {
-    window.voltwise?.track(event, props);
+    window.voltguide?.track(event, props);
   } catch {
     /* noop */
   }

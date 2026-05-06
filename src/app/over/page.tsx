@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { StaticInfoPage } from "@/components/modules/StaticInfoPage";
 
 export const metadata: Metadata = {
-  title: "Over Voltwise",
+  title: "Over Voltguide",
   description:
-    "Leer hoe Voltwise plug-in thuisbatterijen test, vergelijkt en beoordeelt.",
+    "Leer hoe Voltguide plug-in thuisbatterijen test, vergelijkt en beoordeelt.",
 };
 
 export default function AboutPage() {
@@ -12,7 +12,7 @@ export default function AboutPage() {
     <StaticInfoPage
       eyebrow="Over ons"
       title="Onafhankelijke keuzes, zonder webshop-ruis"
-      intro="Voltwise is een redactioneel platform dat plug-in thuisbatterijen test en vergelijkt, zodat jij sneller de juiste keuze maakt."
+      intro="Voltguide is een redactioneel platform dat plug-in thuisbatterijen test en vergelijkt, zodat jij sneller de juiste keuze maakt."
     >
       <p>
         Onze focus ligt op praktische beslissingen: welk model past bij jouw

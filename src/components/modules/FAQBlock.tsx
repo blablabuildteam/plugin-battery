@@ -18,7 +18,7 @@ export function FAQBlock({
           <p className="mt-5 md:mt-6 text-ink-3 text-sm max-w-sm">
             Deze antwoorden zijn geschreven door onze redactie en bijgewerkt na
             elke nieuwe test-iteratie. Mis je een vraag?{" "}
-            <a href="mailto:redactie@voltwise.nl" className="lnk text-ink">
+            <a href="mailto:redactie@voltguide.nl" className="lnk text-ink">
               Stel hem aan de redactie
             </a>
             .

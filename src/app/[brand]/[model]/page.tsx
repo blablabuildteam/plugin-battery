@@ -41,7 +41,7 @@ export async function generateMetadata({
   if (!m) return {};
   return {
     title: `${m.fullName} review — specs, prijs & redactie-test`,
-    description: `Volledige Voltwise-test van de ${m.fullName}: ${m.verdict.oneLiner} Specs, prijs, prestaties en eindverdict.`,
+    description: `Volledige Voltguide-test van de ${m.fullName}: ${m.verdict.oneLiner} Specs, prijs, prestaties en eindverdict.`,
     alternates: { canonical: urls.product(brandSlug, modelSlug) },
     openGraph: { title: m.fullName, description: m.verdict.oneLiner },
   };
@@ -118,7 +118,7 @@ export default async function ProductPage({
       "@type": "Review",
       author: {
         "@type": "Person",
-        name: review?.author ?? "Voltwise Redactie",
+        name: review?.author ?? "Voltguide Redactie",
       },
       datePublished: review?.publishedAt ?? "2026-03-01",
       dateModified: review?.updatedAt ?? "2026-04-01",
@@ -232,7 +232,7 @@ export default async function ProductPage({
               />
               <MetaKV
                 label="Auteur"
-                value={review?.author ?? "Voltwise Redactie"}
+                value={review?.author ?? "Voltguide Redactie"}
               />
             </dl>
           </div>

@@ -30,8 +30,8 @@ export function BrandDiscountTemplate({ brandSlug }: { brandSlug: string }) {
       expires: "2026-04-30",
     },
     {
-      code: `VOLTWISE-${brand.slug.toUpperCase().slice(0, 3)}`,
-      value: "Voltwise-lezerscode: €30 korting op installatieservice",
+      code: `VOLTGUIDE-${brand.slug.toUpperCase().slice(0, 3)}`,
+      value: "Voltguide-lezerscode: €30 korting op installatieservice",
       expires: "2026-12-31",
     },
   ].filter(Boolean) as { code: string; value: string; expires?: string }[];
@@ -155,11 +155,11 @@ export function BrandDiscountTemplate({ brandSlug }: { brandSlug: string }) {
         faqs={[
           {
             q: `Werken deze ${brand.name} kortingscodes echt?`,
-            a: `Ja. Onze redactie test elke code binnen 72 uur na publicatie opnieuw. Werkt een code niet meer? Mail redactie@voltwise.nl.`,
+            a: `Ja. Onze redactie test elke code binnen 72 uur na publicatie opnieuw. Werkt een code niet meer? Mail redactie@voltguide.nl.`,
           },
           {
             q: `Waarom publiceren jullie deze kortingscodes?`,
-            a: `Voltwise ontvangt een kleine commissie bij kwalificerende aankopen. Jouw prijs blijft gelijk; ons oordeel blijft onafhankelijk.`,
+            a: `Voltguide ontvangt een kleine commissie bij kwalificerende aankopen. Jouw prijs blijft gelijk; ons oordeel blijft onafhankelijk.`,
           },
           ...GLOBAL_FAQS.slice(0, 3),
         ]}

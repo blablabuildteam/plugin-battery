@@ -18,7 +18,7 @@ export async function generateMetadata({
   if (!b) return {};
   return {
     title: `${b.name} kortingscode april 2026 — werkende codes`,
-    description: `Actuele kortingscodes en aanbiedingen voor ${b.name}. Door de Voltwise-redactie geverifieerd.`,
+    description: `Actuele kortingscodes en aanbiedingen voor ${b.name}. Door de Voltguide-redactie geverifieerd.`,
     alternates: { canonical: urls.brandDiscount(b.slug) },
   };
 }
