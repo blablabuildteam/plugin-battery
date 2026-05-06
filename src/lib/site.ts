@@ -23,7 +23,7 @@ export const SITE = {
  *   Fase 3 (+10 d): add "aeg", "zinvolt"
  *   Fase 4 (+15 d): add "lunergy"
  */
-export const INDEXED_BRANDS: string[] = [];
+export const INDEXED_BRANDS: string[] = ["anker-solix", "marstek"];
 
 export const NAV_PRIMARY = [
   { label: "Beste batterijen", href: "/beste-plug-in-batterij" },
