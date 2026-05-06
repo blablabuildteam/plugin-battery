@@ -6,6 +6,7 @@ import { getBrand } from "@/lib/data/brands";
 import { getReview } from "@/lib/data/reviews";
 import { MODEL_FAQS, GLOBAL_FAQS } from "@/lib/data/faqs";
 import { relatedForProduct, urls } from "@/lib/links";
+import { SITE, INDEXED_BRANDS } from "@/lib/site";
 import { ProductHero } from "@/components/modules/ProductHero";
 import { VerdictPanel } from "@/components/modules/VerdictPanel";
 import { SpecGrid } from "@/components/modules/SpecGrid";
@@ -39,11 +40,28 @@ export async function generateMetadata({
   const { brand: brandSlug, model: modelSlug } = await params;
   const m = MODELS.find((x) => x.brandSlug === brandSlug && x.slug === modelSlug);
   if (!m) return {};
+  const isIndexed = INDEXED_BRANDS.includes(brandSlug);
+  const canonicalUrl = urls.product(brandSlug, modelSlug);
   return {
     title: `${m.fullName} review — specs, prijs & redactie-test`,
     description: `Volledige Voltguide-test van de ${m.fullName}: ${m.verdict.oneLiner} Specs, prijs, prestaties en eindverdict.`,
-    alternates: { canonical: urls.product(brandSlug, modelSlug) },
-    openGraph: { title: m.fullName, description: m.verdict.oneLiner },
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      title: `${m.fullName} review — specs, prijs & redactie-test`,
+      description: m.verdict.oneLiner,
+      url: canonicalUrl,
+      type: "article",
+      images: m.images[0]
+        ? [{ url: m.images[0].src, alt: m.images[0].alt }]
+        : undefined,
+    },
+    ...(isIndexed && {
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true },
+      },
+    }),
   };
 }
 
@@ -94,42 +112,99 @@ export default async function ProductPage({
     },
   ];
 
-  // Combined Product + Review JSON-LD (two separate entities)
+  const pageUrl = `${SITE.url}${urls.product(m.brandSlug, m.slug)}`;
+  const datePublished = review?.publishedAt ?? `${m.introYear}-06-01`;
+  const dateModified = review?.updatedAt ?? "2026-05-06";
+  const reviewAuthor = review?.author ?? "Voltguide Redactie";
+
+  // Product schema with nested Review
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: m.fullName,
     brand: { "@type": "Brand", name: brand.name },
     description: m.hero.blurb,
+    image: m.images[0]?.src ? `${SITE.url}${m.images[0].src}` : undefined,
     offers: {
       "@type": "Offer",
       priceCurrency: "EUR",
-      price: m.priceEur,
+      price: m.priceEur > 0 ? m.priceEur : undefined,
       availability: "https://schema.org/InStock",
       url: m.affiliateUrl,
+      priceValidUntil: "2026-12-31",
     },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: m.verdict.score,
-      bestRating: 10,
-      ratingCount: 1,
-    },
+    aggregateRating: m.verdict.score > 0
+      ? {
+          "@type": "AggregateRating",
+          ratingValue: m.verdict.score,
+          bestRating: 10,
+          worstRating: 1,
+          ratingCount: review ? 1 : undefined,
+        }
+      : undefined,
     review: {
       "@type": "Review",
-      author: {
-        "@type": "Person",
-        name: review?.author ?? "Voltguide Redactie",
-      },
-      datePublished: review?.publishedAt ?? "2026-03-01",
-      dateModified: review?.updatedAt ?? "2026-04-01",
+      author: { "@type": "Organization", name: reviewAuthor },
+      datePublished,
+      dateModified,
       reviewBody: review?.summary ?? m.verdict.oneLiner,
       reviewRating: {
         "@type": "Rating",
         ratingValue: m.verdict.score,
         bestRating: 10,
+        worstRating: 1,
       },
       name: `${m.fullName} review`,
     },
+  };
+
+  // Article schema — helps AI engines cite this page as a review article
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: `${m.fullName} review — specs, prijs & redactie-test`,
+    description: `Volledige Voltguide-test van de ${m.fullName}: ${m.verdict.oneLiner}`,
+    author: {
+      "@type": "Organization",
+      name: "Voltguide",
+      url: SITE.url,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Voltguide",
+      url: SITE.url,
+    },
+    datePublished,
+    dateModified,
+    mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
+    image: m.images[0]?.src ? `${SITE.url}${m.images[0].src}` : undefined,
+    inLanguage: "nl-NL",
+    about: {
+      "@type": "Product",
+      name: m.fullName,
+      brand: { "@type": "Brand", name: brand.name },
+    },
+  };
+
+  // BreadcrumbList — improves rich results and AI context understanding
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE.url },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: brand.name,
+        item: `${SITE.url}${urls.brand(m.brandSlug)}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: m.fullName,
+        item: pageUrl,
+      },
+    ],
   };
 
   const testedDays = review?.testedDays ?? 90;
@@ -354,6 +429,30 @@ export default async function ProductPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      />
+      {faqs.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.q,
+                acceptedAnswer: { "@type": "Answer", text: faq.a },
+              })),
+            }),
+          }}
+        />
+      )}
     </>
   );
 }

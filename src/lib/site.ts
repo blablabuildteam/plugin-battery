@@ -1,7 +1,7 @@
 export const SITE = {
   name: "Voltguide",
   tagline: "De eerlijke keuzegids voor plug-in thuisbatterijen",
-  url: "https://project-whqwu.vercel.app",
+  url: "https://voltguide.nl",
   locale: "nl_NL",
   currency: "EUR",
   author: "Voltguide Redactie",
@@ -11,6 +11,19 @@ export const SITE = {
     youtube: "https://youtube.com/@voltguide",
   },
 };
+
+/**
+ * Phased indexing allow-list.
+ * Add a brand slug here to make all its pages indexable + visible in sitemap.
+ * Empty array = everything stays noindex (pre-launch / staging).
+ *
+ * Suggested rollout:
+ *   Fase 1 (+0 d):  ["anker-solix", "marstek"]
+ *   Fase 2 (+5 d):  add "ecoflow", "zendure"
+ *   Fase 3 (+10 d): add "aeg", "zinvolt"
+ *   Fase 4 (+15 d): add "lunergy"
+ */
+export const INDEXED_BRANDS: string[] = [];
 
 export const NAV_PRIMARY = [
   { label: "Beste batterijen", href: "/beste-plug-in-batterij" },
