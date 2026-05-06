@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { MODELS } from "@/lib/data/models";
+import { MODELS, MODEL_COUNT } from "@/lib/data/models";
 import { getBrand } from "@/lib/data/brands";
 import { GLOBAL_FAQS } from "@/lib/data/faqs";
 import { urls } from "@/lib/links";
@@ -59,7 +59,7 @@ export default function BestListPage() {
             <span className="display-italic">batterij</span> van 2026.
           </h1>
           <p className="mt-5 md:mt-6 max-w-2xl text-base md:text-xl text-ink-2 leading-relaxed">
-            Na 6.400 uur testen, 214 modellen beoordeeld en duizend keer kwaad
+            Na uitgebreid testen, {MODEL_COUNT} modellen beoordeeld en duizend keer kwaad
             kijken naar app-vertalingen: dit is onze officiële ranglijst.
           </p>
 

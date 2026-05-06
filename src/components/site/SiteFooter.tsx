@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { BRANDS } from "@/lib/data/brands";
-import { MODELS } from "@/lib/data/models";
+import { MODELS, MODEL_COUNT } from "@/lib/data/models";
 import { urls } from "@/lib/links";
 
 export function SiteFooter() {
@@ -22,7 +22,7 @@ export function SiteFooter() {
               Onafhankelijk
             </span>
             <span className="text-[11px] tracking-[0.16em] uppercase rounded-full border border-paper/30 px-3 py-1">
-              214 modellen getest
+              {MODEL_COUNT} modellen getest
             </span>
             <span className="text-[11px] tracking-[0.16em] uppercase rounded-full border border-accent text-accent px-3 py-1">
               Since 2023

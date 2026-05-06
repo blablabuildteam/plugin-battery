@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { NAV_PRIMARY, SITE } from "@/lib/site";
+import { MODEL_COUNT } from "@/lib/data/models";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -27,7 +28,7 @@ export function SiteHeader() {
         <div className="shell py-2 flex items-center justify-between gap-4 text-[10px] md:text-[11px] tracking-[0.14em] uppercase text-ink-3">
           <span className="truncate">Editie 14 · Lente 2026</span>
           <span className="hidden lg:inline">
-            Onafhankelijk · Niet-gesponsord · 214 modellen getest
+            Onafhankelijk · Niet-gesponsord · {MODEL_COUNT} modellen getest
           </span>
           <Link href="/nieuwsbrief" className="lnk whitespace-nowrap">
             Wekelijkse gids →

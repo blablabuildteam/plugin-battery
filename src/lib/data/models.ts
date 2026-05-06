@@ -1442,6 +1442,9 @@ export function getModelsByBrand(brandSlug: string) {
   return MODELS.filter((m) => m.brandSlug === brandSlug);
 }
 
+/** Total number of models in the live database — use this instead of hardcoded counts. */
+export const MODEL_COUNT = MODELS.length;
+
 /** All models with enough data for public listing (non-coming-soon, or include all) */
 export function getLiveModels() {
   return MODELS.filter((m) => m.status !== "coming-soon");

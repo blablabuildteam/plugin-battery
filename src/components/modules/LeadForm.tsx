@@ -83,7 +83,7 @@ export function LeadForm({
       }
     >
       <div className="flex items-center gap-3 mb-2">
-        <Pill tone="trust">Leadgen</Pill>
+        <Pill tone="trust">Nieuwsbrief</Pill>
         <span className="text-[11px] text-ink-3">Gratis · Uitschrijven in 1 klik</span>
       </div>
       <h3 className="display-tight text-2xl md:text-3xl">{heading}</h3>

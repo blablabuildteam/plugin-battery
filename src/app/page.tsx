@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MODELS } from "@/lib/data/models";
+import { MODELS, MODEL_COUNT } from "@/lib/data/models";
 import { BRANDS } from "@/lib/data/brands";
 import { GLOBAL_FAQS } from "@/lib/data/faqs";
 import { urls } from "@/lib/links";
@@ -73,7 +73,7 @@ function HeroHome() {
           </div>
 
           <div className="mt-12 md:mt-16 grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-8 md:gap-6 max-w-3xl rise rise-5">
-            <HeroNumber n="214" label="Modellen getest" />
+            <HeroNumber n={String(MODEL_COUNT)} label="Modellen getest" />
             <HeroNumber n="6.400u" label="Uur op de meter" />
             <HeroNumber n="€0" label="Gesponsord geld" />
             <HeroNumber n="92%" label="Lezers kopen o.b.v. verdict" />

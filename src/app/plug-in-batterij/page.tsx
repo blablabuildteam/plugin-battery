@@ -1,4 +1,4 @@
-import { MODELS } from "@/lib/data/models";
+import { MODELS, MODEL_COUNT } from "@/lib/data/models";
 import { GLOBAL_FAQS } from "@/lib/data/faqs";
 import { ModelCard } from "@/components/modules/ModelCard";
 import { FAQBlock } from "@/components/modules/FAQBlock";
@@ -19,7 +19,7 @@ export default function AllProductsPage() {
       <section className="py-14 md:py-20 border-b border-[color:var(--line)]">
         <div className="shell">
           <SectionHeader
-            eyebrow="Database · 214 modellen"
+            eyebrow={`Database · ${MODEL_COUNT} modellen`}
             title={
               <>
                 Alle plug-in batterijen,
@@ -27,7 +27,7 @@ export default function AllProductsPage() {
                 <span className="display-italic">geranked op redactiescore.</span>
               </>
             }
-            intro="De lijst hieronder toont de 5 modellen met het hoogste redactieoordeel. De complete 214-modellen database bevat ook plug-in systemen die we niet aanraden — die vind je door te filteren."
+            intro={`De lijst hieronder toont alle ${MODEL_COUNT} modellen gerangschikt op redactiescore. Systemen die we niet aanraden vind je onderaan.`}
           />
         </div>
       </section>
