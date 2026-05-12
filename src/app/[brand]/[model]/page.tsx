@@ -385,7 +385,7 @@ export default async function ProductPage({
                       key={alt.slug}
                       className="py-3 flex items-center gap-3"
                     >
-                      {altBrand && <BrandLogo brand={altBrand} size="sm" />}
+                      {altBrand && <BrandLogo brand={altBrand} size="md" />}
                       <div className="min-w-0 flex-1">
                         <div className="font-medium truncate">{alt.name}</div>
                         <div className="text-xs text-ink-3 line-clamp-1">

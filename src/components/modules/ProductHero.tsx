@@ -43,7 +43,7 @@ export function ProductHero({ model }: { model: BatteryModel }) {
                 href={urls.brand(brand.slug)}
                 className="flex items-center gap-2 rounded-full border border-[color:var(--line-strong)] bg-paper pl-1.5 pr-3 py-1 hover:bg-paper-2 transition-colors"
               >
-                <BrandLogo brand={brand} size="sm" />
+                <BrandLogo brand={brand} size="md" />
                 <span className="text-[11px] tracking-[0.14em] uppercase text-ink-2">
                   {brand.name}
                 </span>
