@@ -20,7 +20,7 @@ export const BRANDS: Brand[] = [
     warrantyYears: 10,
     affiliateUrl: "https://affiliate.example/marstek?ref=voltwise",
     accentColor: "#1B5E20",
-    logo: "/img/brands/marstek.svg",
+    logo: "/img/brands/marstek.png",
     homepageUrl: "https://www.marstekenergy.com",
   },
   {
@@ -42,7 +42,7 @@ export const BRANDS: Brand[] = [
     warrantyYears: 10,
     affiliateUrl: "https://affiliate.example/aeg-solar?ref=voltwise",
     accentColor: "#C62828",
-    logo: "/img/brands/aeg.svg",
+    logo: "/img/brands/aeg.png",
     homepageUrl: "https://www.aeg-solar.com",
   },
   {
@@ -68,7 +68,7 @@ export const BRANDS: Brand[] = [
       value: "6% korting op SolarFlow-sets",
     },
     accentColor: "#F66E1C",
-    logo: "/img/brands/zendure.svg",
+    logo: "/img/brands/zendure.png",
     homepageUrl: "https://www.zendure.com",
   },
   {
@@ -98,7 +98,7 @@ export const BRANDS: Brand[] = [
       expires: "2026-12-31",
     },
     accentColor: "#00B7B7",
-    logo: "/img/brands/anker-solix.svg",
+    logo: "/img/brands/anker-solix.png",
     homepageUrl: "https://www.anker.com/eu-en/solix",
   },
   {
@@ -128,7 +128,7 @@ export const BRANDS: Brand[] = [
       expires: "2026-09-30",
     },
     accentColor: "#1E6FE5",
-    logo: "/img/brands/ecoflow.svg",
+    logo: "/img/brands/ecoflow.png",
     homepageUrl: "https://eu.ecoflow.com",
   },
   {
@@ -150,7 +150,7 @@ export const BRANDS: Brand[] = [
     warrantyYears: 10,
     affiliateUrl: "https://affiliate.example/zinvolt?ref=voltwise",
     accentColor: "#7B1FA2",
-    logo: "/img/brands/zinvolt.svg",
+    logo: "/img/brands/zinvolt.png",
     homepageUrl: "https://www.zinvolt.com",
   },
   {
@@ -172,7 +172,7 @@ export const BRANDS: Brand[] = [
     warrantyYears: 10,
     affiliateUrl: "https://affiliate.example/lunergy?ref=voltwise",
     accentColor: "#0288D1",
-    logo: "/img/brands/lunergy.svg",
+    logo: "/img/brands/lunergy.png",
     homepageUrl: "https://www.lunergypower.com",
   },
 ];
