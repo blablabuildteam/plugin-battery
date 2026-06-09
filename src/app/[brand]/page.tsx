@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { BRANDS, getBrand } from "@/lib/data/brands";
 import { urls } from "@/lib/links";
-import { INDEXED_BRANDS } from "@/lib/site";
+
 import { BrandExperienceTemplate } from "@/templates/BrandExperienceTemplate";
 import { VsTemplate } from "@/templates/VsTemplate";
 
@@ -34,29 +34,22 @@ export async function generateMetadata({
     const a = getBrand(slugA);
     const b = getBrand(slugB);
     if (!a || !b) return {};
-    const bothIndexed =
-      INDEXED_BRANDS.includes(slugA) && INDEXED_BRANDS.includes(slugB);
     return {
       title: `${a.name} vs ${b.name} — welke is beter in 2026?`,
       description: `Directe vergelijking van ${a.name} en ${b.name}: modellen, specs, prijs en ons eindverdict. Onafhankelijk samengesteld door Voltguide.`,
       alternates: { canonical: urls.vs(a.slug, b.slug) },
-      ...(bothIndexed && {
-        robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
-      }),
+      robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
     };
   }
 
   // Brand hub
   const b = getBrand(param);
   if (!b) return {};
-  const isIndexed = INDEXED_BRANDS.includes(b.slug);
   return {
     title: `${b.name} — overzicht van alle modellen en ervaringen`,
     description: `${b.name} uitgelicht: modellen, tests, ervaringen en kortingscodes. Onafhankelijk samengesteld door Voltguide.`,
     alternates: { canonical: urls.brand(b.slug) },
-    ...(isIndexed && {
-      robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
-    }),
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   };
 }
 

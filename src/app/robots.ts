@@ -1,9 +1,15 @@
 import type { MetadataRoute } from "next";
-import { SITE, INDEXED_BRANDS } from "@/lib/site";
+import { SITE } from "@/lib/site";
+import { getLaunchedBrands } from "@/lib/schedule";
+
+// Force dynamic so robots.txt recalculates on every request —
+// no redeploy needed as phases go live.
+export const dynamic = "force-dynamic";
 
 export default function robots(): MetadataRoute.Robots {
-  // Full crawl block until at least one brand is indexed
-  if (INDEXED_BRANDS.length === 0) {
+  const launched = getLaunchedBrands();
+
+  if (launched.length === 0) {
     return {
       rules: { userAgent: "*", disallow: "/" },
       sitemap: `${SITE.url}/sitemap.xml`,
@@ -11,11 +17,8 @@ export default function robots(): MetadataRoute.Robots {
     };
   }
 
-  // Once indexing starts: open to all bots, sitemap controls discovery,
-  // per-page <meta robots> tags control what gets indexed.
   return {
     rules: [
-      // Explicitly welcome AI search engine crawlers
       {
         userAgent: [
           "Googlebot",

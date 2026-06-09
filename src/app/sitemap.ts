@@ -1,29 +1,36 @@
 import type { MetadataRoute } from "next";
 import { MODELS } from "@/lib/data/models";
 import { BRANDS } from "@/lib/data/brands";
-import { SITE, INDEXED_BRANDS } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { urls } from "@/lib/links";
+import { getLaunchedBrands } from "@/lib/schedule";
+
+// Force dynamic so the sitemap recalculates on every request —
+// brands appear automatically once their launch date passes, no redeploy needed.
+export const dynamic = "force-dynamic";
 
 /** Approximate publish date per model: first of June of the model's intro year */
 function modelDate(introYear: number): Date {
   return new Date(`${introYear}-06-01`);
 }
 
-/** Fixed date for pages whose content doesn't change often */
 const LAUNCH_DATE = new Date("2026-05-06");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url;
 
-  // Pre-launch: nothing indexed yet → return empty sitemap
-  if (INDEXED_BRANDS.length === 0) {
-    return [];
-  }
+  const indexedBrandsSet = new Set(getLaunchedBrands());
+
+  if (indexedBrandsSet.size === 0) return [];
 
   const entries: MetadataRoute.Sitemap = [];
 
   // ── Static / hub pages ──────────────────────────────────────────────────────
-  const staticRoutes: Array<{ url: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }> = [
+  const staticRoutes: Array<{
+    url: string;
+    priority: number;
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  }> = [
     { url: "/", priority: 1.0, changeFrequency: "weekly" },
     { url: urls.allProducts(), priority: 0.9, changeFrequency: "weekly" },
     { url: urls.bestList(), priority: 0.95, changeFrequency: "weekly" },
@@ -51,35 +58,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // ── Brand-specific pages ─────────────────────────────────────────────────────
-  const indexedBrandsSet = new Set(INDEXED_BRANDS);
   const activeBrands = BRANDS.filter((b) => indexedBrandsSet.has(b.slug));
 
   for (const b of activeBrands) {
     entries.push(
-      {
-        url: `${base}${urls.brand(b.slug)}`,
-        lastModified: LAUNCH_DATE,
-        priority: 0.85,
-        changeFrequency: "monthly",
-      },
-      {
-        url: `${base}${urls.brandExperience(b.slug)}`,
-        lastModified: LAUNCH_DATE,
-        priority: 0.8,
-        changeFrequency: "monthly",
-      },
-      {
-        url: `${base}${urls.brandDiscount(b.slug)}`,
-        lastModified: LAUNCH_DATE,
-        priority: 0.7,
-        changeFrequency: "weekly",
-      },
-      {
-        url: `${base}${urls.brandInstall(b.slug)}`,
-        lastModified: LAUNCH_DATE,
-        priority: 0.75,
-        changeFrequency: "yearly",
-      },
+      { url: `${base}${urls.brand(b.slug)}`, lastModified: LAUNCH_DATE, priority: 0.85, changeFrequency: "monthly" },
+      { url: `${base}${urls.brandExperience(b.slug)}`, lastModified: LAUNCH_DATE, priority: 0.8, changeFrequency: "monthly" },
+      { url: `${base}${urls.brandDiscount(b.slug)}`, lastModified: LAUNCH_DATE, priority: 0.7, changeFrequency: "weekly" },
+      { url: `${base}${urls.brandInstall(b.slug)}`, lastModified: LAUNCH_DATE, priority: 0.75, changeFrequency: "yearly" },
     );
   }
 
@@ -93,7 +79,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: m.status === "coming-soon" ? 0.5 : 0.9,
       changeFrequency: "monthly",
     });
-
     if (m.status !== "coming-soon") {
       entries.push({
         url: `${base}${urls.modelDiscount(m.brandSlug, m.slug)}`,
@@ -104,7 +89,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // ── Brand-vs-Brand comparison pages (only both brands indexed) ───────────────
+  // ── VS pages — only when both brands are live ────────────────────────────────
   for (let i = 0; i < activeBrands.length; i++) {
     for (let j = i + 1; j < activeBrands.length; j++) {
       entries.push({

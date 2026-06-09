@@ -12,30 +12,13 @@ export const SITE = {
   },
 };
 
-/**
- * Phased indexing schedule — fully automatic.
- * Set a launch date per brand; any brand whose date has passed is
- * automatically indexed + added to the sitemap on the next deploy.
- * To add a future brand: set a future date and it goes live by itself.
- * To block a brand: set a far-future date (e.g. "2099-01-01").
- */
-const BRAND_LAUNCH_SCHEDULE: Record<string, string> = {
-  // Fase 1 — actief
-  "anker-solix": "2026-05-06",
-  marstek:       "2026-05-06",
-  // Fase 2 — 16 juni 2026
-  ecoflow:       "2026-06-16",
-  zendure:       "2026-06-16",
-  // Fase 3 — 23 juni 2026
-  aeg:           "2026-06-23",
-  zinvolt:       "2026-06-23",
-  // Fase 4 — 30 juni 2026
-  lunergy:       "2026-06-30",
-};
+import { getLaunchedBrands } from "./schedule";
 
-export const INDEXED_BRANDS: string[] = Object.entries(BRAND_LAUNCH_SCHEDULE)
-  .filter(([, date]) => new Date(date) <= new Date())
-  .map(([slug]) => slug);
+/**
+ * Build-time snapshot — used only where generateMetadata runs at build time.
+ * Runtime indexing is handled by middleware.ts + force-dynamic sitemap/robots.
+ */
+export const INDEXED_BRANDS: string[] = getLaunchedBrands();
 
 export const NAV_PRIMARY = [
   { label: "Beste batterijen", href: "/beste-plug-in-batterij" },

@@ -6,7 +6,7 @@ import { getBrand } from "@/lib/data/brands";
 import { getReview } from "@/lib/data/reviews";
 import { MODEL_FAQS, GLOBAL_FAQS } from "@/lib/data/faqs";
 import { relatedForProduct, urls } from "@/lib/links";
-import { SITE, INDEXED_BRANDS } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { ProductHero } from "@/components/modules/ProductHero";
 import { VerdictPanel } from "@/components/modules/VerdictPanel";
 import { SpecGrid } from "@/components/modules/SpecGrid";
@@ -40,7 +40,6 @@ export async function generateMetadata({
   const { brand: brandSlug, model: modelSlug } = await params;
   const m = MODELS.find((x) => x.brandSlug === brandSlug && x.slug === modelSlug);
   if (!m) return {};
-  const isIndexed = INDEXED_BRANDS.includes(brandSlug);
   const canonicalUrl = urls.product(brandSlug, modelSlug);
   return {
     title: `${m.fullName} review — specs, prijs & redactie-test`,
@@ -55,13 +54,7 @@ export async function generateMetadata({
         ? [{ url: m.images[0].src, alt: m.images[0].alt }]
         : undefined,
     },
-    ...(isIndexed && {
-      robots: {
-        index: true,
-        follow: true,
-        googleBot: { index: true, follow: true },
-      },
-    }),
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   };
 }
 
