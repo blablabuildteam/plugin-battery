@@ -1,0 +1,29 @@
+name: Phased brand indexing — auto deploy
+
+on:
+  # Fase 2: ecoflow + zendure live op 16 juni 08:00 CET
+  schedule:
+    - cron: "0 6 16 6 *"   # 16 jun 2026 — fase 2 (ecoflow, zendure)
+    - cron: "0 6 23 6 *"   # 23 jun 2026 — fase 3 (aeg, zinvolt)
+    - cron: "0 6 30 6 *"   # 30 jun 2026 — fase 4 (lunergy)
+
+  # Handmatig triggeren via GitHub Actions UI
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Vercel production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Deploy to Vercel
+        run: npx vercel --prod --yes --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}

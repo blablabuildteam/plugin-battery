@@ -20,13 +20,17 @@ export const SITE = {
  * To block a brand: set a far-future date (e.g. "2099-01-01").
  */
 const BRAND_LAUNCH_SCHEDULE: Record<string, string> = {
+  // Fase 1 — actief
   "anker-solix": "2026-05-06",
   marstek:       "2026-05-06",
-  ecoflow:       "2026-05-11",
-  zendure:       "2026-05-11",
-  aeg:           "2026-05-16",
-  zinvolt:       "2026-05-16",
-  lunergy:       "2026-05-21",
+  // Fase 2 — 16 juni 2026
+  ecoflow:       "2026-06-16",
+  zendure:       "2026-06-16",
+  // Fase 3 — 23 juni 2026
+  aeg:           "2026-06-23",
+  zinvolt:       "2026-06-23",
+  // Fase 4 — 30 juni 2026
+  lunergy:       "2026-06-30",
 };
 
 export const INDEXED_BRANDS: string[] = Object.entries(BRAND_LAUNCH_SCHEDULE)
