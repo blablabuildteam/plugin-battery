@@ -4,6 +4,7 @@ import { BRANDS } from "@/lib/data/brands";
 import { SITE } from "@/lib/site";
 import { urls } from "@/lib/links";
 import { getLaunchedBrands } from "@/lib/schedule";
+import { getPublishedArticles } from "@/lib/data/articles";
 
 // Force dynamic so the sitemap recalculates on every request —
 // brands appear automatically once their launch date passes, no redeploy needed.
@@ -99,6 +100,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "monthly",
       });
     }
+  }
+
+  // ── Blog articles ────────────────────────────────────────────────────────────
+  entries.push({
+    url: `${base}/blog`,
+    lastModified: LAUNCH_DATE,
+    priority: 0.8,
+    changeFrequency: "weekly",
+  });
+
+  for (const article of getPublishedArticles()) {
+    entries.push({
+      url: `${base}/blog/${article.slug}`,
+      lastModified: new Date(article.lastModified ?? article.publishDate),
+      priority: 0.75,
+      changeFrequency: "monthly",
+    });
   }
 
   return entries;

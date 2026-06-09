@@ -25,6 +25,7 @@ export const NAV_PRIMARY = [
   { label: "Vergelijk", href: "/plug-in-batterij-vergelijken" },
   { label: "Alle modellen", href: "/plug-in-batterij" },
   { label: "Merken", href: "/merken" },
+  { label: "Blog", href: "/blog" },
   { label: "Gids", href: "/gids" },
 ];
 
