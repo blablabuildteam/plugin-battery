@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getModel } from "@/lib/data/models";
+import { MONTH_YEAR } from "@/lib/build";
 import { getBrand } from "@/lib/data/brands";
 import { relatedForProduct, urls } from "@/lib/links";
 import { formatEur, pricePerKwh } from "@/lib/slug";
@@ -56,7 +57,7 @@ export function ModelDiscountTemplate({
         <div className="shell grid lg:grid-cols-[1.3fr_1fr] gap-12 items-start">
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <Pill tone="accent">Korting — april 2026</Pill>
+              <Pill tone="accent">Korting — {MONTH_YEAR}</Pill>
               <Pill>{brand.name}</Pill>
               {allTimeLow && <Pill tone="warn">All-time low</Pill>}
             </div>

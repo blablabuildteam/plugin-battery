@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getBrand } from "@/lib/data/brands";
+import { MONTH_YEAR } from "@/lib/build";
 import { getModelsByBrand } from "@/lib/data/models";
 import { relatedForBrand, urls } from "@/lib/links";
 import { GLOBAL_FAQS } from "@/lib/data/faqs";
@@ -57,7 +58,7 @@ export function BrandDiscountTemplate({ brandSlug }: { brandSlug: string }) {
       <section className="py-14 md:py-20 bg-accent text-accent-ink grain border-b border-[color:var(--line-strong)]">
         <div className="shell">
           <div className="flex items-center gap-3 mb-6">
-            <Pill>Actueel · april 2026</Pill>
+            <Pill>Actueel · {MONTH_YEAR}</Pill>
             <Pill>Door redactie geverifieerd</Pill>
           </div>
           <h1 className="hero-h1 max-w-4xl">

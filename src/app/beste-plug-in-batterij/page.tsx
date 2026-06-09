@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { MODELS, MODEL_COUNT } from "@/lib/data/models";
+import { EDITION_LABEL, MONTH_YEAR, BUILD_YEAR } from "@/lib/build";
 import { getBrand } from "@/lib/data/brands";
 import { GLOBAL_FAQS } from "@/lib/data/faqs";
 import { urls } from "@/lib/links";
@@ -18,9 +19,9 @@ import { LeadForm } from "@/components/modules/LeadForm";
 import { ComparisonTable } from "@/components/modules/ComparisonTable";
 
 export const metadata: Metadata = {
-  title: "Beste plug-in batterij 2026 — getest & gerangschikt",
+  title: `Beste plug-in batterij ${BUILD_YEAR} — getest & gerangschikt`,
   description:
-    "De officiële Voltguide ranglijst: beste plug-in thuisbatterij van 2026. Getest over 90+ dagen per model. 6 redactie-dimensies. Update: april 2026.",
+    `De officiële Voltguide ranglijst: beste plug-in thuisbatterij van ${BUILD_YEAR}. Getest over 90+ dagen per model. 6 redactie-dimensies. Update: ${MONTH_YEAR}.`,
   alternates: { canonical: urls.bestList() },
   openGraph: {
     title: "Beste plug-in batterij 2026",
@@ -51,7 +52,7 @@ export default function BestListPage() {
       <section className="relative grain overflow-hidden border-b border-[color:var(--line-strong)]">
         <div className="shell pt-14 pb-14 md:pt-20 md:pb-24">
           <div className="flex items-center gap-3 mb-5 md:mb-6">
-            <Eyebrow>Ranglijst · Editie 14 · april 2026</Eyebrow>
+            <Eyebrow>Ranglijst · {EDITION_LABEL}</Eyebrow>
             <span className="dashed flex-1 max-w-xs hidden sm:block" />
           </div>
           <h1 className="hero-h1 max-w-5xl">

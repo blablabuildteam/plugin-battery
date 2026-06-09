@@ -13,17 +13,25 @@ export const SITE = {
 };
 
 /**
- * Phased indexing allow-list.
- * Add a brand slug here to make all its pages indexable + visible in sitemap.
- * Empty array = everything stays noindex (pre-launch / staging).
- *
- * Suggested rollout:
- *   Fase 1 (+0 d):  ["anker-solix", "marstek"]
- *   Fase 2 (+5 d):  add "ecoflow", "zendure"
- *   Fase 3 (+10 d): add "aeg", "zinvolt"
- *   Fase 4 (+15 d): add "lunergy"
+ * Phased indexing schedule — fully automatic.
+ * Set a launch date per brand; any brand whose date has passed is
+ * automatically indexed + added to the sitemap on the next deploy.
+ * To add a future brand: set a future date and it goes live by itself.
+ * To block a brand: set a far-future date (e.g. "2099-01-01").
  */
-export const INDEXED_BRANDS: string[] = ["anker-solix", "marstek"];
+const BRAND_LAUNCH_SCHEDULE: Record<string, string> = {
+  "anker-solix": "2026-05-06",
+  marstek:       "2026-05-06",
+  ecoflow:       "2026-05-11",
+  zendure:       "2026-05-11",
+  aeg:           "2026-05-16",
+  zinvolt:       "2026-05-16",
+  lunergy:       "2026-05-21",
+};
+
+export const INDEXED_BRANDS: string[] = Object.entries(BRAND_LAUNCH_SCHEDULE)
+  .filter(([, date]) => new Date(date) <= new Date())
+  .map(([slug]) => slug);
 
 export const NAV_PRIMARY = [
   { label: "Beste batterijen", href: "/beste-plug-in-batterij" },

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { EDITION, BUILD_YEAR } from "@/lib/build";
 import { getModelsByBrand } from "@/lib/data/models";
 import { getBrand } from "@/lib/data/brands";
 import { GLOBAL_FAQS } from "@/lib/data/faqs";
@@ -68,7 +69,7 @@ export function VsTemplate({
         <div className="shell pt-20 pb-24">
           <div className="flex items-center gap-3 mb-6">
             <Pill>Head-to-head</Pill>
-            <Pill tone="trust">Editie 14 · 2026</Pill>
+            <Pill tone="trust">Editie {EDITION} · {BUILD_YEAR}</Pill>
           </div>
           <div className="flex items-center gap-4 mb-6">
             <BrandLogo brand={brandA} size="xl" />

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MODELS, MODEL_COUNT } from "@/lib/data/models";
+import { EDITION_LABEL, DATE_FORMATTED, BUILD_YEAR } from "@/lib/build";
 import { BRANDS } from "@/lib/data/brands";
 import { GLOBAL_FAQS } from "@/lib/data/faqs";
 import { urls } from "@/lib/links";
@@ -48,7 +49,7 @@ function HeroHome() {
       <div className="shell pt-14 pb-16 md:pt-24 md:pb-32">
         <div className="max-w-4xl">
           <div className="flex items-center gap-3 rise rise-1">
-            <Eyebrow>Editie 14 · Lente 2026</Eyebrow>
+            <Eyebrow>{EDITION_LABEL}</Eyebrow>
             <span className="dashed flex-1 max-w-xs hidden sm:block" />
           </div>
           <h1 className="mt-5 md:mt-6 hero-h1 rise rise-2">
@@ -62,13 +63,13 @@ function HeroHome() {
           </p>
           <div className="mt-8 md:mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 rise rise-4">
             <CTAButton href={urls.bestList()} variant="primary" size="lg">
-              Zie de top 10 van 2026 →
+              Zie de top 10 van {BUILD_YEAR} →
             </CTAButton>
             <CTAButton href={urls.compareHub()} variant="secondary" size="lg">
               Vergelijk direct
             </CTAButton>
             <span className="text-xs md:text-sm text-ink-3 sm:ml-1">
-              Laatst bijgewerkt: 22 april 2026
+              Laatst bijgewerkt: {DATE_FORMATTED}
             </span>
           </div>
 

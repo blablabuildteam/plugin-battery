@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getBrand, BRANDS } from "@/lib/data/brands";
+import { MONTH_YEAR, BUILD_YEAR } from "@/lib/build";
 import { urls } from "@/lib/links";
 import { BrandDiscountTemplate } from "@/templates/BrandDiscountTemplate";
 
@@ -17,7 +18,7 @@ export async function generateMetadata({
   const b = getBrand(slug);
   if (!b) return {};
   return {
-    title: `${b.name} kortingscode april 2026 — werkende codes`,
+    title: `${b.name} kortingscode ${MONTH_YEAR} — werkende codes`,
     description: `Actuele kortingscodes en aanbiedingen voor ${b.name}. Door de Voltguide-redactie geverifieerd.`,
     alternates: { canonical: urls.brandDiscount(b.slug) },
   };
