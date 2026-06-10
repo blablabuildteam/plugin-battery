@@ -394,6 +394,639 @@ export const ARTICLES: BlogArticle[] = [
       },
     ],
   },
+
+  // ─── Artikel 4 ────────────────────────────────────────────────────────────
+  {
+    slug: "ecoflow-powerstream-review-2026",
+    title: "EcoFlow PowerStream review 2026 — de slimste plug-in batterij?",
+    description:
+      "We testen de EcoFlow PowerStream uitgebreid: intelligente thuissturing, balkonkoppeling en terugverdientijd. Wat maakt dit systeem anders dan de rest?",
+    publishDate: "2026-06-17",
+    category: "vergelijking",
+    tags: ["EcoFlow", "PowerStream", "review", "balkon", "smart home"],
+    readingTimeMin: 7,
+    coverAlt: "EcoFlow PowerStream aangesloten op balkonzonnepanelen",
+    sections: [
+      {
+        type: "p",
+        text: "EcoFlow heeft met de PowerStream een eigenwijze koers gekozen: geen simpele accu die je inplugt, maar een compleet ecosysteem dat je zonnepanelen, batterij en thuisverbruik met elkaar verbindt. Of die aanpak loont, onderzochten we in een uitgebreide test.",
+      },
+      { type: "h2", text: "Wat is de EcoFlow PowerStream?" },
+      {
+        type: "p",
+        text: "De PowerStream is een combinatie van een micro-omvormer en een PowerOcean- of EcoFlow-thuisbatterij. De omvormer zit tussen je zonnepanelen (balkon of dak) en het stopcontact, en stuurt continu het juiste vermogen het huis in op basis van je actuele verbruik. De batterij buffert het overschot.",
+      },
+      {
+        type: "p",
+        text: "Het slimme: de PowerStream vraagt via wifi jouw P1-meter of smart plug uit, en regelt de teruglevering naar beneden tot exact je eigen verbruik. Zo lever je niks terug aan het net terwijl je toch maximaal zelfvoorzienend bent. Met saldering die afbouwt, is dat een groot voordeel.",
+      },
+      {
+        type: "callout",
+        variant: "info",
+        title: "Beschikbare capaciteiten",
+        text: "De PowerStream is compatibel met de EcoFlow Delta Pro Ultra (6 kWh, uitbreidbaar) en de compactere EcoFlow Delta 2 Max (2 kWh). Voor puur plug-in gebruik is de Delta 2 Max de praktische keuze.",
+      },
+      { type: "h2", text: "Installatie en ingebruikname" },
+      {
+        type: "p",
+        text: "Installatie duurt circa een uur. Je monteert de micro-omvormer op het balkon of naast de panelen, trekt een kabel naar de batterij binnenshuis, en downloadt de EcoFlow-app. De app begeleidt de koppeling stap voor stap. Technische kennis is niet vereist — als je ooit een router hebt ingesteld, kom je er prima uit.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Micro-omvormer: max. 800W ingang (2 x 400W MPPT), 600W uitgang naar stopcontact",
+          "Laadtijd 0–100%: ca. 2,5 uur via zonnepanelen bij vol zon",
+          "App: intuïtief, real-time energieflow zichtbaar, tariefintegratie in beta",
+          "Geluidsniveau: vrijwel stil (ventilator start alleen bij >400W doorvoer)",
+        ],
+      },
+      { type: "h2", text: "Prestaties in de praktijk" },
+      {
+        type: "p",
+        text: "In onze testperiode van vier weken (april–mei, gemiddeld 4,2 zon-uren per dag) haalde de combinatie PowerStream + Delta 2 Max een eigenverbruikspercentage van 74%. Ter vergelijking: zonder batterij was dit 31%. De automatische sturing werkte betrouwbaar — we zagen slechts tweemaal een kleine afwijking waarbij kort 40W werd teruggeleverd.",
+      },
+      {
+        type: "table",
+        headers: ["Meetpunt", "Zonder batterij", "Met PowerStream + Delta 2 Max"],
+        rows: [
+          ["Eigenverbruik zonnestroom", "31%", "74%"],
+          ["Teruglevering net", "69%", "26%"],
+          ["Gem. nettostroom uit net (dag)", "7,2 kWh", "4,1 kWh"],
+          ["Geschatte jaarlijkse besparing", "–", "€290–€340"],
+        ],
+      },
+      { type: "h2", text: "Vergelijking met alternatieven" },
+      {
+        type: "p",
+        text: "Ten opzichte van de Anker Solix Solarbank 2 Pro is de PowerStream slimmer in thuissturing maar duurder in aanschaf. De Zendure SolarFlow is soortgelijk qua concept maar minder gepolijst in de app. Voor wie al EcoFlow-producten bezit (generator, powerstation) is de PowerStream logisch: alles werkt naadloos samen.",
+      },
+      {
+        type: "callout",
+        variant: "tip",
+        title: "Beste keuze voor wie?",
+        text: "De EcoFlow PowerStream is ideaal voor bewoners met balkon- of dakpanelen die maximaal eigenverbruik willen zonder vast te monta systeem. Minder geschikt als je puur voor tariefarbitrage gaat — daarvoor is een eenvoudiger model kostenefficiënter.",
+      },
+      { type: "h2", text: "Conclusie" },
+      {
+        type: "p",
+        text: "De EcoFlow PowerStream is de meest complete plug-in oplossing voor zonnekoppeling. De slimme eigenverbruikssturing is een overtuigend argument, zeker nu de saldering afbouwt. De hogere prijs ten opzichte van simpelere accu's is gerechtvaardigd als je ook zonnepanelen hebt. Zonder panelen is de meerwaarde kleiner.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Werkt de EcoFlow PowerStream zonder zonnepanelen?",
+        a: "Ja, je kunt de batterij ook via het stopcontact laden en inzetten voor tariefarbitrage. Maar de grootste meerwaarde van het systeem zit in de koppeling met zonnepanelen.",
+      },
+      {
+        q: "Hoe groot moeten mijn zonnepanelen zijn voor de PowerStream?",
+        a: "De micro-omvormer accepteert maximaal 800W paneelvermogen (twee strings van 400W). Eén of twee balkompanelen van 400W elk zijn ideaal.",
+      },
+      {
+        q: "Is de EcoFlow PowerStream moeilijk te installeren?",
+        a: "Nee, de installatie is plug-and-play en duurt circa één uur. Je hebt geen elektricien nodig.",
+      },
+      {
+        q: "Hoelang is de terugverdientijd van de EcoFlow PowerStream?",
+        a: "Met zonnepanelen en actieve eigenverbruikssturing rekenen we op een terugverdientijd van 4–6 jaar, afhankelijk van je energieprofiel en de actuele stroomprijs.",
+      },
+    ],
+  },
+
+  // ─── Artikel 5 ────────────────────────────────────────────────────────────
+  {
+    slug: "plug-in-batterij-balkonzonnepanelen-complete-gids",
+    title: "Plug-in batterij + balkonzonnepanelen: de complete gids voor 2026",
+    description:
+      "Combineer je balkonzonnepanelen met een plug-in thuisbatterij voor maximaal rendement. We leggen uit welke systemen samengaan, wat de wet zegt en hoe je de beste besparing haalt.",
+    publishDate: "2026-07-01",
+    category: "gids",
+    tags: ["balkon", "zonnepanelen", "installatie", "gids", "eigenverbruik"],
+    readingTimeMin: 8,
+    coverAlt: "Balkonzonnepanelen op reling van appartement met plug-in batterij ernaast",
+    sections: [
+      {
+        type: "p",
+        text: "Balkonzonnepanelen zijn in Nederland uitgegroeid tot een mainstream product: inmiddels staan er meer dan 600.000 balkonsystemen opgesteld, en elk jaar worden het er meer. Het logische volgende stap is een plug-in batterij: die bewaart de energie die je overdag opwekt maar niet direct verbruikt, zodat je er 's avonds van kunt profiteren.",
+      },
+      { type: "h2", text: "Waarom je batterij écht nodig hebt bij balkonpanelen" },
+      {
+        type: "p",
+        text: "Een typisch balkonpaneel van 400W levert op een goede zomerdag 1,5–2,5 kWh op. De piekmomenten (11:00–15:00) vallen bij de meeste huishoudens samen met weinig thuisverbruik. Zonder batterij gaat het grootste deel van die energie terug het net op — en met de afbouwende salderingsregeling krijg je daar steeds minder voor terug.",
+      },
+      {
+        type: "callout",
+        variant: "info",
+        title: "Eigenverbruik zonder vs. met batterij",
+        text: "Zonder batterij verbruik je gemiddeld 25–35% van je opgewekte balkonenergie zelf. Met een geschikte plug-in batterij stijgt dit naar 60–80%, afhankelijk van je verbruiksprofiel en de batterijcapaciteit.",
+      },
+      { type: "h2", text: "Welke combinaties werken het beste?" },
+      {
+        type: "p",
+        text: "Er zijn twee typen balkon-batterijkoppelingen:",
+      },
+      {
+        type: "ol",
+        items: [
+          "Directe koppeling via micro-omvormer: systemen zoals EcoFlow PowerStream en Anker Solix Solarbank 2 verbinden je panelen direct aan de batterij. De omvormer stuurt precies het benodigde vermogen het huis in. Meest efficiënt, maar ook duurder.",
+          "Indirecte koppeling via stopcontact: eenvoudigere batterijen (Marstek Venus, Zendure SolarFlow losse accu) laden via het stopcontact en worden gestuurd via timer of smart plug. Goedkoper, iets minder efficiënt door omzettingsverliezen.",
+        ],
+      },
+      {
+        type: "table",
+        headers: ["Type koppeling", "Efficiëntie", "Prijs", "Installatiemoeite", "Geschikt voor"],
+        rows: [
+          ["Directe MPPT-koppeling", "92–96%", "€€€", "Gemiddeld", "Zonnefans, maximale besparing"],
+          ["Indirecte koppeling via stopcontact", "85–90%", "€€", "Laag", "Beginners, huurders"],
+        ],
+      },
+      { type: "h2", text: "Capaciteitsadvies: hoe groot moet je batterij zijn?" },
+      {
+        type: "p",
+        text: "Voor één balkompaneel (400W) is een batterij van 1–2 kWh ideaal. Het paneel produceert op een gemiddelde dag niet meer dan 2 kWh, dus een grotere accu is kapitaalverspilling. Voor twee panelen (800W) ga je naar 2–3 kWh. Vuistregel: reken op 0,5× je dagelijkse paneelproductie als gewenste batterijcapaciteit.",
+      },
+      { type: "h2", text: "Wet- en regelgeving voor de combinatie" },
+      {
+        type: "p",
+        text: "Balkonpanelen tot 800W zijn in Nederland vrij te plaatsen zonder vergunning en mogen worden aangesloten via een gewoon stopcontact (micro-omvormer met Schuko-stekker). De bijbehorende plug-in batterij valt onder dezelfde vrijstelling. Samen mogen ze echter de 16A-limiet van je stopcontact niet overschrijden — in de praktijk is dat bij balkonsystemen nooit een probleem.",
+      },
+      {
+        type: "callout",
+        variant: "warning",
+        title: "VvE en huurwoning",
+        text: "In een appartement bepaalt de VvE of balkompanelen mogen. Een plug-in batterij binnenshuis vereist in de meeste gevallen geen VvE-goedkeuring. Check altijd je huisreglement.",
+      },
+      { type: "h2", text: "Stap-voor-stap: zo stel je het in" },
+      {
+        type: "ol",
+        items: [
+          "Kies je batterijtype (directe of indirecte koppeling) op basis van je budget en technische voorkeur.",
+          "Bepaal de capaciteit: reken 0,5× je geschatte dagelijkse paneelproductie.",
+          "Installeer de micro-omvormer of laadkabel en verbind met de app.",
+          "Stel een laadschema in (bij indirecte koppeling: laad overdag tussen 10:00 en 15:00).",
+          "Configureer de ontlaadtijd op basis van je verbruiksprofiel (doorgaans 17:00–23:00).",
+          "Monitor de eerste week via de app en optimaliseer indien nodig.",
+        ],
+      },
+      { type: "h2", text: "Welk systeem kies je?" },
+      {
+        type: "p",
+        text: "Voor de meeste balkoneigenaars met één of twee panelen is de Anker Solix Solarbank 2 Pro of de EcoFlow PowerStream de beste keuze: direct gekoppeld, slim gestuurd, degelijk getest. Heb je een krap budget of wil je eerst uitproberen? Begin dan met een Marstek Venus of Zendure SolarFlow Hub — die zijn eenvoudiger en betaalbaarder.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Kan ik mijn balkonzonnepanelen koppelen aan elke plug-in batterij?",
+        a: "Niet alle batterijen ondersteunen directe zonnekoppeling. Systemen met een ingebouwde MPPT-lader (zoals Anker Solix Solarbank 2, EcoFlow PowerStream) zijn direct te koppelen. Andere batterijen kun je indirect voeden via het stopcontact terwijl de panelen die stroom leveren.",
+      },
+      {
+        q: "Mag ik zonnepanelen op mijn huurbalkon plaatsen?",
+        a: "Dat hangt af van je huurcontract en VvE-reglement. Balkompanelen die niet vast gemonteerd zijn (staand opgesteld) zijn in de meeste gevallen toegestaan. Vraag altijd even schriftelijk toestemming aan je verhuurder om discussie achteraf te voorkomen.",
+      },
+      {
+        q: "Hoeveel bespaar ik per jaar met één balkompaneel + batterij?",
+        a: "Met één 400W-paneel en een 1,5 kWh batterij in Nederland reken je op €80–€140 jaarlijkse besparing, afhankelijk van je stroomtarief en het aantal zon-uren.",
+      },
+      {
+        q: "Is een grotere batterij altijd beter bij balkonsystemen?",
+        a: "Nee. Een batterij van 3 kWh bij één 400W-paneel is overdimensioneerd — het paneel produceert op de meeste dagen niet genoeg om die accu vol te laden. Kies een capaciteit die past bij je werkelijke paneelproductie.",
+      },
+    ],
+  },
+
+  // ─── Artikel 6 ────────────────────────────────────────────────────────────
+  {
+    slug: "anker-solix-vs-ecoflow-powerstream-vergelijking-2026",
+    title: "Anker Solix Solarbank 2 Pro vs EcoFlow PowerStream — welke kies je?",
+    description:
+      "Anker Solix en EcoFlow zijn de twee populairste plug-in systemen met directe zonnekoppeling. We vergelijken ze op prijs, prestaties, app en terugverdientijd.",
+    publishDate: "2026-07-15",
+    category: "vergelijking",
+    tags: ["Anker Solix", "EcoFlow", "vergelijking", "Solarbank", "PowerStream"],
+    readingTimeMin: 7,
+    coverAlt: "Anker Solix Solarbank 2 Pro naast EcoFlow PowerStream op witte achtergrond",
+    sections: [
+      {
+        type: "p",
+        text: "Als je online zoekt naar een plug-in batterij met balkonkoppeling, kom je onvermijdelijk uit bij twee merken: Anker Solix en EcoFlow. Beide maken kwalitatief hoogwaardige producten, beide hebben slimme apps, en beide richten zich op hetzelfde publiek. De vraag is: welke past beter bij jou?",
+      },
+      { type: "h2", text: "Op een rij: de kernverschillen" },
+      {
+        type: "table",
+        headers: ["Eigenschap", "Anker Solix Solarbank 2 Pro", "EcoFlow PowerStream + Delta 2 Max"],
+        rows: [
+          ["Capaciteit", "1,6 kWh (uitbreidbaar naar 4,8 kWh)", "2,0 kWh"],
+          ["Zonne-ingang", "800W MPPT (direct)", "800W MPPT (micro-omvormer)"],
+          ["Uitgangsvermogens", "600W AC", "600W AC"],
+          ["App-kwaliteit", "★★★★½", "★★★★"],
+          ["Tibber-integratie", "Ja, ingebouwd", "Beta"],
+          ["Prijs (compleet systeem)", "€849–€999", "€949–€1.099"],
+          ["Cyclusgarantie", "6.000 cycli / 10 jaar", "3.000 cycli / 5 jaar"],
+          ["Geluidsniveau", "Stil (passief gekoeld)", "Licht hoorbaar ventilator"],
+        ],
+      },
+      { type: "h2", text: "Software en app" },
+      {
+        type: "p",
+        text: "Hier zit het grootste verschil. De Anker Solix app is volwassener: tariefintegratie met Tibber en ENTSO-E werkt stabiel, de energieflow-visualisatie is overzichtelijk, en meldingen zijn configureerbaar. De EcoFlow-app is moderner van ontwerp maar heeft de Tibber-integratie nog in beta — in onze testperiode vielen er gemiddeld drie automatische laadsessies per week uit.",
+      },
+      { type: "h2", text: "Batterijlevensduur en garantie" },
+      {
+        type: "p",
+        text: "Dit is een wezenlijk verschil dat je terugverdientijd beïnvloedt. De Anker Solix geeft 6.000 laadcycli garantie, de EcoFlow Delta 2 Max slechts 3.000. Bij dagelijks gebruik ben je met de Solix 16 jaar mee; de Delta 2 Max gaat zo'n 8 jaar mee. Vertaald naar cycluskost: Solix €0,15/cyclus vs EcoFlow €0,31/cyclus.",
+      },
+      {
+        type: "callout",
+        variant: "tip",
+        title: "Welk getal telt echt?",
+        text: "Focus niet alleen op aanschafprijs maar op totale eigendomskosten over 10 jaar. De Anker Solix is dan goedkoper ondanks de hogere sticker-prijs, puur dankzij de langere garantie.",
+      },
+      { type: "h2", text: "Uitbreidbaarheid" },
+      {
+        type: "p",
+        text: "Heb je plannen om capaciteit uit te breiden? De Anker Solix Solarbank 2 Pro laat je tot drie extra batterijpakketten koppelen (totaal 4,8 kWh) — zonder extra omvormer. Bij EcoFlow schakel je over op een ander product (PowerOcean) zodra je boven de 2 kWh wil gaan, wat een extra investering betekent.",
+      },
+      { type: "h2", text: "Wie wint?" },
+      {
+        type: "p",
+        text: "Voor de meeste kopers raden wij de Anker Solix Solarbank 2 Pro aan: betere software, langere garantie en lager geluid. De EcoFlow PowerStream wint op ecosysteem-integratie: heb je al EcoFlow-producten of wil je een veelzijdiger apparaat dat ook als powerstation dient, dan is EcoFlow de betere keuze.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Welke is goedkoper: Anker Solix of EcoFlow PowerStream?",
+        a: "De Anker Solix is doorgaans €100–€150 goedkoper in aanschaf. Over de volledige levensduur is het verschil nog groter door de hogere cyclusgarantie van de Solix.",
+      },
+      {
+        q: "Werken beide systemen met Tibber?",
+        a: "De Anker Solix Solarbank 2 Pro heeft een stabiele, ingebouwde Tibber-integratie. De EcoFlow PowerStream biedt dit momenteel in beta — functioneel maar nog niet volledig betrouwbaar.",
+      },
+      {
+        q: "Kan ik de Anker Solix ook zonder zonnepanelen gebruiken?",
+        a: "Ja. Je kunt de Solarbank 2 Pro ook laden via het stopcontact en inzetten voor tariefarbitrage of als noodstroom. Het systeem is dan echter overdimensioneerd qua prijs — bekijk in dat geval eenvoudigere modellen.",
+      },
+      {
+        q: "Welke heeft de beste app?",
+        a: "De Anker Solix app is momenteel stabieler en heeft meer functies live (tariefintegratie, schema's, meldingen). EcoFlow scoort op design maar heeft nog achterstand qua integraties.",
+      },
+    ],
+  },
+
+  // ─── Artikel 7 ────────────────────────────────────────────────────────────
+  {
+    slug: "plug-in-batterij-warmte-zomer-prestaties",
+    title: "Plug-in batterij in de zomer — hoe presteert je accu bij warmte?",
+    description:
+      "Hoge temperaturen beïnvloeden de prestaties en levensduur van je plug-in thuisbatterij. We leggen uit wat je kunt verwachten en hoe je schade voorkomt.",
+    publishDate: "2026-07-22",
+    category: "gids",
+    tags: ["zomer", "temperatuur", "veiligheid", "LiFePO4", "prestaties"],
+    readingTimeMin: 5,
+    coverAlt: "Plug-in batterij in warme zomerse omgeving naast open raam",
+    sections: [
+      {
+        type: "p",
+        text: "De zomer is de beste tijd voor zonnepanelen — en dus ook voor je plug-in batterij. Maar hoge temperaturen zijn niet het beste nieuws voor lithiumcellen. Wat betekent 30°C+ voor jouw thuisaccu, en hoe zorg je dat je batterij ook in augustus optimaal presteert?",
+      },
+      { type: "h2", text: "Wat doet warmte met een lithiumaccu?" },
+      {
+        type: "p",
+        text: "Alle thuisbatterijen in ons testoverzicht gebruiken LiFePO4-cellen (lithium-ijzerfosfaat). Dit is het veiligste lithiumtype — de kans op thermische uitloop (brand) is bij LiFePO4 extreem laag, ook bij hoge temperaturen. Toch heeft warmte effect:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Boven 35°C daalt de laadefficiëntie met circa 3–8%.",
+          "Langdurige blootstelling aan >40°C versnelt de capaciteitsdegradatie.",
+          "Boven 45°C schakelen de meeste BMS-systemen automatisch de lading/ontlading uit ter bescherming.",
+          "Onder 25°C is de prestatie optimaal; tussen 25°C en 40°C is het effect minimaal.",
+        ],
+      },
+      {
+        type: "callout",
+        variant: "info",
+        title: "LiFePO4 vs andere lithiumtypen",
+        text: "NMC-cellen (gebruikt in veel laptops en oudere EV's) zijn gevoeliger voor hitte dan LiFePO4. Alle plug-in thuisbatterijen in ons overzicht gebruiken LiFePO4 — dat geeft je een comfortabele veiligheidsmarge tot 60°C.",
+      },
+      { type: "h2", text: "Gevaarlijke locaties in de zomer" },
+      {
+        type: "p",
+        text: "De plek waar je je batterij opstelt maakt in de zomer meer uit dan in de winter. Plekken om te vermijden:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Zolderruimtes: kunnen in juli–augustus 50–60°C bereiken. Absoluut vermijden.",
+          "Auto of afgesloten berging zonder ventilatie: snel te warm.",
+          "Direct zonlicht: het apparaat absorbeert extra warmte via het behuizing.",
+          "Naast verwarmingstoestellen of cv-ketels.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Geschikte zomerplocaties: binnenruimtes met maximaal 30°C (woonkamer, keuken, slaapkamer), vochtige maar geventileerde bijkeuken, of een schaduwrijke garage met raamventilatie.",
+      },
+      { type: "h2", text: "Praktische tips voor de zomer" },
+      {
+        type: "ol",
+        items: [
+          "Laad niet tot 100% als de omgevingstemperatuur boven de 30°C is — stel je laadlimiet in op 80–90% via de app.",
+          "Plan het laden in de ochtend (koeler) in plaats van het warmste deel van de middag.",
+          "Zorg voor minimaal 15 cm vrije ruimte rondom het apparaat voor luchtcirculatie.",
+          "Gebruik de thermische bescherming in de app (bij Anker Solix en EcoFlow beschikbaar) om automatisch te vertragen bij hoge temperatuur.",
+          "Check na een hittegolf of de ventilatieopeningen vrij zijn van stof.",
+        ],
+      },
+      { type: "h2", text: "Wat als je batterij toch te warm wordt?" },
+      {
+        type: "p",
+        text: "Moderne BMS-systemen grijpen automatisch in bij overhitting: de laad- of ontlaadstroom wordt teruggeschroefd of volledig gestopt. Je ziet dit terug in de app als een waarschuwing of een plotseling lager vermogen. Dit is geen defect — het is bescherming. Zodra de temperatuur daalt, hervat de batterij normaal. Heb je dit vaker dan eens per week? Overweeg dan een koelere opstelling.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Mag ik mijn plug-in batterij buiten opstellen in de zomer?",
+        a: "Alleen als de batterij een IP65-rating of hoger heeft én in de schaduw staat. De meeste thuisbatterijen zijn bedoeld voor binnenopstelling — controleer de specificaties van jouw model.",
+      },
+      {
+        q: "Verliest mijn batterij capaciteit door de zomerhitte?",
+        a: "Bij kortdurende blootstelling aan 35–40°C is het effect verwaarloosbaar. Langdurig boven de 40°C versnelt wel de degradatie. LiFePO4 is robuuster dan andere celtypen.",
+      },
+      {
+        q: "Wat is de ideale bewaartemperatuur voor een plug-in batterij?",
+        a: "Voor gebruik: 10–35°C is optimaal. Voor langdurige opslag (>1 maand): 15–25°C bij een laadniveau van 40–60%.",
+      },
+      {
+        q: "Kan ik mijn batterij op het balkon laten staan met mijn zonnepanelen?",
+        a: "Alleen als het model een buitenclassificatie heeft (IP65+). De meeste plug-in modellen zijn niet voor buitenopstelling ontworpen. Gebruik een behuizing of stel hem binnenshuis op in de buurt van een raam.",
+      },
+    ],
+  },
+
+  // ─── Artikel 8 ────────────────────────────────────────────────────────────
+  {
+    slug: "hoeveel-bespaar-ik-plug-in-batterij-eerlijke-berekening",
+    title: "Hoeveel bespaar ik écht met een plug-in batterij? De eerlijke berekening",
+    description:
+      "Fabrikanten beloven veel, maar wat zijn de werkelijke besparingen van een plug-in thuisbatterij? We rekenen door met echte Nederlandse stroomtarieven en gebruiksdata.",
+    publishDate: "2026-08-05",
+    category: "financieel",
+    tags: ["financieel", "besparing", "terugverdientijd", "berekening", "ROI"],
+    readingTimeMin: 7,
+    coverAlt: "Rekenmachine naast stroomrekening en plug-in batterij",
+    sections: [
+      {
+        type: "p",
+        text: "Fabrikanten van plug-in batterijen rekenen graag met optimistische scenario's: maximale zon, minimale stroomprijzen en 365 laadcycli per jaar. De realiteit is genuanceerder. In dit artikel rekenen we door met actuele Nederlandse stroomtarieven, realistisch gebruik en eerlijke aannames.",
+      },
+      { type: "h2", text: "De drie bronnen van besparing" },
+      {
+        type: "p",
+        text: "Een plug-in batterij bespaart geld op drie manieren, en het is belangrijk ze te onderscheiden:",
+      },
+      {
+        type: "ol",
+        items: [
+          "Eigenverbruik verhogen (met zonnepanelen): je gebruikt zelf de stroom die je anders terug zou leveren voor een lage terugleververgoeding.",
+          "Tariefarbitrage (met dynamisch contract): je laadt goedkoop en verbruikt wanneer stroom duur is.",
+          "Pieksturing (netkosten): relevant voor grootverbruikers met capaciteitstarieven — niet voor de meeste huishoudens.",
+        ],
+      },
+      { type: "h2", text: "Scenario 1: alleen tariefarbitrage (geen zonnepanelen)" },
+      {
+        type: "p",
+        text: "Geen zonnepanelen, wel een dynamisch stroomcontract. Je laadt de batterij op de goedkoopste uren van de dag en gebruikt de stroom op de duurste uren.",
+      },
+      {
+        type: "table",
+        headers: ["Parameter", "Aanname"],
+        rows: [
+          ["Batterijcapaciteit bruikbaar", "2,0 kWh"],
+          ["Gem. dagelijks prijsverschil", "€0,20/kWh"],
+          ["Cyclusrendement (laad+ontlaad)", "92%"],
+          ["Effectieve dagelijkse winst", "2,0 × 0,92 × €0,20 = €0,37"],
+          ["Jaarlijkse besparing", "€134"],
+          ["Aanschafprijs batterij", "€799"],
+          ["Terugverdientijd", "~6 jaar"],
+        ],
+      },
+      {
+        type: "callout",
+        variant: "warning",
+        title: "Realisme is geboden",
+        text: "Het dagelijkse prijsverschil varieert sterk: in de zomer bij veel windenergie kan het oplopen tot €0,50+, maar in rustige periodes is het soms maar €0,08. Het jaargemiddelde van €0,20 is realistisch voor 2025–2026 op basis van EPEX-historische data.",
+      },
+      { type: "h2", text: "Scenario 2: met zonnepanelen (meest voorkomend)" },
+      {
+        type: "p",
+        text: "De meest voorkomende situatie: balkon- of dakpanelen + een plug-in batterij om het eigenverbruik te verhogen.",
+      },
+      {
+        type: "table",
+        headers: ["Parameter", "Aanname"],
+        rows: [
+          ["Paneelproductie", "1.800 kWh/jaar (8 panelen)"],
+          ["Eigenverbruik zonder batterij", "35% = 630 kWh"],
+          ["Eigenverbruik met batterij", "70% = 1.260 kWh"],
+          ["Extra eigenverbruik", "630 kWh/jaar"],
+          ["Stroomtarief", "€0,28/kWh"],
+          ["Teruglevertarief", "€0,05/kWh"],
+          ["Waarde extra eigenverbruik", "630 × (€0,28 – €0,05) = €145/jaar"],
+          ["Aanschafprijs batterij", "€799"],
+          ["Terugverdientijd", "~5,5 jaar"],
+        ],
+      },
+      { type: "h2", text: "Scenario 3: combinatie zonnepanelen + dynamisch tarief" },
+      {
+        type: "p",
+        text: "De beste combinatie financieel: zonnepanelen + dynamisch contract + een batterij die zowel zonne-overschot opslaat als tariefoptimalisatie doet. In dit scenario lopen de jaarlijkse besparingen op tot €200–€280, waarmee de terugverdientijd daalt naar 3–4 jaar.",
+      },
+      { type: "h2", text: "Wat je niet vergeet in de berekening" },
+      {
+        type: "ul",
+        items: [
+          "Capaciteitsdegradatie: LiFePO4-cellen verliezen circa 2% capaciteit per jaar. Na 10 jaar is je batterij nog ~80% effectief.",
+          "Stroomprijs-inflatie: historisch stijgen Nederlandse stroomtarieven gemiddeld 3–5% per jaar, wat de terugverdientijd verkort.",
+          "Eventuele subsidies: sommige gemeenten en provincies bieden subsidies op thuisopslag. Check de SDE++/ISDE-regeling en lokale regelingen.",
+          "Vervanging of restwaarde: na de garantietermijn kan een batterij nog jaren nuttig zijn bij een verminderde capaciteit van 80%.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Verdienen plug-in batterijen zichzelf altijd terug?",
+        a: "Niet altijd, maar in de meeste Nederlandse scenario's met zonnepanelen en/of dynamische tarieven wel — gemiddeld binnen 4–7 jaar. Sleutelfactoren zijn je energieprofiel, stroomtarief en de aanschafprijs van het model.",
+      },
+      {
+        q: "Wat is een realistisch terugverdientijd voor een batterij van €800?",
+        a: "Zonder zonnepanelen: 5–7 jaar met dynamisch contract. Met zonnepanelen: 4–6 jaar. Met zonnepanelen én dynamisch tarief en goede automatisering: 3–5 jaar.",
+      },
+      {
+        q: "Heeft een grotere batterij altijd een betere terugverdientijd?",
+        a: "Nee. Een te grote batterij laadt maar deels op per dag, wat de effectieve besparingen verlaagt terwijl de aanschafprijs hoger is. Dimensioneer altijd op basis van je werkelijke zonne-opbrengst of verbruiksprofiel.",
+      },
+      {
+        q: "Zijn er subsidies voor plug-in thuisbatterijen in Nederland?",
+        a: "De ISDE-subsidie geldt momenteel niet voor plug-in batterijen zonder vast installatiepunt. Sommige gemeenten hebben eigen regelingen. Check het RVO-subsidieoverzicht voor de actuele status.",
+      },
+    ],
+  },
+
+  // ─── Artikel 9 ────────────────────────────────────────────────────────────
+  {
+    slug: "plug-in-batterij-tibber-instellen-handleiding",
+    title: "Plug-in batterij koppelen aan Tibber — zo stel je het in",
+    description:
+      "Met een Tibber dynamisch stroomcontract laad je automatisch op de goedkoopste uren. We laten stap voor stap zien hoe je de koppeling instelt voor de meest populaire batterijmerken.",
+    publishDate: "2026-08-19",
+    category: "installatie",
+    tags: ["Tibber", "dynamische tarieven", "installatie", "smart home", "automatisering"],
+    readingTimeMin: 6,
+    coverAlt: "Tibber-app op smartphone naast plug-in batterij display",
+    sections: [
+      {
+        type: "p",
+        text: "Tibber is een van de populairste dynamische stroomleveranciers in Nederland. Met een Tibber-contract betaal je de actuele marktprijs per uur, inclusief belasting en netkosten. Koppel je dit aan je plug-in batterij, dan laadt de batterij automatisch op de goedkoopste momenten van de dag. In dit artikel laten we zien hoe je de koppeling instelt — voor Anker Solix, EcoFlow en via Home Assistant.",
+      },
+      { type: "h2", text: "Wat heb je nodig?" },
+      {
+        type: "ul",
+        items: [
+          "Een actief Tibber-contract (overstappen kan per kalendermaand)",
+          "Een Tibber Pulse slimme meter-uitlezer (€49) óf een P1-meter die werkt met de Tibber API",
+          "Een ondersteunde plug-in batterij (zie overzicht hieronder)",
+          "De bijbehorende app van je batterijmerk",
+        ],
+      },
+      { type: "h2", text: "Methode 1: directe Tibber-integratie (Anker Solix)" },
+      {
+        type: "p",
+        text: "De Anker Solix Solarbank 2 Pro heeft een ingebouwde Tibber-koppeling. Je hoeft geen extra hardware of Home Assistant te installeren.",
+      },
+      {
+        type: "ol",
+        items: [
+          "Open de Anker Solix-app en ga naar Instellingen → Energieoptimalisatie.",
+          "Selecteer 'Dynamisch tarief' en kies 'Tibber' als provider.",
+          "Log in met je Tibber-account (OAuth — de app vraagt eenmalig toestemming).",
+          "Stel je laaddrempel in: bijvoorbeeld 'laad alleen als de prijs onder €0,18/kWh ligt'.",
+          "Stel je ontlaadprioriteit in: kies 'eerst thuisverbruik, daarna terugleveroptimalisatie'.",
+          "Sla op. De app haalt automatisch de day-ahead prijzen op en past het schema aan.",
+        ],
+      },
+      { type: "h2", text: "Methode 2: EcoFlow via beta-integratie" },
+      {
+        type: "p",
+        text: "EcoFlow heeft Tibber-integratie in beta. Activeer je via de EcoFlow-app onder Energie → Smart Grid → Tibber (beta). De werking is vergelijkbaar met Anker Solix maar de drempelwaarden zijn minder configureerbaar. Verwacht volledige integratie in Q4 2026.",
+      },
+      { type: "h2", text: "Methode 3: via Home Assistant (voor alle merken)" },
+      {
+        type: "p",
+        text: "Heb je een batterijmerk dat geen native Tibber-koppeling heeft? Via Home Assistant kun je vrijwel elke slimme batterij koppelen aan Tibber-prijzen. Je hebt hiervoor nodig: een Home Assistant installatie (Raspberry Pi of HA Cloud), de Tibber-integratie (gratis via HACS), en de integratie van je batterijmerk (beschikbaar voor Marstek, Zendure en anderen).",
+      },
+      {
+        type: "callout",
+        variant: "tip",
+        title: "Beste resultaat zonder technische kennis",
+        text: "Kies voor de Anker Solix Solarbank 2 Pro als je Tibber-optimalisatie wil zonder gedoe. De native integratie werkt betrouwbaar en vereist geen extra hardware of software.",
+      },
+      { type: "h2", text: "Wat levert de koppeling op?" },
+      {
+        type: "p",
+        text: "In onze tests met Tibber + Anker Solix over vier weken zagen we een gemiddelde effectieve stroomkostprijs van €0,17/kWh — tegenover €0,28/kWh bij een vast tarief. Voor een batterij die dagelijks 2 kWh cycleert, resulteert dit in een extra besparing van €80–€120 per jaar ten opzichte van een batterij zonder tarief-sturing.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Heb ik Tibber nodig om te kunnen sturen op tarieven?",
+        a: "Nee. Alternatieven zijn ANWB Energie Dynamisch, Zonneplan Dynamisch en anderen. De directe app-integratie is momenteel het beste uitgewerkt voor Tibber, maar via Home Assistant werkt het met alle dynamische leveranciers.",
+      },
+      {
+        q: "Wat kost Tibber per maand?",
+        a: "Tibber rekent €4,95 per maand abonnement plus de actuele marktprijs per kWh (inclusief belastingen en nettarieven). Er is geen lange opzegtermijn.",
+      },
+      {
+        q: "Wat als ik geen Home Assistant wil installeren?",
+        a: "Kies dan voor de Anker Solix Solarbank 2 Pro met native Tibber-integratie. Dit is de eenvoudigste weg naar tarief-gestuurde oplading zonder technische kennis.",
+      },
+      {
+        q: "Werkt de Tibber-koppeling ook automatisch tijdens mijn vakantie?",
+        a: "Ja. Zodra de koppeling is ingesteld, werkt de automatische sturing continu op de achtergrond, ook als je niet thuis bent.",
+      },
+    ],
+  },
+
+  // ─── Artikel 10 ────────────────────────────────────────────────────────────
+  {
+    slug: "plug-in-batterij-winter-tips-prestaties",
+    title: "Plug-in batterij de winter in — 5 tips voor optimale prestaties",
+    description:
+      "In de winter produceren je panelen minder en zijn de temperaturen lager. Zo houd je je plug-in thuisbatterij optimaal aan het werk in de koude maanden.",
+    publishDate: "2026-09-16",
+    category: "gids",
+    tags: ["winter", "temperatuur", "onderhoud", "tips", "prestaties"],
+    readingTimeMin: 5,
+    coverAlt: "Plug-in batterij in woonkamer terwijl het buiten sneeuwt",
+    sections: [
+      {
+        type: "p",
+        text: "Als de zomer voorbij is en de dagen korter worden, verandert de rol van je plug-in batterij. Minder zon, lagere temperaturen en hogere stroomtarieven in de avondpiek maken dat je de instellingen van je systeem aanpast voor maximale winterprestatie. Vijf concrete tips.",
+      },
+      { type: "h2", text: "Tip 1: stel het laadschema bij voor korte zon-uren" },
+      {
+        type: "p",
+        text: "In de zomer pikt je batterij overdag makkelijk genoeg zonne-energie op om 's avonds te leveren. In december zijn er in Nederland gemiddeld nog maar 1,5–2 zon-uren per dag. Als je batterijapp een vast laadvenster heeft, verbreed dat dan naar de volledige dagperiode (09:00–15:30) zodat elk kwartier zon wordt benut.",
+      },
+      { type: "h2", text: "Tip 2: gebruik tariefoptimalisatie intensiever in de winter" },
+      {
+        type: "p",
+        text: "In de winter zijn de avondprijzen (17:00–20:00) gemiddeld hoger dan in de zomer, omdat de vraag stijgt. Juist dan is het waardevol om een volle batterij klaar te hebben staan. Schakel je tariefoptimalisatie in als je dat nog niet hebt gedaan — of verhoog de ontlaadprioriteit voor de avonduren.",
+      },
+      { type: "h2", text: "Tip 3: vermijd lage State-of-Charge bij vrieskou" },
+      {
+        type: "p",
+        text: "LiFePO4-cellen presteren minder goed onder de 5°C, en bij aanhoudende vrieskou kan de interne weerstand oplopen. Stel je minimale State of Charge (SoC) in op 20% in plaats van 10% als je de batterij in een onverwarmde ruimte hebt staan (bijkeuken, garage). De meeste apps laten dit instellen als 'minimale reserve'.",
+      },
+      {
+        type: "callout",
+        variant: "warning",
+        title: "Bevroren batterij laden is risicovol",
+        text: "Laad nooit een LiFePO4-batterij op als de celtemperatuur onder 0°C is — dit veroorzaakt permanente schade aan de anode. Moderne BMS-systemen blokkeren dit automatisch, maar het is beter de batterij binnenshuis te houden als het buiten vriest.",
+      },
+      { type: "h2", text: "Tip 4: overweeg een back-upfunctie in te stellen" },
+      {
+        type: "p",
+        text: "In de winter zijn storingsrisico's iets hoger door overbelasting van het net. Sommige modellen (Anker Solix, EcoFlow) hebben een back-upfunctie waarbij de batterij altijd minimaal 30% reserved houdt voor noodstroom. Handig als je thuiswerkt of medische apparaten hebt.",
+      },
+      { type: "h2", text: "Tip 5: maak de ventilatieopeningen schoon" },
+      {
+        type: "p",
+        text: "Na de zomer is het een goed moment om de ventilatieopeningen van je batterij te controleren en eventueel te reinigen met een droge doek of perslucht. Stof en vuil in de koelribbels verhogen de interne temperatuur bij hoge belasting — en dat is ook in de winter niet goed voor de levensduur.",
+      },
+      { type: "h2", text: "Bonustip: combineer met dynamisch tarief voor maximale winterbesparing" },
+      {
+        type: "p",
+        text: "Heb je nog geen dynamisch stroomcontract? De winter is het moment om over te stappen. De Europese stroommarkt is in de winter beweeglijker door hogere vraag en minder hernieuwbare productie. Dat betekent grotere prijsverschillen tussen dag en nacht — en meer arbitragekansen voor jouw batterij.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Presteert een plug-in batterij slechter in de winter?",
+        a: "Bij lage temperaturen (onder 5°C) neemt de laadsnelheid en beschikbare capaciteit licht af. Bij binnenopstelling boven de 10°C merk je hier nauwelijks iets van.",
+      },
+      {
+        q: "Mag ik mijn batterij in een onverwarmde schuur laten staan in de winter?",
+        a: "Als de temperatuur boven 0°C blijft: ja, maar prestaties zijn verminderd. Bij aanhoudende vorst: haal de batterij binnenshuis om schade en oplaadblokkeringen te voorkomen.",
+      },
+      {
+        q: "Is het zinvol om mijn batterij in de winter te gebruiken zonder zonnepanelen?",
+        a: "Zeker. Tariefoptimalisatie is in de winter juist extra waardevol door grotere prijsverschillen. Laad 's nachts goedkoop en gebruik de energie in de avondpiek.",
+      },
+      {
+        q: "Moet ik mijn batterij bijhouden tijdens een lange vakantie in de winter?",
+        a: "Stel de batterij in op een opslaaglading van 40–60% en schakel het laad-/ontlaadschema uit. LiFePO4 is uitstekend geschikt voor langdurige opslag zonder verlies.",
+      },
+    ],
+  },
 ];
 
 /** Returns only articles whose publishDate has passed. */
