@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { MODELS, MODEL_COUNT } from "@/lib/data/models";
-import { EDITION_LABEL, MONTH_YEAR, BUILD_YEAR } from "@/lib/build";
+import { EDITION_LABEL, MONTH_YEAR, BUILD_YEAR, DATE_FORMATTED } from "@/lib/build";
 import { getBrand } from "@/lib/data/brands";
 import { GLOBAL_FAQS } from "@/lib/data/faqs";
+import { USE_CASE_LIST } from "@/lib/data/usecases";
 import { urls } from "@/lib/links";
+import { SITE } from "@/lib/site";
 import { formatEur, pricePerKwh } from "@/lib/slug";
 import {
   CTAButton,
@@ -38,10 +40,12 @@ export default function BestListPage() {
   const itemListLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    name: `Beste plug-in batterij ${BUILD_YEAR}`,
+    numberOfItems: ranked.length,
     itemListElement: ranked.map((m, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `https://project-whqwu.vercel.app${urls.product(m.brandSlug, m.slug)}`,
+      url: `${SITE.url}${urls.product(m.brandSlug, m.slug)}`,
       name: m.fullName,
     })),
   };
@@ -63,6 +67,7 @@ export default function BestListPage() {
             Na uitgebreid testen, {MODEL_COUNT} modellen beoordeeld en duizend keer kwaad
             kijken naar app-vertalingen: dit is onze officiële ranglijst.
           </p>
+          <p className="mt-3 text-sm text-ink-3">Laatst bijgewerkt: {DATE_FORMATTED}</p>
 
           <div className="mt-10 md:mt-12 grid md:grid-cols-[auto_1fr_auto] gap-6 md:gap-8 md:items-center rounded-[var(--radius-xl)] border border-[color:var(--line-strong)] bg-paper p-5 sm:p-6 md:p-8">
             <div className="flex items-center gap-5">
@@ -171,6 +176,31 @@ export default function BestListPage() {
       </section>
 
       <DecisionMatrix />
+
+      {/* Best-for-situation — internal links to use-case rankings */}
+      <section className="section-tight border-t border-[color:var(--line-subtle)]">
+        <div className="shell">
+          <SectionHeader
+            eyebrow="Per situatie"
+            title={<>Beste batterij voor jouw situatie</>}
+            intro="Zoek je een batterij voor een specifiek scenario? Bekijk onze gerichte ranglijsten."
+          />
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {USE_CASE_LIST.map((uc) => (
+              <Link
+                key={uc.slug}
+                href={`/${uc.slug}`}
+                className="group rounded-xl border border-[color:var(--line-subtle)] bg-[color:var(--surface-raised)] p-5 hover:border-[color:var(--volt)] transition-colors"
+              >
+                <p className="font-semibold text-ink-1 group-hover:text-[color:var(--volt)] transition-colors">
+                  {uc.h1}
+                </p>
+                <p className="mt-1 text-sm text-ink-2 leading-relaxed line-clamp-2">{uc.intro}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="section-tight">
         <div className="shell">

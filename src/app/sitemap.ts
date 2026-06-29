@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 import { urls } from "@/lib/links";
 import { getLaunchedBrands } from "@/lib/schedule";
 import { getPublishedArticles } from "@/lib/data/articles";
+import { USE_CASE_LIST } from "@/lib/data/usecases";
 
 // Force dynamic so the sitemap recalculates on every request —
 // brands appear automatically once their launch date passes, no redeploy needed.
@@ -35,15 +36,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: "/", priority: 1.0, changeFrequency: "weekly" },
     { url: urls.allProducts(), priority: 0.9, changeFrequency: "weekly" },
     { url: urls.bestList(), priority: 0.95, changeFrequency: "weekly" },
-    { url: "/beste-plug-in-batterij-balkon", priority: 0.85, changeFrequency: "monthly" },
-    { url: "/beste-plug-in-batterij-huurders", priority: 0.85, changeFrequency: "monthly" },
-    { url: "/beste-plug-in-batterij-dynamische-tarieven", priority: 0.85, changeFrequency: "monthly" },
+    ...USE_CASE_LIST.map((uc) => ({
+      url: `/${uc.slug}`,
+      priority: 0.85,
+      changeFrequency: "monthly" as const,
+    })),
     { url: urls.compareHub(), priority: 0.8, changeFrequency: "monthly" },
     { url: urls.merken(), priority: 0.8, changeFrequency: "monthly" },
     { url: urls.guide(), priority: 0.75, changeFrequency: "monthly" },
+    { url: "/woordenlijst", priority: 0.7, changeFrequency: "monthly" },
     { url: urls.blog(), priority: 0.7, changeFrequency: "weekly" },
     { url: "/nieuwsbrief", priority: 0.5, changeFrequency: "monthly" },
-    { url: "/over", priority: 0.5, changeFrequency: "yearly" },
+    { url: "/over", priority: 0.6, changeFrequency: "monthly" },
     { url: "/redactiecode", priority: 0.4, changeFrequency: "yearly" },
     { url: "/affiliate-beleid", priority: 0.4, changeFrequency: "yearly" },
     { url: "/privacy", priority: 0.4, changeFrequency: "yearly" },

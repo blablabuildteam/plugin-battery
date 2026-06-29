@@ -2,7 +2,10 @@ import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { BRANDS } from "@/lib/data/brands";
 import { MODELS, MODEL_COUNT } from "@/lib/data/models";
+import { USE_CASE_LIST } from "@/lib/data/usecases";
 import { urls } from "@/lib/links";
+
+const ucLabel = (eyebrow: string) => eyebrow.split("·").pop()?.trim() ?? eyebrow;
 
 export function SiteFooter() {
   return (
@@ -25,22 +28,18 @@ export function SiteFooter() {
               {MODEL_COUNT} modellen getest
             </span>
             <span className="text-[11px] tracking-[0.16em] uppercase rounded-full border border-accent text-accent px-3 py-1">
-              Since 2023
+              Onafhankelijk getest
             </span>
           </div>
         </div>
 
         <FooterCol title="Ranglijsten">
           <FooterLink href={urls.bestList()}>Beste plug-in batterij</FooterLink>
-          <FooterLink href="/beste-plug-in-batterij-balkon">
-            Beste voor balkon
-          </FooterLink>
-          <FooterLink href="/beste-plug-in-batterij-huurders">
-            Beste voor huurders
-          </FooterLink>
-          <FooterLink href="/beste-plug-in-batterij-dynamische-tarieven">
-            Beste voor dynamische tarieven
-          </FooterLink>
+          {USE_CASE_LIST.map((uc) => (
+            <FooterLink key={uc.slug} href={`/${uc.slug}`}>
+              Beste voor {ucLabel(uc.eyebrow).toLowerCase()}
+            </FooterLink>
+          ))}
           <FooterLink href={urls.compareHub()}>Vergelijker</FooterLink>
         </FooterCol>
 
@@ -67,6 +66,15 @@ export function SiteFooter() {
           <div className="flex flex-wrap gap-x-5 gap-y-2 md:gap-6">
             <Link href="/over" className="hover:text-paper">
               Over ons
+            </Link>
+            <Link href={urls.guide()} className="hover:text-paper">
+              Koopgids
+            </Link>
+            <Link href="/woordenlijst" className="hover:text-paper">
+              Woordenlijst
+            </Link>
+            <Link href={urls.blog()} className="hover:text-paper">
+              Blog
             </Link>
             <Link href="/redactiecode" className="hover:text-paper">
               Redactiecode
