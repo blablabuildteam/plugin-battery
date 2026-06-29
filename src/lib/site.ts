@@ -1,7 +1,9 @@
 export const SITE = {
   name: "Voltguide",
   tagline: "De eerlijke keuzegids voor plug-in thuisbatterijen",
-  url: "https://voltguide.nl",
+  // Must match the primary serving domain on Vercel (www) so that canonical
+  // tags and sitemap URLs return 200 directly instead of a 307 redirect.
+  url: "https://www.voltguide.nl",
   locale: "nl_NL",
   currency: "EUR",
   author: "Voltguide Redactie",

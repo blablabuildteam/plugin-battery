@@ -56,16 +56,17 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-icon.svg", type: "image/svg+xml" }],
   },
   alternates: { canonical: "/" },
+  // Site-wide default: indexable. Phased gating for not-yet-launched brands
+  // is handled at the edge by middleware.ts (X-Robots-Tag: noindex), so we
+  // never need a global noindex here.
   robots: {
-    index: false,
-    follow: false,
-    nocache: true,
+    index: true,
+    follow: true,
     googleBot: {
-      index: false,
-      follow: false,
-      noimageindex: true,
+      index: true,
+      follow: true,
       "max-snippet": -1,
-      "max-image-preview": "none",
+      "max-image-preview": "large",
       "max-video-preview": -1,
     },
   },

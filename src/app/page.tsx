@@ -14,9 +14,12 @@ import { LeadForm } from "@/components/modules/LeadForm";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export const metadata = {
-  title: "De eerlijke keuzegids voor plug-in thuisbatterijen",
+  title: {
+    absolute: "Plug-in batterij kopen? De eerlijke keuzegids — Voltguide",
+  },
   description:
     "Voltguide test, vergelijkt en rangschikt plug-in thuisbatterijen. Vind binnen 2 minuten het model dat bij jou past — zonder webshop-ruis.",
+  alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
