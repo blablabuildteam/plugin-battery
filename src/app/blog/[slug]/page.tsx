@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ARTICLES, getArticle, getPublishedArticles, CATEGORY_LABELS } from "@/lib/data/articles";
-import { SITE } from "@/lib/site";
+import { SITE, PUBLISHER_LD } from "@/lib/site";
 import { FAQBlock } from "@/components/modules/FAQBlock";
 import { ArticleBody } from "@/components/modules/ArticleBody";
 import { Eyebrow } from "@/components/ui/primitives";
@@ -73,8 +73,8 @@ export default async function ArticlePage({
     description: article.description,
     datePublished: article.publishDate,
     dateModified: article.lastModified ?? article.publishDate,
-    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
-    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    author: PUBLISHER_LD,
+    publisher: PUBLISHER_LD,
     mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
     keywords: article.tags.join(", "),
     inLanguage: "nl-NL",

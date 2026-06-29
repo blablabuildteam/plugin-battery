@@ -22,6 +22,56 @@ import { getLaunchedBrands } from "./schedule";
  */
 export const INDEXED_BRANDS: string[] = getLaunchedBrands();
 
+/**
+ * Canonical Organization entity. A single, richly-described publisher entity
+ * (with logo + topical expertise) strengthens the brand entity in Google's
+ * Knowledge Graph and is reused across every Article/Product schema.
+ */
+export const ORGANIZATION_LD = {
+  "@type": "Organization",
+  "@id": `${SITE.url}/#organization`,
+  name: SITE.name,
+  alternateName: "Voltguide.nl",
+  url: SITE.url,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE.url}/icon.svg`,
+    width: 512,
+    height: 512,
+  },
+  image: `${SITE.url}/opengraph-image`,
+  description: SITE.tagline,
+  slogan: SITE.tagline,
+  email: SITE.email,
+  foundingDate: "2026",
+  knowsAbout: [
+    "plug-in thuisbatterijen",
+    "balkonbatterijen",
+    "thuisaccu's",
+    "energieopslag",
+    "dynamische stroomtarieven",
+    "zonnepanelen",
+    "saldering",
+  ],
+  areaServed: { "@type": "Country", name: "Nederland" },
+  sameAs: [SITE.social.x, SITE.social.youtube],
+};
+
+/**
+ * Lightweight publisher/author reference for Article & Product schema.
+ * Includes the logo, which Google requires for Article rich results.
+ */
+export const PUBLISHER_LD = {
+  "@type": "Organization",
+  "@id": `${SITE.url}/#organization`,
+  name: SITE.name,
+  url: SITE.url,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE.url}/icon.svg`,
+  },
+};
+
 export const NAV_PRIMARY = [
   { label: "Beste batterijen", href: "/beste-plug-in-batterij" },
   { label: "Vergelijk", href: "/plug-in-batterij-vergelijken" },

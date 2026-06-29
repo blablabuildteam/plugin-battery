@@ -6,7 +6,7 @@ import { getBrand } from "@/lib/data/brands";
 import { getReview } from "@/lib/data/reviews";
 import { MODEL_FAQS, GLOBAL_FAQS } from "@/lib/data/faqs";
 import { relatedForProduct, urls } from "@/lib/links";
-import { SITE } from "@/lib/site";
+import { SITE, PUBLISHER_LD } from "@/lib/site";
 import { ProductHero } from "@/components/modules/ProductHero";
 import { VerdictPanel } from "@/components/modules/VerdictPanel";
 import { SpecGrid } from "@/components/modules/SpecGrid";
@@ -157,16 +157,8 @@ export default async function ProductPage({
     "@type": "Article",
     headline: `${m.fullName} review — specs, prijs & redactie-test`,
     description: `Volledige Voltguide-test van de ${m.fullName}: ${m.verdict.oneLiner}`,
-    author: {
-      "@type": "Organization",
-      name: "Voltguide",
-      url: SITE.url,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Voltguide",
-      url: SITE.url,
-    },
+    author: PUBLISHER_LD,
+    publisher: PUBLISHER_LD,
     datePublished,
     dateModified,
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },

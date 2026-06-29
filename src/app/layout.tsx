@@ -3,7 +3,7 @@ import { Fraunces, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { SITE } from "@/lib/site";
+import { SITE, ORGANIZATION_LD } from "@/lib/site";
 
 const fraunces = Fraunces({
   variable: "--font-display",
@@ -74,21 +74,18 @@ export const metadata: Metadata = {
 
 const organizationLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE.name,
-  url: SITE.url,
-  description: SITE.tagline,
-  email: SITE.email,
-  sameAs: [SITE.social.x, SITE.social.youtube],
+  ...ORGANIZATION_LD,
 };
 
 const websiteLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
   name: SITE.name,
   url: SITE.url,
   description: SITE.tagline,
   inLanguage: "nl-NL",
+  publisher: { "@id": `${SITE.url}/#organization` },
   potentialAction: {
     "@type": "SearchAction",
     target: `${SITE.url}/plug-in-batterij?q={search_term_string}`,
