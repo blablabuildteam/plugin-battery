@@ -17,6 +17,9 @@ function modelDate(introYear: number): Date {
 }
 
 const LAUNCH_DATE = new Date("2026-05-06");
+// Date the editorial pages (rankings, use-cases, glossary, about) were last
+// substantially revised. Signals freshness to crawlers.
+const CONTENT_UPDATED = new Date("2026-06-29");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url;
@@ -32,22 +35,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: string;
     priority: number;
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+    lastMod?: Date;
   }> = [
-    { url: "/", priority: 1.0, changeFrequency: "weekly" },
+    { url: "/", priority: 1.0, changeFrequency: "weekly", lastMod: CONTENT_UPDATED },
     { url: urls.allProducts(), priority: 0.9, changeFrequency: "weekly" },
-    { url: urls.bestList(), priority: 0.95, changeFrequency: "weekly" },
+    { url: urls.bestList(), priority: 0.95, changeFrequency: "weekly", lastMod: CONTENT_UPDATED },
     ...USE_CASE_LIST.map((uc) => ({
       url: `/${uc.slug}`,
       priority: 0.85,
       changeFrequency: "monthly" as const,
+      lastMod: CONTENT_UPDATED,
     })),
     { url: urls.compareHub(), priority: 0.8, changeFrequency: "monthly" },
     { url: urls.merken(), priority: 0.8, changeFrequency: "monthly" },
     { url: urls.guide(), priority: 0.75, changeFrequency: "monthly" },
-    { url: "/woordenlijst", priority: 0.7, changeFrequency: "monthly" },
-    { url: urls.blog(), priority: 0.7, changeFrequency: "weekly" },
+    { url: "/woordenlijst", priority: 0.7, changeFrequency: "monthly", lastMod: CONTENT_UPDATED },
+    { url: urls.blog(), priority: 0.7, changeFrequency: "weekly", lastMod: CONTENT_UPDATED },
     { url: "/nieuwsbrief", priority: 0.5, changeFrequency: "monthly" },
-    { url: "/over", priority: 0.6, changeFrequency: "monthly" },
+    { url: "/over", priority: 0.6, changeFrequency: "monthly", lastMod: CONTENT_UPDATED },
     { url: "/redactiecode", priority: 0.4, changeFrequency: "yearly" },
     { url: "/affiliate-beleid", priority: 0.4, changeFrequency: "yearly" },
     { url: "/privacy", priority: 0.4, changeFrequency: "yearly" },
@@ -56,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const r of staticRoutes) {
     entries.push({
       url: `${base}${r.url}`,
-      lastModified: LAUNCH_DATE,
+      lastModified: r.lastMod ?? LAUNCH_DATE,
       changeFrequency: r.changeFrequency,
       priority: r.priority,
     });
