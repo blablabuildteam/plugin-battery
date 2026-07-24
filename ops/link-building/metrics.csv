@@ -1,2 +1,2 @@
 week_start,queued,contacted,replied,won,lost,skipped,reply_rate,win_rate,notes
-2026-07-21,0,0,0,0,0,0,0%,0%,Setup week — seed mid-tier queue; mega platforms skipped
+2026-07-21,21,0,0,0,0,9,0%,0%,Week pipeline: 21 mid-tier queued (11 seed + 10 new); 9 mega/unsuitable skipped; nog geen sends → win_rate 0%
