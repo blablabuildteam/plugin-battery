@@ -135,7 +135,52 @@ export default async function ProductPage({
       price: String(m.priceEur),
       availability: "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
+      // Price window for Merchant listings / product snippets
+      validFrom: datePublished,
       priceValidUntil: "2026-12-31",
+      seller: {
+        "@type": "Organization",
+        name: brand.name,
+        url: brand.homepageUrl,
+      },
+      // Recommended for Merchant listings rich results (NL consumer retail)
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: {
+          "@type": "MonetaryAmount",
+          value: "0",
+          currency: "EUR",
+        },
+        shippingDestination: {
+          "@type": "DefinedRegion",
+          addressCountry: "NL",
+        },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 0,
+            maxValue: 2,
+            unitCode: "d",
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 1,
+            maxValue: 5,
+            unitCode: "d",
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        "@type": "MerchantReturnPolicy",
+        applicableCountry: "NL",
+        returnPolicyCategory:
+          "https://schema.org/MerchantReturnFiniteReturnWindow",
+        merchantReturnDays: 14,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+        url: `${SITE.url}/affiliate-beleid`,
+      },
     },
     aggregateRating: {
       "@type": "AggregateRating",

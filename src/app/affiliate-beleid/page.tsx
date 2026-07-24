@@ -22,6 +22,12 @@ export default function AffiliatePolicyPage() {
         Onze reviews en ranglijsten worden niet verkocht. Een merk kan dus geen
         positie kopen in onze vergelijkingen.
       </p>
+      <p>
+        Koop je via een partnerlink, dan is de webshop of fabrikant jouw
+        verkoper: verzending, garantie en herroepingsrecht (in de EU doorgaans
+        14 dagen bij online aankoop) volgen hun voorwaarden — niet die van
+        Voltguide.
+      </p>
     </StaticInfoPage>
   );
 }
