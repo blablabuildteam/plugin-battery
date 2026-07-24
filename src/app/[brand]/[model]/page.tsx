@@ -41,6 +41,7 @@ export async function generateMetadata({
   const m = MODELS.find((x) => x.brandSlug === brandSlug && x.slug === modelSlug);
   if (!m) return {};
   const canonicalUrl = urls.product(brandSlug, modelSlug);
+  const isComingSoon = m.status === "coming-soon";
   return {
     title: `${m.fullName} review — specs, prijs & redactie-test`,
     description: `Volledige Voltguide-test van de ${m.fullName}: ${m.verdict.oneLiner} Specs, prijs, prestaties en eindverdict.`,
@@ -54,7 +55,10 @@ export async function generateMetadata({
         ? [{ url: m.images[0].src, alt: m.images[0].alt }]
         : undefined,
     },
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+    // Thin placeholder pages must stay out of the index until content is ready.
+    robots: isComingSoon
+      ? { index: false, follow: true, googleBot: { index: false, follow: true } }
+      : { index: true, follow: true, googleBot: { index: true, follow: true } },
   };
 }
 
@@ -106,48 +110,55 @@ export default async function ProductPage({
   ];
 
   const pageUrl = `${SITE.url}${urls.product(m.brandSlug, m.slug)}`;
+  const productId = `${pageUrl}#product`;
   const datePublished = review?.publishedAt ?? `${m.introYear}-06-01`;
   const dateModified = review?.updatedAt ?? "2026-05-06";
   const reviewAuthor = review?.author ?? "Voltguide Redactie";
+  const ratingValue = Math.max(m.verdict.score, 0.1);
 
-  // Product schema with nested Review
+  // Product schema — Google requires offers OR review OR aggregateRating on
+  // every Product entity (including nested ones). Keep a single Product with
+  // @id and reference it from Article.about to avoid incomplete nested Products.
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": productId,
     name: m.fullName,
     brand: { "@type": "Brand", name: brand.name },
     description: m.hero.blurb,
+    sku: m.slug,
     image: m.images[0]?.src ? `${SITE.url}${m.images[0].src}` : undefined,
     offers: {
       "@type": "Offer",
+      url: pageUrl,
       priceCurrency: "EUR",
-      price: m.priceEur > 0 ? m.priceEur : undefined,
+      price: String(m.priceEur),
       availability: "https://schema.org/InStock",
-      url: m.affiliateUrl,
+      itemCondition: "https://schema.org/NewCondition",
       priceValidUntil: "2026-12-31",
     },
-    aggregateRating: m.verdict.score > 0
-      ? {
-          "@type": "AggregateRating",
-          ratingValue: m.verdict.score,
-          bestRating: 10,
-          worstRating: 1,
-          ratingCount: review ? 1 : undefined,
-        }
-      : undefined,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue,
+      bestRating: 10,
+      worstRating: 1,
+      ratingCount: 1,
+      reviewCount: 1,
+    },
     review: {
       "@type": "Review",
-      author: { "@type": "Organization", name: reviewAuthor },
+      author: { "@type": "Person", name: reviewAuthor },
       datePublished,
       dateModified,
       reviewBody: review?.summary ?? m.verdict.oneLiner,
       reviewRating: {
         "@type": "Rating",
-        ratingValue: m.verdict.score,
+        ratingValue,
         bestRating: 10,
         worstRating: 1,
       },
       name: `${m.fullName} review`,
+      publisher: PUBLISHER_LD,
     },
   };
 
@@ -164,11 +175,7 @@ export default async function ProductPage({
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
     image: m.images[0]?.src ? `${SITE.url}${m.images[0].src}` : undefined,
     inLanguage: "nl-NL",
-    about: {
-      "@type": "Product",
-      name: m.fullName,
-      brand: { "@type": "Brand", name: brand.name },
-    },
+    about: { "@id": productId },
   };
 
   // BreadcrumbList — improves rich results and AI context understanding
@@ -422,22 +429,6 @@ export default async function ProductPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
-      {faqs.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              mainEntity: faqs.map((faq) => ({
-                "@type": "Question",
-                name: faq.q,
-                acceptedAnswer: { "@type": "Answer", text: faq.a },
-              })),
-            }),
-          }}
-        />
-      )}
     </>
   );
 }

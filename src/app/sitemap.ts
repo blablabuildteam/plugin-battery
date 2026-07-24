@@ -19,7 +19,7 @@ function modelDate(introYear: number): Date {
 const LAUNCH_DATE = new Date("2026-05-06");
 // Date the editorial pages (rankings, use-cases, glossary, about) were last
 // substantially revised. Signals freshness to crawlers.
-const CONTENT_UPDATED = new Date("2026-06-29");
+const CONTENT_UPDATED = new Date("2026-07-25");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE.url;
@@ -79,24 +79,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     );
   }
 
-  // ── Model pages ──────────────────────────────────────────────────────────────
-  const activeModels = MODELS.filter((m) => indexedBrandsSet.has(m.brandSlug));
+  // ── Model pages (skip thin coming-soon placeholders) ─────────────────────────
+  const activeModels = MODELS.filter(
+    (m) => indexedBrandsSet.has(m.brandSlug) && m.status !== "coming-soon",
+  );
 
   for (const m of activeModels) {
     entries.push({
       url: `${base}${urls.product(m.brandSlug, m.slug)}`,
       lastModified: modelDate(m.introYear),
-      priority: m.status === "coming-soon" ? 0.5 : 0.9,
+      priority: 0.9,
       changeFrequency: "monthly",
     });
-    if (m.status !== "coming-soon") {
-      entries.push({
-        url: `${base}${urls.modelDiscount(m.brandSlug, m.slug)}`,
-        lastModified: LAUNCH_DATE,
-        priority: 0.65,
-        changeFrequency: "weekly",
-      });
-    }
+    entries.push({
+      url: `${base}${urls.modelDiscount(m.brandSlug, m.slug)}`,
+      lastModified: LAUNCH_DATE,
+      priority: 0.65,
+      changeFrequency: "weekly",
+    });
   }
 
   // ── VS pages — only when both brands are live ────────────────────────────────
@@ -111,14 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // ── Blog articles ────────────────────────────────────────────────────────────
-  entries.push({
-    url: `${base}/blog`,
-    lastModified: LAUNCH_DATE,
-    priority: 0.8,
-    changeFrequency: "weekly",
-  });
-
+  // ── Blog articles (hub already listed in staticRoutes) ───────────────────────
   for (const article of getPublishedArticles()) {
     entries.push({
       url: `${base}/blog/${article.slug}`,
