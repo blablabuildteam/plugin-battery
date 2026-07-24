@@ -1,0 +1,16 @@
+{
+  "updatedAt": "2026-07-25T00:00:00.000Z",
+  "messages": [
+    {
+      "id": "2026-07-25-duurzaamthuis",
+      "domain": "duurzaamthuis.nl",
+      "to": "",
+      "subject": "Bron over plug-in thuisbatterijen voor jullie lezers",
+      "bodyText": "Hoi,\n\nIk volg Duurzaam Thuis vanwege de praktische insteek over verduurzamen. Op Voltguide testen we plug-in thuisbatterijen onafhankelijk (vaste methodiek, geen installateur-pitch):\nhttps://www.voltguide.nl/gids\nhttps://www.voltguide.nl/beste-plug-in-batterij\n\nAls jullie ooit een stuk over opslag/eigenverbruik updaten, mag dit als neutrale bron. Geen verplichting — feedback is ook welkom.\n\nGroet,\nVoltguide-redactie\nredactie@voltguide.nl",
+      "assetUrl": "https://www.voltguide.nl/beste-plug-in-batterij",
+      "score": 76,
+      "status": "queued",
+      "createdAt": "2026-07-25T00:00:00.000Z"
+    }
+  ]
+}

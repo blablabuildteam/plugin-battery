@@ -1,45 +1,33 @@
-# Weekly runbook — Voltguide link prospecting
+# Weekly runbook — prospect + auto-send
 
-## Trigger
-
-Mondays ~09:00 Europe/Amsterdam (set cron in Automations).
-
-## Exact prompt to paste into Cursor Automation
-
-Copy everything inside the fence below into the Automation **Instructions** field:
+## Exact prompt (plak in Cursor Automation Instructions)
 
 ```
-You are running the Voltguide weekly link-prospecting job (white-hat only).
+You are running the Voltguide weekly link prospecting + SEND job.
 
 Follow: .cursor/skills/voltguide-link-prospecting/SKILL.md
 Repo: blablabuildteam/plugin-battery, branch main.
 Ops: ops/link-building/
 
-STRICT FILTERS:
-- Do NOT prospect or queue mega-platforms: bright.nl, nu.nl, nos.nl, rtlnieuws.nl, ad.nl, volkskrant.nl, nrc.nl, telegraaf.nl, independer.nl, gaslicht.com, consumentenbond.nl, eigenhuis.nl, national news, huge comparison portals.
-- Target mid-tier NL niche blogs, small trade sites, resource pages, DIY/HA community sites, local energy/sustainability blogs where an editor might actually reply.
-- Reject PBNs, paid guest-post farms, thin AI sites.
+FILTERS: mid-tier NL only. NEVER cold-email mega platforms (bright, nu, nos, rtl, ad, volkskrant, nrc, telegraaf, independer, gaslicht, consumentenbond, eigenhuis). Reject PBNs/link farms.
 
 TASKS:
-1. Read prospects.csv, competitor-targets.md, metrics.csv.
-2. Mark any existing mega-platform rows as status=skip if still queued.
-3. Find 8–12 NEW mid-tier prospects (score ≥ 65). Append to prospects.csv.
-4. Write ops/link-building/queues/YYYY-MM-DD-outreach.md with personalized Dutch drafts (max 10 drafts).
-5. Recalculate and update metrics.csv (contacted, replied, won, reply_rate, win_rate).
-6. Append RUN_LOG.md.
-7. Commit on branch links/YYYY-MM-DD and open a PR to main (preferred). Message: "chore(links): weekly prospecting queue YYYY-MM-DD"
-8. NEVER send email. End with: top 5 prospects + current win_rate + what the human should send this week.
+1. Read prospects.csv, competitor-targets.md, metrics.csv, outbox/pending.json.
+2. Find 8–12 NEW mid-tier prospects (score ≥ 65). Find public contact emails where possible.
+3. Write personalized Dutch plain-text pitches.
+4. Write ops/link-building/outbox/pending.json with messages (status ready if email found, else queued with empty to).
+5. Also write a human-readable ops/link-building/queues/YYYY-MM-DD-outreach.md.
+6. SEND: For messages with a valid "to" email, POST to https://www.voltguide.nl/api/outreach/send with header Authorization: Bearer ${OUTREACH_SECRET} and JSON body { "messages": [...those messages...], "onlyReady": true }. Cap at 5 sends. If www fails, retry https://plugin-battery.vercel.app/api/outreach/send.
+7. Update prospects.csv (contacted for sent), metrics.csv, RUN_LOG.md.
+8. Commit on branch links/YYYY-MM-DD and open PR to main. Message: "chore(links): weekly prospect+send YYYY-MM-DD"
+9. Final summary: what was sent, what lacked email, current win_rate. NEVER invent email addresses.
 ```
 
-## Tools in Automation UI
+## Vercel + Resend
 
-- GitHub repo: `blablabuildteam/plugin-battery` · branch `main`
-- Web / search enabled
-- Memory: on (optional)
+Zie `SEND_SETUP.md` — zonder `RESEND_API_KEY` + verified domain + `OUTREACH_SECRET` faalt send.
 
-## After each run (you)
+## Jouw rol na setup
 
-1. Review `queues/…-outreach.md`
-2. Send approved mails
-3. In `prospects.csv`: `contacted` → later `replied` / `won` / `lost`
-4. Bij `won`: plak de live URL in `notes`
+Bijna niets: check maandag de PR / `RUN_LOG`.  
+Optioneel dashboard: `/redactie/outreach`.

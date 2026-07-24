@@ -1,31 +1,28 @@
 # Voltguide link building ops
 
-White-hat backlink **operations** for Voltguide. Research + drafts are automated; sending is always human.
+White-hat backlink **operations**. Mid-tier only — geen cold outreach naar mega-media.
+
+## Success ratio
+
+| Metric | Formula | Where |
+|--------|---------|--------|
+| **Win rate** (belangrijkste) | `won / contacted` | `metrics.csv` |
+| Reply rate | `replied / contacted` | `metrics.csv` |
+| Pipeline | statuses in `prospects.csv` | CRM |
+
+Na elke verstuurde mail: zet `status=contacted`. Bij link live: `won` + URL in `notes`.
 
 ## Files
 
 | File | Purpose |
 |------|---------|
-| `prospects.csv` | Master prospect CRM (append-only statuses) |
-| `outreach-templates.md` | Email frameworks (NL) |
-| `competitor-targets.md` | Sites/queries for gap analysis |
-| `weekly-runbook.md` | What the weekly agent does |
-| `RUN_LOG.md` | Run history |
-| `queues/` | Dated outreach drafts for human review |
+| `prospects.csv` | CRM |
+| `metrics.csv` | Wekelijkse KPI’s |
+| `outreach-templates.md` | Mail frameworks |
+| `competitor-targets.md` | Mid-tier seeds |
+| `weekly-runbook.md` | **Plaktekst voor Automations** |
+| `queues/` | Drafts ter review |
 
-## Rules
+## Automation
 
-- No auto-send, no PBNs, no link farms
-- Target: 20–40 personalized emails/week max
-- Prefer editorial NL energy coverage over vanity metrics
-
-## Quick start (human)
-
-1. Wait for weekly agent output in `queues/`
-2. Edit drafts, send from `redactie@voltguide.nl` (or your outreach domain)
-3. Update `prospects.csv` status → `contacted` / `won` / `lost`
-4. Log replies in `notes`
-
-## Cursor Automation
-
-Schedule: **Mondays 09:00** (Europe/Amsterdam intent) — create in Cursor Automations (Agents Window) using the prompt in `weekly-runbook.md`.
+Zie `weekly-runbook.md` → sectie “Exact prompt to paste”.
