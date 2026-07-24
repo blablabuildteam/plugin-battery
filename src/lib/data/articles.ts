@@ -29,6 +29,7 @@ export const ARTICLES: BlogArticle[] = [
     description:
       "Wanneer heb je een vergunning nodig voor een thuisbatterij? We leggen precies uit wat de regels zijn, welke systemen vergunningsvrij zijn en wat je als huurder mag.",
     publishDate: "2026-06-10",
+    lastModified: "2026-07-25",
     category: "installatie",
     tags: ["installatie", "vergunning", "regelgeving", "huurder"],
     readingTimeMin: 6,
@@ -159,6 +160,7 @@ export const ARTICLES: BlogArticle[] = [
     description:
       "Met dynamische tarieven van Tibber of ANWB Energie laad je 's nachts goedkoop en lever je overdag duur terug. We rekenen uit wanneer een plug-in batterij zichzelf terugverdient.",
     publishDate: "2026-06-17",
+    lastModified: "2026-07-25",
     category: "financieel",
     tags: ["financieel", "dynamische tarieven", "terugverdientijd", "Tibber", "ROI"],
     readingTimeMin: 7,
@@ -278,6 +280,7 @@ export const ARTICLES: BlogArticle[] = [
     description:
       "De salderingsregeling wordt stap voor stap afgebouwd tot 2031. We leggen uit wat dit betekent voor zonnepaneelhouders en waarom een plug-in batterij nu interessanter is dan ooit.",
     publishDate: "2026-06-24",
+    lastModified: "2026-07-25",
     category: "financieel",
     tags: ["saldering", "zonnepanelen", "financieel", "wetgeving", "eigenverbruik"],
     readingTimeMin: 6,
@@ -402,6 +405,7 @@ export const ARTICLES: BlogArticle[] = [
     description:
       "We testen de EcoFlow PowerStream uitgebreid: intelligente thuissturing, balkonkoppeling en terugverdientijd. Wat maakt dit systeem anders dan de rest?",
     publishDate: "2026-06-17",
+    lastModified: "2026-07-25",
     category: "vergelijking",
     tags: ["EcoFlow", "PowerStream", "review", "balkon", "smart home"],
     readingTimeMin: 7,
@@ -499,6 +503,7 @@ export const ARTICLES: BlogArticle[] = [
     description:
       "Combineer je balkonzonnepanelen met een plug-in thuisbatterij voor maximaal rendement. We leggen uit welke systemen samengaan, wat de wet zegt en hoe je de beste besparing haalt.",
     publishDate: "2026-07-01",
+    lastModified: "2026-07-25",
     category: "gids",
     tags: ["balkon", "zonnepanelen", "installatie", "gids", "eigenverbruik"],
     readingTimeMin: 8,
@@ -600,6 +605,7 @@ export const ARTICLES: BlogArticle[] = [
     description:
       "Anker Solix en EcoFlow zijn de twee populairste plug-in systemen met directe zonnekoppeling. We vergelijken ze op prijs, prestaties, app en terugverdientijd.",
     publishDate: "2026-07-15",
+    lastModified: "2026-07-25",
     category: "vergelijking",
     tags: ["Anker Solix", "EcoFlow", "vergelijking", "Solarbank", "PowerStream"],
     readingTimeMin: 7,
@@ -678,6 +684,7 @@ export const ARTICLES: BlogArticle[] = [
     description:
       "Hoge temperaturen beïnvloeden de prestaties en levensduur van je plug-in thuisbatterij. We leggen uit wat je kunt verwachten en hoe je schade voorkomt.",
     publishDate: "2026-07-22",
+    lastModified: "2026-07-25",
     category: "gids",
     tags: ["zomer", "temperatuur", "veiligheid", "LiFePO4", "prestaties"],
     readingTimeMin: 5,
@@ -768,7 +775,7 @@ export const ARTICLES: BlogArticle[] = [
     title: "Hoeveel bespaar ik écht met een plug-in batterij? De eerlijke berekening",
     description:
       "Fabrikanten beloven veel, maar wat zijn de werkelijke besparingen van een plug-in thuisbatterij? We rekenen door met echte Nederlandse stroomtarieven en gebruiksdata.",
-    publishDate: "2026-08-05",
+    publishDate: "2026-07-29",
     category: "financieel",
     tags: ["financieel", "besparing", "terugverdientijd", "berekening", "ROI"],
     readingTimeMin: 7,
@@ -877,7 +884,7 @@ export const ARTICLES: BlogArticle[] = [
     title: "Plug-in batterij koppelen aan Tibber — zo stel je het in",
     description:
       "Met een Tibber dynamisch stroomcontract laad je automatisch op de goedkoopste uren. We laten stap voor stap zien hoe je de koppeling instelt voor de meest populaire batterijmerken.",
-    publishDate: "2026-08-19",
+    publishDate: "2026-08-12",
     category: "installatie",
     tags: ["Tibber", "dynamische tarieven", "installatie", "smart home", "automatisering"],
     readingTimeMin: 6,
@@ -961,7 +968,7 @@ export const ARTICLES: BlogArticle[] = [
     title: "Plug-in batterij de winter in — 5 tips voor optimale prestaties",
     description:
       "In de winter produceren je panelen minder en zijn de temperaturen lager. Zo houd je je plug-in thuisbatterij optimaal aan het werk in de koude maanden.",
-    publishDate: "2026-09-16",
+    publishDate: "2026-11-04",
     category: "gids",
     tags: ["winter", "temperatuur", "onderhoud", "tips", "prestaties"],
     readingTimeMin: 5,
@@ -1027,12 +1034,534 @@ export const ARTICLES: BlogArticle[] = [
       },
     ],
   },
+
+  // ─── Artikel 11 — 26 aug ──────────────────────────────────────────────────
+  {
+    slug: "marstek-venus-vs-anker-solarbank-vergelijking-2026",
+    title: "Marstek Venus vs Anker Solarbank — welke plug-in batterij past bij jou?",
+    description:
+      "Twee populaire LiFePO4-systemen naast elkaar: prijs, capaciteit, app, brandveiligheid en dynamische tarieven. Zo kies je tussen Marstek Venus en Anker SOLIX Solarbank.",
+    publishDate: "2026-08-26",
+    category: "vergelijking",
+    tags: ["vergelijking", "marstek", "anker-solix", "koopgids"],
+    readingTimeMin: 8,
+    coverAlt: "Marstek Venus en Anker Solarbank naast elkaar",
+    sections: [
+      {
+        type: "p",
+        text: "Marstek Venus en Anker SOLIX Solarbank zitten allebei in de top van onze ranglijst — maar ze lossen een iets ander probleem op. In deze vergelijking zetten we de verschillen helder naast elkaar, zodat je niet op marketingclaims hoeft te varen.",
+      },
+      { type: "h2", text: "In één oogopslag" },
+      {
+        type: "table",
+        headers: ["Criterium", "Marstek Venus E 3.0", "Anker Solarbank 2 E1600 Pro"],
+        rows: [
+          ["Bruikbare capaciteit", "tot ~3,0 kWh (uitbreidbaar)", "1,6 kWh (modulaire uitbreiding)"],
+          ["Richtprijs", "rond €1.700", "rond €1.300"],
+          ["Brandveiligheid", "sterk (o.a. brandblus-features)", "goed (BMS + LiFePO4)"],
+          ["App & NL-ervaring", "functioneel, soms ruwer", "polijster, consumentvriendelijker"],
+          ["Dynamische tarieven", "via P1 / partners", "via app + partners"],
+          ["Beste voor", "meer capaciteit + veiligheid", "plug-and-play gebruiksgemak"],
+        ],
+      },
+      { type: "h2", text: "Wanneer kies je Marstek?" },
+      {
+        type: "p",
+        text: "Kies Marstek als je meer bruikbare kWh wilt per euro, nadruk legt op fysieke veiligheidsfeatures, en prima uit de voeten kunt met een P1-dongle (Homewizard, Shelly of Marstek zelf). De Venus-lijn is vooral sterk als je 's avonds veel verbruikt of meerdere modules wilt stapelen.",
+      },
+      { type: "h2", text: "Wanneer kies je Anker SOLIX?" },
+      {
+        type: "p",
+        text: "Kies Anker als je zo min mogelijk gedoe wilt: installatie, app en updates voelen als consumer tech. De Solarbank 2 Pro is vaak de veiligere keuze voor wie voor het eerst een plug-in batterij koopt — ook al is de startcapaciteit lager dan bij Venus.",
+      },
+      {
+        type: "callout",
+        variant: "tip",
+        title: "Kijk verder dan de score",
+        text: "Onze overall-score weegt zes dimensies. Voor jouw huis telt vooral: verbruikspatroon, of je zonnepanelen hebt, en of je dynamische tarieven gebruikt. Lees ook onze individuele productreviews.",
+      },
+      { type: "h2", text: "Ons advies" },
+      {
+        type: "ul",
+        items: [
+          "Eerste batterij, weinig technische zin: Anker Solarbank.",
+          "Meer capaciteit en focus op veiligheid: Marstek Venus.",
+          "Twijfel: check onze actuele ranglijst — scores en prijzen schuiven per kwartaal.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is Marstek betrouwbaar genoeg naast Anker?",
+        a: "Marstek is nieuwer in NL, maar de Venus-modellen scoren bij ons goed op hardware en veiligheid. Support en community zijn nog smaller dan bij Anker — weeg dat mee.",
+      },
+      {
+        q: "Kan ik later uitbreiden?",
+        a: "Beide merken bieden modulaire of uitbreidbare capaciteit. Check per model de max. kWh en of modules in serie/parallel mogen.",
+      },
+      {
+        q: "Welke werkt beter met dynamische tarieven?",
+        a: "Beide kunnen. Het verschil zit vooral in hoe soepel de app/P1-koppeling werkt — Anker is vaak net iets makkelijker voor beginners.",
+      },
+    ],
+  },
+
+  // ─── Artikel 12 — 9 sep ───────────────────────────────────────────────────
+  {
+    slug: "hoeveel-kwh-plug-in-batterij-heb-je-nodig",
+    title: "Hoeveel kWh plug-in batterij heb je écht nodig?",
+    description:
+      "Te klein = weinig effect. Te groot = trage terugverdientijd. Zo dimensioneren we capaciteit op basis van verbruik, zonnepanelen en dynamische tarieven.",
+    publishDate: "2026-09-09",
+    category: "gids",
+    tags: ["capaciteit", "kWh", "dimensionering", "koopgids"],
+    readingTimeMin: 6,
+    coverAlt: "Schema van dagelijks stroomverbruik versus batterijcapaciteit",
+    sections: [
+      {
+        type: "p",
+        text: "De meeste mensen kopen óf te klein (nauwelijks merkbaar), óf te groot (duur en half leeg). Capaciteit dimensioneren is geen magie — het is rekenen met jouw avondverbruik en eventuele zonne-overschot.",
+      },
+      { type: "h2", text: "De vuistregel" },
+      {
+        type: "p",
+        text: "Voor een gemiddeld Nederlands huishouden zonder grote warmtepomp is 1,6–3,0 kWh bruikbare opslag vaak genoeg voor tariefarbitrage of het opslaan van middag-overschot van balkonpanelen. Boven de 5 kWh wordt de businesscase van een plug-in systeem snel minder interessant tenzij je echt veel piekverbruik hebt.",
+      },
+      {
+        type: "table",
+        headers: ["Situatie", "Richtcapaciteit"],
+        rows: [
+          ["Alleen dynamische tarieven, klein huishouden", "1,6–2,0 kWh"],
+          ["Balkonpanelen 800–1600 W", "1,6–2,7 kWh"],
+          ["Dakpanelen + avondpiek", "2,7–5,0 kWh"],
+          ["Noodstroom / thuiswerken", "+30% reserve boven je normale keuze"],
+        ],
+      },
+      { type: "h2", text: "Meet één week je avondverbruik" },
+      {
+        type: "p",
+        text: "Open je slimme-meter-app (of P1) tussen 17:00–22:00. Tel de kWh die je in die uren afneemt. Dat is je ‘avondgat’ — precies wat een plug-in batterij wil vullen. Dimensioneer op 70–100% van dat gat, niet op je totale dagverbruik.",
+      },
+      {
+        type: "callout",
+        variant: "info",
+        title: "Meer kWh ≠ altijd beter",
+        text: "Een te grote batterij laadt niet elke dag vol. Je betaalt dan voor stilstaande capaciteit. Beter: start compact, kies een merk met uitbreidingsmodules.",
+      },
+      { type: "h2", text: "Zonnepanelen veranderen de rekensom" },
+      {
+        type: "p",
+        text: "Heb je panelen, dan telt vooral hoeveel kWh je 's middags teruglevert terwijl je 's avonds juist inkoopt. Die verschuiving is de kern van eigenverbruik. Onze ranglijst ‘met zonnepanelen’ filtert modellen die goed werken met MPPT of AC-koppeling.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is 800 Wh genoeg?",
+        a: "Alleen voor een mini-setup (één laptop + router, of heel licht avondverbruik). Voor een gezin is dat meestal te klein.",
+      },
+      {
+        q: "Kan ik later modules bijplaatsen?",
+        a: "Bij veel Anker-, Zendure- en Marstek-systemen wel. Koop liever een platform met roadmap dan meteen de grootste single-unit.",
+      },
+      {
+        q: "Telt de marketingcapaciteit of bruikbare capaciteit?",
+        a: "Altijd bruikbaar (DoD). Fabrikanten noemen soms bruto-kWh; reken met wat je echt mag ontladen.",
+      },
+    ],
+  },
+
+  // ─── Artikel 13 — 23 sep ──────────────────────────────────────────────────
+  {
+    slug: "plug-in-batterij-huurwoning-rechten-tips",
+    title: "Plug-in batterij in een huurwoning — wat mag je en wat werkt?",
+    description:
+      "Geen meterkastverbouwing, wel besparen: zo werkt een plug-in batterij in een huurhuis, appartement of studio — inclusief verhuurder, VvE en verzekering.",
+    publishDate: "2026-09-23",
+    category: "gids",
+    tags: ["huurders", "appartement", "vergunning", "praktijk"],
+    readingTimeMin: 6,
+    coverAlt: "Compacte plug-in batterij in appartement",
+    sections: [
+      {
+        type: "p",
+        text: "Huurders denken vaak dat thuisopslag ‘iets voor koopwoningen’ is. Precies daarom bestaat de plug-in categorie: je steekt hem in het stopcontact, neemt hem mee bij verhuizen, en raakt de meterkast niet aan.",
+      },
+      { type: "h2", text: "Mag het zonder toestemming van de verhuurder?" },
+      {
+        type: "p",
+        text: "In de regel ja: het is een verplaatsbaar apparaat, vergelijkbaar met een wasdroger of airco op het stopcontact. Permanente bekabeling of aanpassingen aan de groepenkast zijn een ander verhaal — die vermijd je juist met plug-in.",
+      },
+      {
+        type: "callout",
+        variant: "warning",
+        title: "VvE en balkon",
+        text: "Zet je panelen of de batterij op een gedeeld balkon? Check het huurcontract en de VvE-regels. De batterij binnenshuis houden voorkomt 90% van de gedoe.",
+      },
+      { type: "h2", text: "Praktische eisen in een huurhuis" },
+      {
+        type: "ul",
+        items: [
+          "Vrije, geaarde schuko-groep (bij voorkeur niet gedeeld met oven/wasmachine).",
+          "Ventilatie en droge ruimte; niet in een afgesloten kast zonder luchtcirculatie.",
+          "Gewicht: check of de vloer/kast het aankan (modellen van 20–40+ kg).",
+          "Verzekering: meld grotere apparaten bij inboedel als je twijfelt — meestal geen issue.",
+        ],
+      },
+      { type: "h2", text: "Beste setup voor huurders" },
+      {
+        type: "p",
+        text: "Compacte IP-rated systemen met goede app en optionele P1-sturing. Onze ranglijst ‘beste voor huurders’ filtert hier al op. Combineer bij voorkeur met een dynamisch contract — dan verdien je ook zonder eigen panelen.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Mag ik als huurder zonnepanelen op het balkon?",
+        a: "Vaak wel bij plug-in balkonsets, maar balkonhek, zichtbaarheid en VvE kunnen beperken. De batterij zelf kan binnenshuis blijven.",
+      },
+      {
+        q: "Neem ik de batterij mee bij verhuizen?",
+        a: "Ja — dat is juist het voordeel van plug-in. Reset koppelingen (wifi/P1) op het nieuwe adres.",
+      },
+      {
+        q: "Wat als mijn groep te licht is?",
+        a: "Blijf onder de 16A-grens van het apparaat. Deel geen zware verbruikers op dezelfde groep; gebruik een aparte wandcontactdoos.",
+      },
+    ],
+  },
+
+  // ─── Artikel 14 — 7 okt ───────────────────────────────────────────────────
+  {
+    slug: "noodstroom-plug-in-batterij-wat-werkt-wel",
+    title: "Noodstroom met een plug-in batterij — wat werkt wél (en wat niet)?",
+    description:
+      "Bij een stroomstoring wil je licht, wifi en de koelkast. Welke plug-in batterijen leveren echte backup, en waar zitten de beperkingen?",
+    publishDate: "2026-10-07",
+    category: "gids",
+    tags: ["noodstroom", "backup", "storing", "UPS"],
+    readingTimeMin: 7,
+    coverAlt: "Thuisverlichting op batterij tijdens stroomstoring",
+    sections: [
+      {
+        type: "p",
+        text: "Niet elke plug-in batterij is een UPS. Sommige schakelen netjes over op eigen vermogen bij netuitval; andere stoppen juist omdat ze grid-tied zijn. Dit artikel scheidt marketing van praktijk.",
+      },
+      { type: "h2", text: "Twee werelden: grid-tied vs. backup-ready" },
+      {
+        type: "p",
+        text: "Grid-tied systemen voeden terug op het stopcontact en schakelen veilig uit bij netuitval (anti-islanding). Backup-ready modellen hebben een aparte uitgang of EPS-modus waarmee je geselecteerde apparaten wél van stroom houdt.",
+      },
+      {
+        type: "table",
+        headers: ["Doel", "Wat je nodig hebt"],
+        rows: [
+          ["Router + lampen 2–4 uur", "Backup-uitgang, 0,5–1 kWh reserve"],
+          ["Koelkast + wifi avond", "1,6–2,5 kWh + pure sine inverter"],
+          ["Volledige woning", "Geen plug-in — vaste hybride installatie"],
+        ],
+      },
+      {
+        type: "callout",
+        variant: "tip",
+        title: "Test vóór de storing",
+        text: "Simuleer een uitval: trek de stekker van het net (veilig volgens handleiding) of gebruik de app-testmodus. Noteer welke stopcontacten echt spanning houden.",
+      },
+      { type: "h2", text: "Realistische verwachtingen" },
+      {
+        type: "ul",
+        items: [
+          "Je voedt geen inductiekookplaat of warmtepomp op een 2 kWh plug-in.",
+          "Houd altijd 20–40% SoC reserve als noodstroom belangrijk is.",
+          "Check of de backup-uitgang schuko of XT60/Anderson is — en of je adapters hebt.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Werkt elke Anker/EcoFlow als noodstroom?",
+        a: "Nee. Alleen modellen met expliciete backup/EPS-uitgang. Lees de specificaties of onze noodstroom-ranglijst.",
+      },
+      {
+        q: "Is dit veilig?",
+        a: "Backup-uitgangen zijn bedoeld om gescheiden van het net te werken. Sluit nooit een grid-tied uitgang opnieuw op het net tijdens een storing (terugvoeding).",
+      },
+      {
+        q: "Hoe lang houdt 2 kWh het vol?",
+        a: "Router (10 W) + LED-lampen: vele uren. Koelkast die cyclisch draait: vaak een avond. Reken op wattage × uren.",
+      },
+    ],
+  },
+
+  // ─── Artikel 15 — 21 okt ──────────────────────────────────────────────────
+  {
+    slug: "zendure-solarflow-vs-marstek-vergelijking-2026",
+    title: "Zendure SolarFlow vs Marstek — welke balkonbatterij wint in 2026?",
+    description:
+      "Open API en DIY versus veiligheid en plug-and-play: Zendure SolarFlow en Marstek vergeleken op app, IP-rating, prijs per kWh en Home Assistant.",
+    publishDate: "2026-10-21",
+    category: "vergelijking",
+    tags: ["zendure", "marstek", "balkon", "home-assistant"],
+    readingTimeMin: 7,
+    coverAlt: "Zendure SolarFlow en Marstek batterij op balkonsetup",
+    sections: [
+      {
+        type: "p",
+        text: "Zendure trekt makers en Home Assistant-fans; Marstek mikte stevig op de Europese veiligheids- en P1-markt. Beide zijn sterk op het balkon — maar de trade-offs zijn anders.",
+      },
+      { type: "h2", text: "Vergelijkingstabel" },
+      {
+        type: "table",
+        headers: ["Criterium", "Zendure SolarFlow", "Marstek"],
+        rows: [
+          ["Integraties", "Open API / HA sterk", "P1-partners sterk"],
+          ["Buiten / IP", "IP65 (veel modellen)", "IP65 + focus brandveiligheid"],
+          ["Gebruiksgemak", "technisch, soms rommelig NL", "eenvoudiger consumentenpad"],
+          ["Prijs/kWh", "vaak scherp bij sets", "concurrerend bij Venus-lijn"],
+          ["Beste voor", "DIY & automatisering", "veiligheid & ‘gewoon laten werken’"],
+        ],
+      },
+      { type: "h2", text: "Ons oordeel" },
+      {
+        type: "p",
+        text: "Kies Zendure als je zelf schema’s wilt bouwen in Home Assistant. Kies Marstek als je liever een P1-dongle aansluit en de batterij verder vergeet. Twijfel je: lees de modelreviews en check de actuele scores op onze ranglijst.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Welke is beter voor alleen balkonpanelen?",
+        a: "Beide. Let op MPPT-ingang versus AC-only: dat bepaalt of je panelen direct op de batterij of via een micro-omvormer gaat.",
+      },
+      {
+        q: "Is Zendure moeilijker te installeren?",
+        a: "Mechanisch vergelijkbaar; softwarematig heb je meer opties (en soms meer configuratie). Marstek is vaak sneller ‘klaar’.",
+      },
+    ],
+  },
+
+  // ─── Artikel 16 — 18 nov ──────────────────────────────────────────────────
+  {
+    slug: "black-friday-plug-in-batterij-koopgids",
+    title: "Black Friday plug-in batterij — zo koop je slim (zonder nep-korting)",
+    description:
+      "Echte deals herkennen, referentieprijzen checken en welke modellen wél de moeite waard zijn tijdens Black Friday en Cyber Monday.",
+    publishDate: "2026-11-18",
+    category: "financieel",
+    tags: ["black-friday", "korting", "prijs", "koopmoment"],
+    readingTimeMin: 5,
+    coverAlt: "Kortingslabels bij thuisbatterijen in webshop",
+    sections: [
+      {
+        type: "p",
+        text: "Black Friday is voor energieproducten gemengd: soms echte bundelkortingen, soms kunstmatig opgehoogde ‘van’-prijzen. Zo filter je ruis en koop je alleen als de businesscase klopt.",
+      },
+      { type: "h2", text: "Check altijd de 90-dagenprijs" },
+      {
+        type: "p",
+        text: "Noteer vóór november de straatprijs van jouw shortlist (of gebruik prijsvergelijkers/historie). Een ‘30% korting’ is waardeloos als de basisprijs eerst 25% omhoog ging.",
+      },
+      {
+        type: "callout",
+        variant: "tip",
+        title: "Bundels vs. losse batterij",
+        text: "Fabrikanten pushen paneel+batterij-sets. Reken de batterij apart: soms is alleen de batterij in de aanbieding interessanter.",
+      },
+      { type: "h2", text: "Wanneer wachten beter is" },
+      {
+        type: "ul",
+        items: [
+          "Nieuw model aangekondigd binnen 4–6 weken.",
+          "Je hebt nog geen dynamisch contract of P1 — eerst die basis, dan hardware.",
+          "Korting <8% t.o.v. de normale straatprijs: vaak niet waard om haast te maken.",
+        ],
+      },
+      { type: "h2", text: "Wat wél vaak loont" },
+      {
+        type: "p",
+        text: "Uitbreidingsmodules, gratis P1-dongles, of €100–€200 cashback op mid-range Anker/EcoFlow/Marstek-modellen. Check onze kortingscode-pagina’s per merk tijdens de actieperiode.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Is januari goedkoper dan Black Friday?",
+        a: "Soms, door restvoorraden. Black Friday wint vaker op bundels; januari op losse clearance. Vergelijk beide.",
+      },
+      {
+        q: "Moet ik op Cyber Monday wachten?",
+        a: "Vaak dezelfde deals. Als jouw model op vrijdag op is, check maandag — niet andersom gokken.",
+      },
+    ],
+  },
+
+  // ─── Artikel 17 — 2 dec ───────────────────────────────────────────────────
+  {
+    slug: "beste-plug-in-batterijen-2026-jaaroverzicht",
+    title: "Beste plug-in batterijen 2026 — het Voltguide jaaroverzicht",
+    description:
+      "Welke systemen wonnen dit jaar op score, prijs/kWh en betrouwbaarheid? Ons redactionele jaaroverzicht met winnaars per categorie.",
+    publishDate: "2026-12-02",
+    category: "vergelijking",
+    tags: ["jaaroverzicht", "ranglijst", "2026", "beste"],
+    readingTimeMin: 8,
+    coverAlt: "Voltguide jaaroverzicht plug-in batterijen 2026",
+    sections: [
+      {
+        type: "p",
+        text: "2026 was het jaar waarin plug-in thuisbatterijen volwassen werden in Nederland: betere apps, scherpere prijzen en serieuzere veiligheidsfeatures. Dit is ons redactionele overzicht — geen betaalde ranking.",
+      },
+      { type: "h2", text: "Winnaars per categorie" },
+      {
+        type: "ul",
+        items: [
+          "Overall: zie onze actuele top van de ranglijst (scores schuiven per update).",
+          "Beste voor beginners: consumentvriendelijke Anker SOLIX-modellen.",
+          "Beste capaciteit/prijs: Marstek Venus-lijn.",
+          "Beste voor DIY/Home Assistant: Zendure SolarFlow.",
+          "Beste met zonnepanelen: modellen met sterke MPPT/AC-integratie in onze zon-ranglijst.",
+        ],
+      },
+      { type: "h2", text: "Wat we leerden in de praktijk" },
+      {
+        type: "p",
+        text: "App-kwaliteit en P1-stabiliteit bepalen de dagelijkse tevredenheid vaker dan 0,2 kWh extra capaciteit. LiFePO4 is standaard; brandblus-features en nette installatie-instructies maken het verschil tussen ‘technische speelgoed’ en huishoudelijk apparaat.",
+      },
+      {
+        type: "callout",
+        variant: "info",
+        title: "Scores zijn levend",
+        text: "Dit jaaroverzicht wijst naar categorieën. Voor aankoop vandaag: gebruik altijd de live ranglijst en productpagina’s — prijzen en firmware veranderen sneller dan een decemberartikel.",
+      },
+      { type: "h2", text: "Vooruitblik" },
+      {
+        type: "p",
+        text: "In 2027 verwachten we meer focus op software (dynamische tarieven), strengere veiligheidseisen en verdere prijsdruk. Saldering blijft de financiële achtergrond voor wie panelen heeft.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Vervangt dit de live ranglijst?",
+        a: "Nee. Dit is reflectie; de ranglijst is de kooptool.",
+      },
+      {
+        q: "Waarom geen harde #1 in dit artikel?",
+        a: "Omdat #1 per maand kan wisselen. We linken liever naar de actuele score dan een verouderde decemberfoto.",
+      },
+    ],
+  },
+
+  // ─── Artikel 18 — 16 dec ──────────────────────────────────────────────────
+  {
+    slug: "thuisopslag-nederland-2027-wat-verandert",
+    title: "Thuisopslag in Nederland in 2027 — wat verandert er voor jou?",
+    description:
+      "Saldering, netcongestie, dynamische contracten en nieuwe merken: de trends die jouw plug-in batterij-beslissing in 2027 beïnvloeden.",
+    publishDate: "2026-12-16",
+    category: "nieuws",
+    tags: ["2027", "beleid", "saldering", "trends"],
+    readingTimeMin: 6,
+    coverAlt: "Nederlandse skyline met zonnepanelen en thuisbatterij",
+    sections: [
+      {
+        type: "p",
+        text: "Eind 2026 is een goed moment om vooruit te kijken. Niet alles is zeker — wel duidelijk: eigenverbruik en flexibiliteit worden belangrijker dan ‘zo veel mogelijk terugleveren’.",
+      },
+      { type: "h2", text: "Saldering en teruglevering" },
+      {
+        type: "p",
+        text: "De afbouw van saldering maakt opslag relevanter voor wie panelen heeft. Plug-in systemen blijven de laagdrempelige route zonder installateur. Exacte tarieven en overgangsregels check je altijd bij Rijksoverheid/RVO — dit artikel is geen fiscaal advies.",
+      },
+      { type: "h2", text: "Net en dynamische prijzen" },
+      {
+        type: "p",
+        text: "Meer hernieuwbare productie betekent wildere uurprijzen. Batterijen die goed sturen op EPEX/Tibber-achtige signalen winnen. Software-updates van merken worden net zo belangrijk als hardware.",
+      },
+      { type: "h2", text: "Wat jij nu al kunt doen" },
+      {
+        type: "ol",
+        items: [
+          "Meet je avondverbruik en eventuele teruglevering.",
+          "Kies een merk met uitbreidbare capaciteit.",
+          "Regel P1 + dynamisch contract vóór of met de batterij.",
+          "Volg onze ranglijst — nieuwe merken komen gefaseerd online.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Moet ik wachten tot 2027 met kopen?",
+        a: "Alleen als je op een aangekondigd model mikt. Anders: een goede batterij verdient nu al terug via arbitrage/eigenverbruik.",
+      },
+      {
+        q: "Verdwijnen plug-in systemen door strengere regels?",
+        a: "Onwaarschijnlijk op korte termijn. Wel kunnen veiligheidseisen strenger — koop merken met keurmerken en duidelijke docs.",
+      },
+    ],
+  },
+
+  // ─── Artikel 19 — 13 jan 2027 ─────────────────────────────────────────────
+  {
+    slug: "plug-in-batterij-checklist-nieuw-jaar",
+    title: "Nieuwjaarschecklist: haal meer uit je plug-in batterij in 2027",
+    description:
+      "Firmware, schema’s, SoC-reserves en tariefcontract: vijf checks waarmee je in januari meteen meer bespaart — of ontdekt dat upgraden zin heeft.",
+    publishDate: "2027-01-13",
+    category: "gids",
+    tags: ["checklist", "onderhoud", "2027", "optimalisatie"],
+    readingTimeMin: 5,
+    coverAlt: "Checklist op tablet naast thuisbatterij",
+    sections: [
+      {
+        type: "p",
+        text: "Januari is ideaal voor onderhoud: minder zonnestress, wél winterse prijsverschillen. Loop deze checklist in 20 minuten door.",
+      },
+      { type: "h2", text: "1. Firmware en app" },
+      {
+        type: "p",
+        text: "Installeer openstaande updates. Fabrikanten verbeteren vaak laadlogica en P1-stabiliteit — gratis rendement.",
+      },
+      { type: "h2", text: "2. Laadschema vs. dynamisch tarief" },
+      {
+        type: "p",
+        text: "Klopt je schema nog met je contract? Na een overstap naar Tibber of een andere dynamische leverancier moeten slots opnieuw.",
+      },
+      { type: "h2", text: "3. Winter-SoC" },
+      {
+        type: "p",
+        text: "Zet minimale reserve op ~20% in koude ruimtes. Houd noodstroom-reserve apart als je backup gebruikt.",
+      },
+      { type: "h2", text: "4. Echte besparing meten" },
+      {
+        type: "p",
+        text: "Vergelijk december/januari-verbruik met vorig jaar. Geen verschil? Dan stuurt de batterij niet goed — of je capaciteit is te klein.",
+      },
+      { type: "h2", text: "5. Upgrade of module?" },
+      {
+        type: "p",
+        text: "Als je batterij elke dag tegen de limiet zit vóór 21:00, overweeg een uitbreidingsmodule in plaats van een heel nieuw systeem.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Hoe vaak moet ik dit doen?",
+        a: "Minimaal elk seizoen. Na firmware-updates of contractwijziging meteen.",
+      },
+      {
+        q: "Kan Voltguide mijn setup remote checken?",
+        a: "Nee — we geven redactionele guidance. Voor merkondersteuning: de fabrikant of installatiepartner.",
+      },
+    ],
+  },
 ];
 
 /** Returns only articles whose publishDate has passed. */
 export function getPublishedArticles(now = new Date()): BlogArticle[] {
   return ARTICLES.filter((a) => new Date(a.publishDate) <= now).sort(
     (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime(),
+  );
+}
+
+/** Upcoming articles (publishDate in the future), soonest first. */
+export function getScheduledArticles(now = new Date()): BlogArticle[] {
+  return ARTICLES.filter((a) => new Date(a.publishDate) > now).sort(
+    (a, b) => new Date(a.publishDate).getTime() - new Date(b.publishDate).getTime(),
   );
 }
 

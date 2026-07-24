@@ -8,6 +8,9 @@ import { ArticleBody } from "@/components/modules/ArticleBody";
 import { Eyebrow } from "@/components/ui/primitives";
 import { urls } from "@/lib/links";
 
+// Re-check publish dates periodically so scheduled posts go live without redeploy.
+export const revalidate = 3600;
+
 export function generateStaticParams() {
   return ARTICLES.map((a) => ({ slug: a.slug }));
 }
@@ -21,12 +24,15 @@ export async function generateMetadata({
   const article = getArticle(slug);
   if (!article) return {};
 
+  const isScheduled = new Date(article.publishDate) > new Date();
   const canonicalUrl = `${SITE.url}/blog/${article.slug}`;
   return {
     title: `${article.title} | Voltguide`,
     description: article.description,
     alternates: { canonical: canonicalUrl },
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
+    robots: isScheduled
+      ? { index: false, follow: false, googleBot: { index: false, follow: false } }
+      : { index: true, follow: true, googleBot: { index: true, follow: true } },
     openGraph: {
       title: article.title,
       description: article.description,
