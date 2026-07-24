@@ -1,102 +1,100 @@
 ---
 name: voltguide-link-prospecting
 description: >-
-  Weekly white-hat backlink prospecting for Voltguide.nl. Finds NL energy/solar
-  media opportunities, scores relevance, drafts personalized outreach. Never
-  auto-sends email or places links. Use for link building, outreach queue,
-  backlink prospects, or competitor link gaps for Voltguide.
+  Weekly white-hat backlink prospecting for Voltguide.nl. Finds mid-tier NL
+  energy/solar sites (not mega-media), scores relevance, drafts outreach.
+  Never auto-sends. Tracks success ratio via metrics. Use for link building,
+  outreach queue, or backlink prospects for Voltguide.
 ---
 
 # Voltguide Link Prospecting
 
-White-hat link **operations** agent for [Voltguide](https://www.voltguide.nl). Automate research and drafts; humans approve and send.
+White-hat link **operations** for Voltguide. Research + drafts automated; humans send. Prefer **reachable mid-tier** sites over prestige media that ignore cold outreach.
 
 ## Hard rules
 
-1. **Never send email** or post links automatically.
-2. **Never** recommend PBNs, link farms, paid PageRank schemes, mass directory spam, or fake guest-post networks.
-3. Prefer topical NL relevance over vanity DA/DR.
-4. Output is always a **review queue** (CSV + drafts), never an outbox.
-5. Max suggested outreach volume: **20–40 emails/week** total across senders.
-6. Mark `rel=sponsored` / paid placements if anything commercial is offered.
+1. **Never send email** or place links automatically.
+2. **Never** PBNs, link farms, paid PageRank schemes, directory spam, fake guest-post networks.
+3. **Reject mega-platforms** (see blocklist) — low reply odds for a new niche site.
+4. Prefer topical NL fit + reachable editor over vanity DA/DR.
+5. Output = **review queue** only. Max **15–25 emails/week**.
+6. Update `ops/link-building/metrics.csv` formulas via counts in prospects.csv.
 
-## Context
+## Mega-platform blocklist (status → `skip`, reason in notes)
 
-- **Brand:** Voltguide — onafhankelijke keuzegids plug-in thuisbatterijen (NL)
-- **Site:** https://www.voltguide.nl
-- **Assets to pitch:** `/beste-plug-in-batterij`, productreviews, blog (besparing, saldering, Tibber, ranglijsten), `/llms.txt`
-- **Ops folder:** `ops/link-building/` (prospects CSV, templates, runbook)
-- **Tone:** Dutch, factual, non-salesy; offer data/expertise, not “plaats onze link”
+Do **not** queue cold outreach to:
 
-## Workflow (each run)
+- bright.nl, nu.nl, nos.nl, rtlnieuws.nl, ad.nl, volkskrant.nl, nrc.nl, telegraaf.nl
+- independer.nl, gaslicht.com, consumentenbond.nl, eigenhuis.nl (corporate; long sales cycles / no cold link adds)
+- tweakers.net frontpage / editorial (UGC-only later if user asks)
+- Large comparison portals & national consumer orgs for cold “place our link” asks
+
+**Allowed later (manual only):** quote responses to journalist requests, partner deals, or warm intros — never cold weekly queue.
+
+## Sweet spot (target these)
+
+| Tier | Examples | Why |
+|------|----------|-----|
+| A — niche blogs | Duurzame woning-blogs, zonnepaneel-hobbyblogs, HA/DIY NL | Editor often reachable |
+| B — regional / trade | Lokale energieloketten, installateur-blogs (non-competitor), solar trade smaller titles | Realistic mentions |
+| C — communities | Kleine fora, FB-groepen (zorgvuldig), Reddit **helpful** only | UGC, no spam |
+| D — resource pages | “Handige links” op MKB/duurzaamheid MKB-sites | Classic link insert |
+
+Reject: AI content farms, “buy guest post”, casino neighbors, zero organic audience.
+
+## Workflow
 
 ### 1. Load state
 
-- Read `ops/link-building/prospects.csv`
-- Skip rows with status `contacted`, `replied`, `won`, `lost`, `skip`
-- Note last `run_date` in `ops/link-building/RUN_LOG.md`
+- `ops/link-building/prospects.csv` — skip `contacted|replied|won|lost|skip`
+- Recalc metrics (see Success tracking)
 
-### 2. Discover prospects (mix sources)
+### 2. Discover 8–12 NEW mid-tier prospects
 
-Find **8–15 new** candidates per weekly run from:
-
-| Source type | Examples / queries |
-|-------------|-------------------|
-| Competitor link gaps | Who links to bright.nl / independer energie / eigenhuis saldering articles |
-| Editorial media | bright.nl, welingelichtekringen, duurzaamheid/energie redactions |
-| Niche blogs | zonnepanelen, thuisbatterij, dynamische tarieven, balkonpanelen |
-| Consumer orgs | Vereniging Eigen Huis, Consumentenbond (resource/mention) |
-| Comparison / tools | energievergelijkers, Tibber community, Home Assistant NL |
-| Unlinked mentions | “Voltguide” or product reviews citing competitors without us |
-| Broken links | Dead links on resource pages about thuisbatterijen |
-
-Reject if: thin AI farm, “write for us $50”, casino/CBD neighbor links, no organic audience, pure affiliate doorway.
+Queries focus on niche, not national news. Seeds: `competitor-targets.md`.
 
 ### 3. Score (0–100)
 
-Weighted:
+- Topical fit (0–35)
+- Reachability / contact found (0–25) — **weight this higher**
+- Real small/mid audience (0–20)
+- Link realism (0–15)
+- Risk (−20–0)
+- **Automatic −40** if domain matches mega blocklist → force `skip`
 
-- Topical fit NL energy/home (0–35)
-- Real editorial / organic presence (0–25)
-- Outreachability (contact found) (0–15)
-- Link type realism (editorial > listing > ugc) (0–15)
-- Risk (spam footprints) (−20 to 0)
+Queue only score **≥ 65** and not mega.
 
-Only queue rows with score **≥ 60** unless user asked for broader list.
+### 4. Draft + write
 
-### 4. Draft outreach
+- Templates: `outreach-templates.md`
+- Queue file: `ops/link-building/queues/YYYY-MM-DD-outreach.md`
+- Append CSV + `RUN_LOG.md`
+- Refresh `metrics.csv` summary row for this week
 
-For each queued prospect:
+### 5. Handoff
 
-- Use templates in `ops/link-building/outreach-templates.md`
-- Personalize first sentence with a **specific** article/page on their site
-- Offer value: data cite, expert quote, correction, resource addition — not “link to us please”
-- Language: Dutch unless the site is EN
-- Include suggested Voltguide URL (one primary asset)
+> Review queue → send manually → update status. Never auto-send.
 
-### 5. Write outputs
+## Success tracking
 
-1. **Append/update** `ops/link-building/prospects.csv`
-2. **Write** `ops/link-building/queues/YYYY-MM-DD-outreach.md` with drafts
-3. **Append** one line to `ops/link-building/RUN_LOG.md`
-4. Summarize for the user: N new prospects, top 5, actions for human
+Statuses in `prospects.csv`:
 
-### 6. Human handoff (required)
+| Status | Meaning |
+|--------|---------|
+| `new` / `queued` | Not sent yet |
+| `contacted` | Mail sent |
+| `replied` | Any human reply |
+| `won` | Live link or agreed mention (put URL in `notes`) |
+| `lost` | No / declined / dead |
+| `skip` | Blocked / unsuitable |
 
-End every run with:
+**KPIs** (agent updates `ops/link-building/metrics.csv` each run):
 
-> Review the queue in `ops/link-building/queues/…`. Approve/edit drafts, then send manually. Do not auto-send.
+- **Send rate** = contacted / queued (human)
+- **Reply rate** = replied / contacted
+- **Win rate** = won / contacted  ← primary success ratio
+- **Wins this month** = count won with `last_touch` in month
 
-## CSV columns
+Target (realistic cold niche): reply 5–15%, win 2–8% of contacted.
 
-`domain,url,contact_name,contact_email,contact_url,type,score,status,angle,asset_url,notes,added_date,last_touch`
-
-Status values: `new` | `queued` | `contacted` | `replied` | `won` | `lost` | `skip`
-
-## Competitor / gap seeds
-
-See `ops/link-building/competitor-targets.md`.
-
-## When invoked manually
-
-If user says “run link prospecting” or “backlink queue”, execute this full workflow once and update files.
+When human marks `won`, require live backlink URL in `notes`.
