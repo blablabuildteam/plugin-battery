@@ -20,6 +20,9 @@ export const metadata = {
   description:
     "Voltguide test, vergelijkt en rangschikt plug-in thuisbatterijen. Vind binnen 2 minuten het model dat bij jou past — zonder webshop-ruis.",
   alternates: { canonical: "/" },
+  other: {
+    "impact-site-verification": "55212a93-8adb-469d-a292-96f7099c57fb",
+  },
 };
 
 export default function HomePage() {

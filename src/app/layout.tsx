@@ -101,6 +101,13 @@ export default function RootLayout({
       lang="nl"
       className={`${fraunces.variable} ${interTight.variable} ${jetbrains.variable} h-full antialiased`}
     >
+      <head>
+        {/* Impact.com site verification — uses `value` as required by their snippet */}
+        <meta
+          name="impact-site-verification"
+          {...{ value: "55212a93-8adb-469d-a292-96f7099c57fb" }}
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <SiteHeader />
         <main className="flex-1">{children}</main>
