@@ -91,7 +91,7 @@ export const BRANDS: Brand[] = [
     supportRating: 8.6,
     appRating: 9.1,
     warrantyYears: 10,
-    affiliateUrl: "https://affiliate.example/anker-solix?ref=voltwise",
+    affiliateUrl: "https://ankersolixnl.sjv.io/c/7642437/3085409/37985",
     discountCode: {
       code: "VOLTGUIDE50",
       value: "€50 korting bij Anker SOLIX",

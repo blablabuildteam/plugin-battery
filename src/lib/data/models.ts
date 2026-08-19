@@ -449,7 +449,7 @@ const RAW_MODELS: BatteryModel[] = [
     introYear: 2024,
     priceEur: 1299,
     msrpEur: 1499,
-    affiliateUrl: "https://affiliate.example/anker-solarbank-2-pro?ref=voltwise",
+    affiliateUrl: "https://ankersolixnl.sjv.io/c/7642437/3085409/37985",
     hero: {
       eyebrow: "Redactiefavoriet",
       heading: "Anker SOLIX Solarbank 2 E1600 Pro",
@@ -498,7 +498,7 @@ const RAW_MODELS: BatteryModel[] = [
     tagline: "AC-gekoppelde variant voor wie al een omvormer heeft.",
     introYear: 2024,
     priceEur: 1199,
-    affiliateUrl: "https://affiliate.example/anker-solarbank-2-ac?ref=voltwise",
+    affiliateUrl: "https://ankersolixnl.sjv.io/c/7642437/3085409/37985",
     hero: {
       eyebrow: "AC-koppeling",
       heading: "Anker SOLIX Solarbank 2 E1600 AC",
@@ -542,7 +542,7 @@ const RAW_MODELS: BatteryModel[] = [
     tagline: "Grotere capaciteit, meer vermogen en dynamische tarieven-ondersteuning.",
     introYear: 2025,
     priceEur: 1799,
-    affiliateUrl: "https://affiliate.example/anker-solarbank-3-pro?ref=voltwise",
+    affiliateUrl: "https://ankersolixnl.sjv.io/c/7642437/3085409/37985",
     hero: {
       eyebrow: "Dynamische tarieven",
       heading: "Anker SOLIX Solarbank 3 E2700 Pro",
@@ -590,7 +590,7 @@ const RAW_MODELS: BatteryModel[] = [
     tagline: "Groot huishoudelijk systeem: 7 kWh basis tot 42 kWh, IP66.",
     introYear: 2025,
     priceEur: 3999,
-    affiliateUrl: "https://affiliate.example/anker-solarbank-max?ref=voltwise",
+    affiliateUrl: "https://ankersolixnl.sjv.io/c/7642437/3085409/37985",
     hero: {
       eyebrow: "IP66 · 15 jaar garantie",
       heading: "Anker SOLIX Solarbank Max AC",
