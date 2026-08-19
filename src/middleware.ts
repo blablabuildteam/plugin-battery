@@ -36,6 +36,16 @@ function shouldNoIndex(pathname: string): boolean {
 }
 
 export function middleware(request: NextRequest) {
+  const host = request.headers.get("host")?.toLowerCase() ?? "";
+
+  // Collapse apex → www so canonicals, sitemap and crawlers share one host.
+  if (host === "voltguide.nl") {
+    const url = request.nextUrl.clone();
+    url.host = "www.voltguide.nl";
+    url.protocol = "https:";
+    return NextResponse.redirect(url, 308);
+  }
+
   if (shouldNoIndex(request.nextUrl.pathname)) {
     const response = NextResponse.next();
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -46,5 +56,5 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // Run on all routes except Next.js internals and static assets
-  matcher: ["/((?!_next/|_vercel/|img/|docs/|favicon|icon\\.svg|apple-icon|opengraph-image|twitter-image|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt).*)"],
+  matcher: ["/((?!_next/|_vercel/|img/|docs/|favicon|icon\\.svg|apple-icon|opengraph-image|twitter-image|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|catalogus\\.md|prijzen\\.md).*)"],
 };

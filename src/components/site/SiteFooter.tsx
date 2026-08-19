@@ -76,6 +76,9 @@ export function SiteFooter() {
             <Link href={urls.blog()} className="hover:text-paper">
               Blog
             </Link>
+            <a href="/llms.txt" className="hover:text-paper">
+              llms.txt
+            </a>
             <Link href="/redactiecode" className="hover:text-paper">
               Redactiecode
             </Link>

@@ -53,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: urls.blog(), priority: 0.7, changeFrequency: "weekly", lastMod: CONTENT_UPDATED },
     { url: "/nieuwsbrief", priority: 0.5, changeFrequency: "monthly" },
     { url: "/over", priority: 0.6, changeFrequency: "monthly", lastMod: CONTENT_UPDATED },
+    { url: "/catalogus.md", priority: 0.5, changeFrequency: "weekly", lastMod: CONTENT_UPDATED },
     { url: "/redactiecode", priority: 0.4, changeFrequency: "yearly" },
     { url: "/affiliate-beleid", priority: 0.4, changeFrequency: "yearly" },
     { url: "/privacy", priority: 0.4, changeFrequency: "yearly" },

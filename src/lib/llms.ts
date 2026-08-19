@@ -47,6 +47,7 @@ export function buildLlmsTxt(): string {
     "## Optioneel",
     "",
     `- [Volledige productlijst voor AI](${SITE.url}/llms-full.txt): specs, scores en URLs van alle live modellen`,
+    `- [Prijscatalogus (markdown)](${SITE.url}/catalogus.md): machine-leesbare prijzen & scores`,
     `- [Sitemap](${SITE.url}/sitemap.xml)`,
     `- [Redactiecode](${SITE.url}/redactiecode)`,
     `- [Affiliate-beleid](${SITE.url}/affiliate-beleid)`,
@@ -140,5 +141,39 @@ export function buildLlmsFullTxt(): string {
   lines.push(`Contact: ${SITE.email}`);
   lines.push("");
 
+  return lines.join("\n");
+}
+
+/** Compact price/score catalog for AI shopping agents. */
+export function buildCatalogusMd(): string {
+  const launched = new Set(getLaunchedBrands());
+  const live = MODELS.filter(
+    (m) => launched.has(m.brandSlug) && m.status !== "coming-soon" && m.verdict.score > 0,
+  ).sort((a, b) => b.verdict.score - a.verdict.score);
+
+  const lines: string[] = [
+    `# Prijscatalogus — ${SITE.name}`,
+    "",
+    `> Richtprijzen en redactiescores voor plug-in thuisbatterijen in Nederland.`,
+    `> Bron: ${SITE.url} · Bijgewerkt: ${new Date().toISOString().slice(0, 10)}`,
+    "",
+    "Prijzen zijn redactionele richtprijzen (EUR, incl. btw waar van toepassing) en kunnen",
+    "afwijken van actuele shopprijzen. Scores: 1–10 (Voltguide-testmethodiek).",
+    "",
+    "| Model | Merk | Score | Prijs (EUR) | Capaciteit (kWh) | URL |",
+    "| --- | --- | ---: | ---: | ---: | --- |",
+  ];
+
+  for (const m of live) {
+    const brand = BRANDS.find((b) => b.slug === m.brandSlug)?.name ?? m.brandSlug;
+    const cap = m.specs.maxCapacityKwh ?? m.specs.capacityKwh;
+    lines.push(
+      `| ${m.fullName} | ${brand} | ${m.verdict.score} | ${m.priceEur} | ${cap} | ${SITE.url}${urls.product(m.brandSlug, m.slug)} |`,
+    );
+  }
+
+  lines.push("");
+  lines.push(`Meer context: ${SITE.url}/llms-full.txt · Ranglijst: ${SITE.url}${urls.bestList()}`);
+  lines.push("");
   return lines.join("\n");
 }
