@@ -56,5 +56,5 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // Run on all routes except Next.js internals and static assets
-  matcher: ["/((?!_next/|_vercel/|img/|docs/|favicon|icon\\.svg|apple-icon|opengraph-image|twitter-image|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|catalogus\\.md|prijzen\\.md).*)"],
+  matcher: ["/((?!_next/|_vercel/|img/|docs/|favicon|icon|apple-icon|opengraph-image|twitter-image|robots\\.txt|sitemap\\.xml|llms\\.txt|llms-full\\.txt|catalogus\\.md|prijzen\\.md).*)"],
 };

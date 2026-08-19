@@ -170,7 +170,7 @@ export const BRANDS: Brand[] = [
     supportRating: 7.4,
     appRating: 7.3,
     warrantyYears: 10,
-    affiliateUrl: "https://affiliate.example/lunergy?ref=voltwise",
+    affiliateUrl: "https://www.lunergypower.nl/?ref=voltguide",
     accentColor: "#0288D1",
     logo: "/img/brands/lunergy.png",
     homepageUrl: "https://www.lunergypower.com",

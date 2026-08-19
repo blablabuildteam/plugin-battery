@@ -956,7 +956,7 @@ const RAW_MODELS: BatteryModel[] = [
     tagline: "5,22 kWh startcapaciteit voor woningen met hoog verbruik.",
     introYear: 2025,
     priceEur: 1599,
-    affiliateUrl: "https://affiliate.example/lunergy-x2400-ac?ref=voltwise",
+    affiliateUrl: "https://www.lunergypower.nl/?ref=voltguide",
     hero: {
       eyebrow: "Grote start",
       heading: "Lunergy X2400 AC",

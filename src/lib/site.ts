@@ -35,7 +35,7 @@ export const ORGANIZATION_LD = {
   url: SITE.url,
   logo: {
     "@type": "ImageObject",
-    url: `${SITE.url}/icon.svg`,
+    url: `${SITE.url}/icon-512.png`,
     width: 512,
     height: 512,
   },
@@ -68,7 +68,9 @@ export const PUBLISHER_LD = {
   url: SITE.url,
   logo: {
     "@type": "ImageObject",
-    url: `${SITE.url}/icon.svg`,
+    url: `${SITE.url}/icon-512.png`,
+    width: 512,
+    height: 512,
   },
 };
 
