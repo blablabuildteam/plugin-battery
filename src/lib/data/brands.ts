@@ -62,7 +62,7 @@ export const BRANDS: Brand[] = [
     supportRating: 7.2,
     appRating: 7.9,
     warrantyYears: 10,
-    affiliateUrl: "https://affiliate.example/zendure?ref=voltwise",
+    affiliateUrl: "https://zenduredegmbh.sjv.io/qWoeMy",
     discountCode: {
       code: "VOLTGUIDE-ZEN",
       value: "6% korting op SolarFlow-sets",
